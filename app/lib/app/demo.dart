@@ -748,6 +748,9 @@ class DemoState extends AppState {
   Future<UpdateResult> restoreOfficial(void Function(UpdateStep, double) onStep) => updater.recover(onStep: onStep);
 
   @override
+  Future<UpdateResult> finishRestore(void Function(UpdateStep, double) onStep) => updater.recover(onStep: onStep);
+
+  @override
   Future<bool> ensurePermission() async => true;
 
   @override

@@ -490,7 +490,7 @@
   "pairStockCheckTitle": "Bakılıyor.",
   "pairStockCheckBody": "Saatin kart sürümü okunuyor. Saati telefonun yanında tut.",
   "pairStockConfirmTitle": "Silinsin\nmi?",
-  "pairStockConfirmBody": "Kart {board}: BLE91 kurulabilir. Saatteki Ollee yazılımı ve bütün ayarlar silinir. Ollee'ye geri dönmek için telefondaki Ollee uygulaması ya da bilgisayarda hazırlanan dönüş dosyası gerekir.",
+  "pairStockConfirmBody": "Kart {board}: BLE91 kurulabilir. Saatteki Ollee yazılımı ve bütün ayarlar silinir.",
   "@pairStockConfirmBody": {
     "description": "board: kart sürümü, ör. 01.05.00.",
     "placeholders": {
@@ -775,6 +775,23 @@
         "description": "Saatin kendi ekranında yazan metin; ters renkli etiket olarak çizilir. Çevrilmez, yeri değişebilir."
       }
     }
+  },
+  "restoreHalfwayBody": "Saat bozulmadı; {chip} ekranında bekliyor. Telefonun yanına getir, Ollee'nin yazılımı baştan yüklenir.",
+  "@restoreHalfwayBody": {
+    "placeholders": {
+      "chip": {
+        "type": "String",
+        "description": "Saatin kendi ekranında yazan metin; ters renkli etiket olarak çizilir. Çevrilmez, yeri değişebilir."
+      }
+    }
+  },
+  "restoreHalfwayAction": "Ollee yazılımını yükle",
+  "@restoreHalfwayAction": {
+    "description": "Düğme: yarıda kalan dönüşü bitirir."
+  },
+  "restoreHalfwayBle91": "BLE91'i yükle",
+  "@restoreHalfwayBle91": {
+    "description": "Satır: dönmek yerine BLE91 yüklenir."
   },
   "actionInstallAgain": "Yeniden yükle",
   "@actionInstallAgain": {
@@ -1103,7 +1120,7 @@
   "restoreRow": "Resmi Ollee yazılımına dön",
   "restoreTitle": "Resmi yazılıma dönülsün mü?",
   "restoreBody": "Saat Ollee'nin kendi yazılımına döner. BLE91, modlar ve saatteki bütün ayarlar silinir; bu uygulama saate bir daha bağlanamaz. BLE91'e geri dönmek için saati bu uygulamayla yeniden kurabilirsin.",
-  "restoreNeedFile": "Bunun için bilgisayarda hazırlanan dönüş dosyası gerekir. Dosyayı telefona aktarıp seç; uygulama saklar, saat güncellense de geçerli kalır.",
+  "restoreNeedFile": "Bu cihazdan geri dönülemez. Android telefona BLE91'i ve Ollee uygulamasını kur, saati orada eşleştir ve bu sayfayı aç.",
   "restoreFileRow": "Dönüş dosyası",
   "restoreReady": "Hazır",
   "restoreMissing": "Seç",
@@ -1113,10 +1130,10 @@
   "restoreFileBad": "Bu bir dönüş dosyası değil ya da bu saatin kartı için değil.",
   "restoreOlleeRow": "Ollee uygulamasından al",
   "restoreOlleeBusy": "Okunuyor",
-  "restoreNeedOllee": "Bunun için Ollee'nin yazılımı gerekir. Telefonda Ollee uygulaması varsa oradan alınır; yoksa Play Store'dan kur ya da bilgisayarda hazırlanan dönüş dosyasını seç. Uygulama bir kopyasını saklar.",
-  "restoreOlleeNoApp": "Telefonda Ollee uygulaması yok. Play Store'dan kur, sonra yeniden dene.",
-  "restoreOlleeNoMatch": "Ollee uygulamasındaki yazılım, BLE91'in bu sürümünün tanıdığı yazılım değil. BLE91'i güncelle ya da dönüş dosyasını seç.",
-  "restoreOlleeFail": "Ollee uygulaması okunamadı. Yeniden dene ya da dönüş dosyasını seç.",
+  "restoreNeedOllee": "Bunun için Ollee'nin yazılımı gerekir. BLE91 onu bu telefondaki Ollee uygulamasından alır ve bir kopyasını saklar.",
+  "restoreOlleeNoApp": "Telefonda Ollee uygulaması yok. Play Store'dan kur, sonra yeniden dene. Uygulamayı açman gerekmez.",
+  "restoreOlleeNoMatch": "Ollee uygulamasındaki sürüm farklı. BLE91'i güncelle. Olmazsa saatte L ve A'yı 5 saniye tut; {chip} yazınca Ollee uygulamasından yükle.",
+  "restoreOlleeFail": "Ollee uygulaması okunamadı. Yeniden dene.",
   "rowWatchSoftware": "Saat yazılımı",
   "rowInApp": "Telefonda hazır",
   "rowAppVersion": "Uygulama sürümü",
@@ -3083,5 +3100,55 @@
   "appFailInstall": "Android bu dosyayı kurmadı. Uygulaman değişmedi.",
   "@appFailInstall": {
     "description": "Uygulama güncellemesi: Android kurmadı."
+  },
+  "@restoreOlleeNoMatch": {
+    "placeholders": {
+      "chip": {
+        "type": "String",
+        "description": "Saatin kendi ekranında yazan metin; ters renkli etiket olarak çizilir. Çevrilmez, yeri değişebilir."
+      }
+    }
+  },
+  "actionOpenStore": "Play Store'da aç",
+  "@actionOpenStore": {
+    "description": "Düğme ve satır: Ollee uygulamasının Play Store sayfasını açar."
+  },
+  "pairNoCopyTitle": "Dönüş\nhazır değil.",
+  "@pairNoCopyTitle": {
+    "description": "Başlık: saat silinmeden önce Ollee yazılımının kopyası alınamadı."
+  },
+  "pairNoCopyBody": "Saat daha silinmedi. Ollee'ye geri dönebilmek için önce Ollee uygulamasını bu telefona kur. BLE91 oradan bir kopya alır; uygulamayı açman gerekmez.",
+  "@pairNoCopyBody": {
+    "description": "Telefonda Ollee uygulaması yok; saat daha silinmedi."
+  },
+  "pairNoCopyFail": "Saat daha silinmedi. Ollee uygulaması okunamadı, bu yüzden dönüş kopyası alınamadı.",
+  "@pairNoCopyFail": {
+    "description": "Ollee uygulaması kurulu ama okunamadı; saat daha silinmedi."
+  },
+  "pairNoCopyOther": "Saat daha silinmedi. Ollee uygulamasındaki yazılım, BLE91'in tanıdığından farklı bir sürüm; kopya alınamadı. Kurarsan geri dönüş BLE91 ile değil, saat {chip} yazarken Ollee uygulamasıyla yapılır.",
+  "@pairNoCopyOther": {
+    "description": "Ollee uygulamasındaki yazılım başka sürüm; saat daha silinmedi.",
+    "placeholders": {
+      "chip": {
+        "type": "String",
+        "description": "Saatin kendi ekranında yazan metin; ters renkli etiket olarak çizilir. Çevrilmez, yeri değişebilir."
+      }
+    }
+  },
+  "pairNoCopyGoOn": "Kopyasız devam et",
+  "@pairNoCopyGoOn": {
+    "description": "Altı çizili bağlantı: dönüş kopyası olmadan silme onayına geçer."
+  },
+  "pairCopyReady": "Ollee'ye geri dönüş kopyası hazır.",
+  "@pairCopyReady": {
+    "description": "Silme onayında ikinci cümle: dönüş kopyası bu cihazda hazır."
+  },
+  "pairCopyNone": "Geri dönüş kopyası yok.",
+  "@pairCopyNone": {
+    "description": "Silme onayında ikinci cümle: kullanıcı kopyasız devam etti (Android)."
+  },
+  "pairCopyOtherDevice": "Bu cihazdan Ollee'ye geri dönülemez. Bunun için Android telefon ve Ollee uygulaması gerekir.",
+  "@pairCopyOtherDevice": {
+    "description": "Silme onayında ikinci cümle: Mac ve iPhone."
   }
 }

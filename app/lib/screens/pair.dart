@@ -59,6 +59,7 @@ enum PairStep {
   boot,
   stock,
   stockCheck,
+  stockNoCopy,
   stockConfirm,
   stockWrong,
   stockInstall,
@@ -268,7 +269,25 @@ class _PairFlowState extends State<PairFlow> {
     if (run != _run || !mounted) return;
     if (b == null) return go(PairStep.stockFail);
     board = b;
-    go(b == kSupportedBoard ? PairStep.stockConfirm : PairStep.stockWrong);
+    if (b != kSupportedBoard) return go(PairStep.stockWrong);
+    await checkCopy();
+  }
+
+  bool _storeOpened = false; // Play Store açıldı: düğme artık yeniden bakar
+
+  /// Saat silinmeden önce dönüş kopyası alınır. Android'de alınamadıysa kopyasız kurulum ayrıca seçilir.
+  Future<void> checkCopy() async {
+    final run = ++_run;
+    await app.prepareReturn();
+    if (run != _run || !mounted) return;
+    setState(() => _storeOpened = false);
+    go(app.hasRestore || !app.olleeSource ? PairStep.stockConfirm : PairStep.stockNoCopy);
+  }
+
+  Future<void> openStore() async {
+    final run = _run;
+    await app.openOlleeStore();
+    if (run == _run && mounted) setState(() => _storeOpened = true);
   }
 
   Future<void> installStock() async {
@@ -751,11 +770,31 @@ class _PairFlowState extends State<PairFlow> {
         return _D(lit: 0, head: h(l.pairStockTitle), paras: [l.pairStockBody], cta: l.pairStockAction, onCta: checkStock, more: (l.commonCancel, cancel));
       case PairStep.stockCheck:
         return _D(lit: 0, now: 0, head: h(l.pairStockCheckTitle), cursor: true, paras: [l.pairStockCheckBody], chips: ChipsMode.scan);
+      case PairStep.stockNoCopy: // yalnız Android: Ollee'nin yazılımı alınamadı, saat silinirse dönüş hazır değil
+        final other = app.lastTake == OlleeTake.noMatch;
+        final again = _storeOpened || app.lastTake == OlleeTake.failed;
+        return _D(
+          lit: 0,
+          head: h(l.pairNoCopyTitle),
+          paras: [
+            switch (app.lastTake) {
+              OlleeTake.noMatch => l.pairNoCopyOther(chip('bOOt')),
+              OlleeTake.failed => l.pairNoCopyFail,
+              _ => l.pairNoCopyBody,
+            },
+          ],
+          cta: other ? l.commonCancel : (again ? l.actionRetry : l.actionOpenStore),
+          onCta: other ? cancel : (again ? checkCopy : openStore),
+          more: (l.pairNoCopyGoOn, () => go(PairStep.stockConfirm)),
+        );
       case PairStep.stockConfirm:
         return _D(
           lit: 0,
           head: h(l.pairStockConfirmTitle),
-          paras: [l.pairStockConfirmBody(board)],
+          paras: [
+            l.pairStockConfirmBody(board),
+            app.hasRestore ? l.pairCopyReady : (app.olleeSource ? l.pairCopyNone : l.pairCopyOtherDevice),
+          ],
           cta: l.pairStockConfirmAction,
           onCta: installStock,
           more: (l.commonCancel, cancel),

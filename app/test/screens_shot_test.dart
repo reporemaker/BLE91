@@ -31,6 +31,7 @@ import 'package:ble91/main.dart';
 import 'package:ble91/screens/pair.dart';
 import 'package:ble91/screens/shell.dart';
 import 'package:ble91/ui/desk_scale.dart';
+import 'package:ble91/ui/lcd.dart' show chip;
 import 'package:ble91/ui/page.dart' show ChoiceRow;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -285,6 +286,8 @@ final cases = <Case>[
   Case('uprun', start: 'uprun', init: (s) => s.progress = 0.42),
   Case('updone', start: 'updone'),
   Case('upfail', start: 'upfail', ready: false),
+  Case('upfail_ollee', start: 'upfail', ready: false, setup: (s, _) => s.returnHalfway = true),
+  Case('upfail_ollee_se', start: 'upfail', ready: false, size: const Size(320, 568), setup: (s, _) => s.returnHalfway = true),
   Case('uprefused', start: 'uprefused'),
   Case('upoff', start: 'upoff'),
   Case(
@@ -832,6 +835,24 @@ final cases = <Case>[
       found: p == PairStep.pick ? [FoundWatch('a', -50), FoundWatch('b', -75)] : null,
       board: p == PairStep.stockWrong ? '02.02.00' : '01.05.00',
       setup: p == PairStep.owned ? (s, _) => s.foundOwner = ownerSample : null,
+    ),
+  // İlk kurulumda dönüş kopyası (stockNoCopy ve onay)
+  for (final r in [OlleeTake.noApp, OlleeTake.failed, OlleeTake.noMatch])
+    Case('ilk_kopyasiz_${r.name}', pair: PairStep.stockNoCopy, ready: false, setup: (s, _) => s.lastTake = r),
+  Case('ilk_kopyasiz_se', pair: PairStep.stockNoCopy, ready: false, size: const Size(320, 568), setup: (s, _) => s.lastTake = OlleeTake.noMatch),
+  Case('ilk_onay_hazir', pair: PairStep.stockConfirm, ready: false, board: '01.05.00', setup: (s, _) => s.hasRestore = true),
+  Case('ilk_onay_kopyasiz', pair: PairStep.stockConfirm, ready: false, board: '01.05.00', setup: (s, _) => (s.hasRestore = false, s.olleeSource = true)),
+  Case('ilk_onay_mac', pair: PairStep.stockConfirm, ready: false, board: '01.05.00', setup: (s, _) => (s.hasRestore = false, s.olleeSource = false)),
+  Case('upoff_mac', start: 'upoff', setup: (s, _) => (s.olleeSource = false, s.demoRestore = false)),
+  for (final r in [OlleeTake.noApp, OlleeTake.noMatch])
+    Case(
+      'upoff_${r.name}',
+      start: 'upoff',
+      size: r == OlleeTake.noMatch ? const Size(320, 568) : const Size(390, 844),
+      setup: (s, _) => (s.olleeSource = true, s.demoRestore = false, s.lastTake = r),
+      init: (s) => s.inlineErr = r == OlleeTake.noApp
+          ? lookupAppLocalizations(Locale(lang)).restoreOlleeNoApp
+          : lookupAppLocalizations(Locale(lang)).restoreOlleeNoMatch(chip('bOOt')),
     ),
   // Eşleşme (5.4): pencere kapalı, yazılmış kod, açık klavye, bitiş sebepleri, işletim sisteminin hata kodu.
   Case('ilk_connect_pencere', pair: PairStep.connect, ready: false, setup: (_, l) => l.demoShow(PairPhase.waitingWindow)),

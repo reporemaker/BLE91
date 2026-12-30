@@ -381,7 +381,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String pairStockConfirmBody(String board) {
-    return 'Board $board: BLE91 can be installed. Ollee’s software and every setting on the watch are erased. Going back to Ollee needs the Ollee app on this phone, or a return file made on a computer.';
+    return 'Board $board: BLE91 can be installed. Ollee\'s software and every setting on the watch are erased.';
   }
 
   @override
@@ -595,6 +595,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String updateFailBody(String chip) {
     return 'The watch is not damaged; it is waiting on the $chip screen. Bring it next to your phone and install again.';
   }
+
+  @override
+  String restoreHalfwayBody(String chip) {
+    return 'The watch is not damaged; it is waiting on the $chip screen. Bring it next to your phone and install Ollee\'s software again.';
+  }
+
+  @override
+  String get restoreHalfwayAction => 'Install Ollee\'s software';
+
+  @override
+  String get restoreHalfwayBle91 => 'Install BLE91';
 
   @override
   String get actionInstallAgain => 'Install again';
@@ -872,7 +883,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restoreNeedFile =>
-      'This needs the return file prepared on a computer. Move it to the phone and pick it; the app keeps it, and it stays valid after watch updates.';
+      'You can\'t go back from this device. Install BLE91 and the Ollee app on an Android phone, pair the watch there and open this page.';
 
   @override
   String get restoreFileRow => 'Return file';
@@ -902,17 +913,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreOlleeBusy => 'Reading';
 
   @override
-  String get restoreNeedOllee =>
-      'This needs Ollee\'s software. If the Ollee app is on this phone, it\'s taken from there; otherwise install it from the Play Store, or pick a return file made on a computer. The app keeps a copy.';
+  String get restoreNeedOllee => 'This needs Ollee\'s software. BLE91 takes it from the Ollee app on this phone and keeps a copy.';
 
   @override
-  String get restoreOlleeNoApp => 'The Ollee app isn\'t on this phone. Install it from the Play Store, then try again.';
+  String get restoreOlleeNoApp => 'The Ollee app isn\'t on this phone. Install it from the Play Store, then try again. You don\'t need to open it.';
 
   @override
-  String get restoreOlleeNoMatch => 'The software in the Ollee app isn\'t the one this BLE91 version knows. Update BLE91, or pick a return file.';
+  String restoreOlleeNoMatch(String chip) {
+    return 'The Ollee app has a different version. Update BLE91. If that doesn\'t help, hold L and A on the watch for 5 seconds. At $chip, install with the Ollee app.';
+  }
 
   @override
-  String get restoreOlleeFail => 'The Ollee app couldn\'t be read. Try again, or pick a return file.';
+  String get restoreOlleeFail => 'The Ollee app couldn\'t be read. Try again.';
 
   @override
   String get rowWatchSoftware => 'Watch software';
@@ -2332,4 +2344,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appFailInstall => 'Android did not install this file. Your app has not changed.';
+
+  @override
+  String get actionOpenStore => 'Open Play Store';
+
+  @override
+  String get pairNoCopyTitle => 'No way\nback yet.';
+
+  @override
+  String get pairNoCopyBody =>
+      'The watch has not been erased yet. To be able to go back to Ollee, first install the Ollee app on this phone. BLE91 takes a copy from it; you don\'t need to open it.';
+
+  @override
+  String get pairNoCopyFail => 'The watch has not been erased yet. The Ollee app couldn\'t be read, so there is no copy for the way back.';
+
+  @override
+  String pairNoCopyOther(String chip) {
+    return 'The watch is not erased yet. The Ollee app has a different version from the one BLE91 knows, so there is no copy. The way back is then the Ollee app, while the watch shows $chip.';
+  }
+
+  @override
+  String get pairNoCopyGoOn => 'Go on without a copy';
+
+  @override
+  String get pairCopyReady => 'The copy for going back to Ollee is ready.';
+
+  @override
+  String get pairCopyNone => 'There is no copy for the way back.';
+
+  @override
+  String get pairCopyOtherDevice => 'You can\'t go back to Ollee from this device. That needs an Android phone with the Ollee app.';
 }

@@ -3,6 +3,7 @@ package ch.remaker.ble91
 import android.app.Application
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -55,6 +56,9 @@ class Ble91App : Application() {
                         main.post { if (out is String) result.error(out, null, null) else result.success(out) }
                     }.start()
                 }
+                "store" -> result.success(
+                    view("market://details?id=$OLLEE_PACKAGE") || view("https://play.google.com/store/apps/details?id=$OLLEE_PACKAGE"),
+                )
                 else -> result.notImplemented()
             }
         }
@@ -86,6 +90,13 @@ class Ble91App : Application() {
         }
         engine.dartExecutor.executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault())
         FlutterEngineCache.getInstance().put(ENGINE_ID, engine)
+    }
+
+    private fun view(url: String): Boolean = try {
+        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        true
+    } catch (e: Exception) {
+        false
     }
 
     /// Resmi Ollee uygulamasının paketinden bu kartın yazılım görüntüleri (Ollee'nin dağıttığı dosya; biz dağıtmayız).

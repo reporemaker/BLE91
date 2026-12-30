@@ -39,6 +39,7 @@ List<(String, bool)> allTitles(AppLocalizations l) => [
   (l.updateFailTitle, false),
   (l.appDownTitle, true),
   (l.appInstTitle, false),
+  (l.pairNoCopyTitle, false),
   (l.alarmOffTitle, false),
   (l.timeManualTitle, false),
   (l.sleepOffTitle, false),

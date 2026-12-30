@@ -41,9 +41,31 @@ class _Store extends FirmwareStore {
 class _Updater extends Updater {
   _Updater(super.link, super.store, this.ok);
   final bool ok;
+  bool cut = false; // dönüş yarıda kesilir
+  int finished = 0;
   @override
-  Future<UpdateResult> restoreOfficial(Uint8List image, Uint8List ticket, {void Function(UpdateStep step, double progress)? onStep}) async =>
-      ok ? UpdateResult.ok('tamam') : UpdateResult.fail(UpdateFailure.refused, 'olmadı');
+  Future<UpdateResult> restoreOfficial(Uint8List image, Uint8List ticket, {void Function(UpdateStep step, double progress)? onStep}) async {
+    if (cut) {
+      onStep?.call(UpdateStep.waitingBootloader, 0);
+      return UpdateResult.fail(UpdateFailure.halfway, 'yarıda');
+    }
+    return ok ? UpdateResult.ok('tamam') : UpdateResult.fail(UpdateFailure.refused, 'olmadı');
+  }
+
+  @override
+  Future<UpdateResult> finishRestore(Uint8List image, Uint8List ticket, {void Function(UpdateStep step, double progress)? onStep}) async {
+    finished++;
+    return ok ? UpdateResult.ok('tamam') : UpdateResult.fail(UpdateFailure.halfway, 'yarıda');
+  }
+
+  /// BLE91 yüklemesi: [reach] ise yazmaya başlar, sonra kopar.
+  bool reach = true;
+  @override
+  Future<UpdateResult> recover({void Function(UpdateStep step, double progress)? onStep, Uint8List? image, int? time}) async {
+    onStep?.call(UpdateStep.waitingBootloader, 0);
+    if (reach) onStep?.call(UpdateStep.uploading, 0.1);
+    return UpdateResult.fail(UpdateFailure.halfway, 'yarıda');
+  }
 }
 
 void main() {
@@ -179,6 +201,58 @@ void main() {
         app.dispose();
       });
     }
+  });
+
+  group('Ollee\'ye dönüş yarıda kaldı', () {
+    Future<(AppState, _Updater, SharedPreferences)> cutReturn() async {
+      SharedPreferences.setMockInitialValues({'paired': 'saat', 'pairedWid': '0123456789abcdef'});
+      final prefs = await SharedPreferences.getInstance();
+      final link = DemoLink(ready: false)..peers = PeerStore(Directory('${tmp.path}/peers'));
+      final store = _Store(Directory('${tmp.path}/fw'));
+      final up = _Updater(link, store, true)..cut = true;
+      final app = AppState(link: link, prefs: prefs, store: store, updater: up);
+      expect((await app.restoreOfficial((_, _) {})).failure, UpdateFailure.halfway);
+      return (app, up, prefs);
+    }
+
+    test('bOOt\'ta bitirilir, kayıt ancak o zaman silinir', () async {
+      final (app, up, prefs) = await cutReturn();
+      expect(app.returnHalfway, isTrue);
+      expect(prefs.getBool('returnHalfway'), isTrue, reason: 'uygulama kapanıp açılsa da bilinir');
+      expect(app.pairedWid, isNotNull);
+      expect((await app.finishRestore((_, _) {})).ok, isTrue);
+      expect(up.finished, 1);
+      expect(app.returnHalfway, isFalse);
+      expect(app.updateHalfway, isFalse);
+      expect(app.pairedWid, isNull);
+      app.dispose();
+    });
+
+    test('BLE91 yazılmaya başlayınca Ollee yazılımı artık sunulmaz ve gönderilmez', () async {
+      final (app, up, _) = await cutReturn();
+      up.reach = false; // saat menzilde değil: hiçbir şey yazılmadı
+      await app.recover((_, _) {});
+      expect(app.returnHalfway, isTrue);
+      up.reach = true;
+      await app.recover((_, _) {});
+      expect(app.returnHalfway, isFalse);
+      expect((await app.finishRestore((_, _) {})).ok, isFalse);
+      expect(up.finished, 0);
+      app.dispose();
+    });
+
+    test('yarıda kalan BLE91 güncellemesinde Ollee yazılımı gönderilmez (alanın yalnız bir kısmı silinmiştir)', () async {
+      SharedPreferences.setMockInitialValues({'paired': 'saat', 'halfway': true});
+      final link = DemoLink(ready: false)..peers = PeerStore(Directory('${tmp.path}/peers'));
+      final store = _Store(Directory('${tmp.path}/fw'));
+      final up = _Updater(link, store, true);
+      final app = AppState(link: link, prefs: await SharedPreferences.getInstance(), store: store, updater: up);
+      expect(app.updateHalfway, isTrue);
+      expect(app.returnHalfway, isFalse);
+      expect((await app.finishRestore((_, _) {})).ok, isFalse);
+      expect(up.finished, 0);
+      app.dispose();
+    });
   });
 
   group('bağlantı olayından hata kodu (ble_fault)', () {

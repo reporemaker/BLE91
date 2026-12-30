@@ -24,6 +24,7 @@ extension SaatScreens on ShellState {
     final card = ownerTop(); // sahip kartı: gezinme satırının yerinde (bağlı değilken salt okunur)
     final batRow = bat == null ? null : NavRow(l.rowBattery, _battery(bat), () => go('pil'));
     if (app.bootSeen) {
+      if (app.returnHalfway) return saatSpec('upfail'); // Ollee'ye dönüş yarıda kaldı: dönüş bitirilir ya da BLE91 yüklenir
       return Spec(tab: Tab.saat, off: true, head: const ['bOOt'], paras: [l.homeBootBody], cta: CtaSpec(l.actionInstallSoftware, startRecover));
     }
     if (!app.connected) {
@@ -229,9 +230,17 @@ extension SaatScreens on ShellState {
           off: off,
           back: back(l.rowVersions, 'upnone'),
           head: H(l.restoreTitle),
-          paras: [l.restoreBody, if (!ready) app.olleeSource ? l.restoreNeedOllee : l.restoreNeedFile],
+          // Kopya alınamadıysa dönüş zaten başlatılamaz: yalnız sebep ve çare okunur, uyarı kopya hazır olunca döner.
+          paras: ready
+              ? [l.restoreBody]
+              : inlineErr != null
+              ? const []
+              : [l.restoreBody, app.olleeSource ? l.restoreNeedOllee : l.restoreNeedFile],
           rows: [
-            if (app.olleeSource) NavRow(l.restoreOlleeRow, taking ? l.restoreOlleeBusy : '', taking ? null : takeFromOllee),
+            if (app.olleeSource && !ready && app.lastTake == OlleeTake.noApp) NavRow(l.actionOpenStore, '', () => unawaited(app.openOlleeStore())),
+            // Sürüm uymuyorsa yeniden almak aynı sonucu verir; sayfaya dönünce satır geri gelir.
+            if (app.olleeSource && !(inlineErr != null && app.lastTake == OlleeTake.noMatch))
+              NavRow(l.restoreOlleeRow, taking ? l.restoreOlleeBusy : '', taking ? null : takeFromOllee),
             NavRow(l.restoreFileRow, ready ? l.restoreReady : l.restoreMissing, pickRestore),
           ],
           cta: CtaSpec(l.commonCancel, () => go('upnone')),
@@ -257,6 +266,17 @@ extension SaatScreens on ShellState {
           cta: CtaSpec(l.commonContinue, () => go('home')),
         );
       default: // upfail
+        // Ollee'nin yazılımı yalnız dönüş yarıda kaldıysa sunulur (AppState.returnHalfway).
+        if (app.returnHalfway) {
+          return Spec(
+            tab: Tab.saat,
+            off: true,
+            head: H(l.updateFailTitle),
+            paras: [l.restoreHalfwayBody(chip('bOOt'))],
+            rows: [NavRow(l.restoreHalfwayBle91, '', startRecover)],
+            cta: CtaSpec(l.restoreHalfwayAction, startFinishRestore),
+          );
+        }
         return Spec(
           tab: Tab.saat,
           off: true,
@@ -360,6 +380,7 @@ extension SaatScreens on ShellState {
       inlineErr = null;
     });
     final r = await app.takeFromOllee();
+    app.lastTake = r;
     if (!mounted) return;
     // ignore: invalid_use_of_protected_member
     setState(() {
@@ -367,7 +388,7 @@ extension SaatScreens on ShellState {
       inlineErr = switch (r) {
         OlleeTake.ok => null,
         OlleeTake.noApp => l.restoreOlleeNoApp,
-        OlleeTake.noMatch => l.restoreOlleeNoMatch,
+        OlleeTake.noMatch => l.restoreOlleeNoMatch(chip('bOOt')),
         OlleeTake.failed => l.restoreOlleeFail,
       };
     });
@@ -376,7 +397,17 @@ extension SaatScreens on ShellState {
   Future<void> startRestoreOfficial() async {
     progress = 0;
     go('uprun', cut: false);
-    final r = await app.restoreOfficial(_onStep);
+    _restored(await app.restoreOfficial(_onStep));
+  }
+
+  /// bOOt'ta yarıda kalan dönüş baştan yüklenir.
+  Future<void> startFinishRestore() async {
+    progress = 0;
+    go('uprun', cut: false);
+    _restored(await app.finishRestore(_onStep));
+  }
+
+  void _restored(UpdateResult r) {
     if (!mounted) return;
     if (r.ok) {
       progress = null;

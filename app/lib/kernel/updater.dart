@@ -134,6 +134,34 @@ class Updater {
     }
   }
 
+  /// Yarıda kalan resmi yazılıma dönüşü güncelleme modunda ("bOOt") bitirir. Yalnız [restoreOfficial] yarıda kaldıysa
+  /// çağrılır: o yolda saat bütün yazılım alanını silmiştir. Çekirdek güncellemesi yalnız çekirdeğin sayfalarını siler;
+  /// resmi görüntü oraya sığmaz ve bozuk yazılır. Bu yüzden her bOOt'ta sunulmaz.
+  Future<UpdateResult> finishRestore(Uint8List image, Uint8List ticket, {void Function(UpdateStep step, double progress)? onStep}) async {
+    onStep?.call(UpdateStep.checking, 0);
+    final t = UpdateTicket.parse(ticket);
+    final bad = await checkUpdate(image: image, ticket: ticket, hwMajor: store.hwMajor, hwMinor: store.hwMinor, publicKey: store.publicKey);
+    if (t == null || !t.isRestore || bad.isNotEmpty) return UpdateResult.fail(UpdateFailure.badFiles, 'Geri dönüş dosyası değil: ${bad.join('; ')}');
+    final wasAuto = link.autoReconnect;
+    link.autoReconnect = false;
+    running = true;
+    var done = false;
+    try {
+      await link.disconnect(by: 'güncelleme');
+      final up = await _uploadFromBootloader(image, onStep);
+      if (up != null) return UpdateResult.fail(UpdateFailure.halfway, '$up Saat güncelleme modunda bekliyor.');
+      onStep?.call(UpdateStep.done, 1);
+      done = true;
+      return UpdateResult.ok('Resmi firmware yüklendi.');
+    } finally {
+      running = false;
+      if (!done) {
+        link.autoReconnect = wasAuto;
+        if (wasAuto) link.retrySoon();
+      }
+    }
+  }
+
   /// İlk kurulum: resmi yazılımlı saat güncelleme moduna alınır ve [image] yüklenir. Kart sürümü önceden
   /// [StockOllee.readVersion] ile denetlenmiş olmalı. Saat yeni yazılımla eşleşmemiş açılır; doğrulama eşleşmede olur.
   Future<UpdateResult> firstInstall(String stockId, Uint8List image, Uint8List ticket, {void Function(UpdateStep step, double progress)? onStep}) async {

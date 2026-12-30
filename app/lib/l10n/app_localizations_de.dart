@@ -382,7 +382,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String pairStockConfirmBody(String board) {
-    return 'Platine $board: BLE91 lässt sich installieren. Die Software von Ollee und alle Einstellungen auf der Uhr werden gelöscht. Um zu Ollee zurückzukehren, brauchst du die Ollee-App auf diesem Telefon oder eine Rückkehrdatei vom Computer.';
+    return 'Platine $board: BLE91 lässt sich installieren. Die Software von Ollee und alle Einstellungen auf der Uhr werden gelöscht.';
   }
 
   @override
@@ -596,6 +596,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String updateFailBody(String chip) {
     return 'Die Uhr ist nicht beschädigt; sie wartet in der Anzeige $chip. Bring sie neben dein Telefon, dann wird die Software neu installiert.';
   }
+
+  @override
+  String restoreHalfwayBody(String chip) {
+    return 'Die Uhr ist nicht beschädigt; sie wartet in der Anzeige $chip. Bring sie neben dein Telefon, dann wird die Software von Ollee neu installiert.';
+  }
+
+  @override
+  String get restoreHalfwayAction => 'Ollee-Software installieren';
+
+  @override
+  String get restoreHalfwayBle91 => 'BLE91 installieren';
 
   @override
   String get actionInstallAgain => 'Erneut installieren';
@@ -874,7 +885,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get restoreNeedFile =>
-      'Dafür brauchst du die Rückkehrdatei, die am Computer erstellt wird. Übertrage sie aufs Telefon und wähle sie aus; die App bewahrt sie auf, und sie bleibt auch nach Updates der Uhr gültig.';
+      'Von diesem Gerät aus geht das nicht. Installiere BLE91 und die Ollee-App auf einem Android-Telefon, kopple die Uhr dort und öffne diese Seite.';
 
   @override
   String get restoreFileRow => 'Rückkehrdatei';
@@ -905,18 +916,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get restoreOlleeBusy => 'Wird gelesen';
 
   @override
-  String get restoreNeedOllee =>
-      'Dafür brauchst du die Software von Ollee: aus der Ollee-App auf dem Telefon (sonst aus dem Play Store) oder als Rückkehrdatei. Die App behält eine Kopie.';
+  String get restoreNeedOllee => 'Dafür brauchst du die Software von Ollee. BLE91 holt sie aus der Ollee-App auf diesem Telefon und behält eine Kopie.';
 
   @override
-  String get restoreOlleeNoApp => 'Die Ollee-App ist nicht auf diesem Telefon. Installiere sie aus dem Play Store und versuche es erneut.';
+  String get restoreOlleeNoApp =>
+      'Die Ollee-App ist nicht auf diesem Telefon. Installiere sie aus dem Play Store und versuche es erneut. Öffnen musst du sie nicht.';
 
   @override
-  String get restoreOlleeNoMatch =>
-      'Die Software in der Ollee-App ist nicht die, die diese BLE91-Version kennt. Aktualisiere BLE91 oder wähle eine Rückkehrdatei.';
+  String restoreOlleeNoMatch(String chip) {
+    return 'Die Ollee-App hat eine andere Version. Aktualisiere BLE91. Hilft das nicht, halte L und A 5 Sekunden gedrückt. Bei $chip installierst du mit der Ollee-App.';
+  }
 
   @override
-  String get restoreOlleeFail => 'Die Ollee-App ließ sich nicht lesen. Versuche es erneut oder wähle eine Rückkehrdatei.';
+  String get restoreOlleeFail => 'Die Ollee-App ließ sich nicht lesen. Versuche es erneut.';
 
   @override
   String get rowWatchSoftware => 'Uhr-Software';
@@ -2345,4 +2357,34 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get appFailInstall => 'Android hat diese Datei nicht installiert. Deine App ist unverändert.';
+
+  @override
+  String get actionOpenStore => 'Play Store öffnen';
+
+  @override
+  String get pairNoCopyTitle => 'Kein Rückweg\nbereit.';
+
+  @override
+  String get pairNoCopyBody =>
+      'Die Uhr ist noch nicht gelöscht. Um später zu Ollee zurückzukehren, installiere zuerst die Ollee-App auf diesem Telefon. BLE91 holt sich daraus eine Kopie; öffnen musst du sie nicht.';
+
+  @override
+  String get pairNoCopyFail => 'Die Uhr ist noch nicht gelöscht. Die Ollee-App ließ sich nicht lesen, deshalb gibt es keine Kopie für den Rückweg.';
+
+  @override
+  String pairNoCopyOther(String chip) {
+    return 'Die Uhr ist noch nicht gelöscht. Die Software in der Ollee-App ist eine andere Version als die, die BLE91 kennt; es gibt keine Kopie. Nach der Installation geht der Rückweg nur mit der Ollee-App, während die Uhr $chip zeigt.';
+  }
+
+  @override
+  String get pairNoCopyGoOn => 'Ohne Kopie weiter';
+
+  @override
+  String get pairCopyReady => 'Die Kopie für den Rückweg zu Ollee ist bereit.';
+
+  @override
+  String get pairCopyNone => 'Es gibt keine Kopie für den Rückweg.';
+
+  @override
+  String get pairCopyOtherDevice => 'Von diesem Gerät aus kannst du nicht zu Ollee zurück. Dafür brauchst du ein Android-Telefon mit der Ollee-App.';
 }

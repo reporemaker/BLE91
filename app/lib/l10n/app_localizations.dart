@@ -738,7 +738,7 @@ abstract class AppLocalizations {
   /// board: kart sürümü, ör. 01.05.00.
   ///
   /// In tr, this message translates to:
-  /// **'Kart {board}: BLE91 kurulabilir. Saatteki Ollee yazılımı ve bütün ayarlar silinir. Ollee\'ye geri dönmek için telefondaki Ollee uygulaması ya da bilgisayarda hazırlanan dönüş dosyası gerekir.'**
+  /// **'Kart {board}: BLE91 kurulabilir. Saatteki Ollee yazılımı ve bütün ayarlar silinir.'**
   String pairStockConfirmBody(String board);
 
   /// No description provided for @pairStockConfirmAction.
@@ -1094,6 +1094,24 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Saat bozulmadı; {chip} ekranında bekliyor. Telefonun yanına getir, yazılım baştan yüklenir.'**
   String updateFailBody(String chip);
+
+  /// No description provided for @restoreHalfwayBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat bozulmadı; {chip} ekranında bekliyor. Telefonun yanına getir, Ollee\'nin yazılımı baştan yüklenir.'**
+  String restoreHalfwayBody(String chip);
+
+  /// Düğme: yarıda kalan dönüşü bitirir.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ollee yazılımını yükle'**
+  String get restoreHalfwayAction;
+
+  /// Satır: dönmek yerine BLE91 yüklenir.
+  ///
+  /// In tr, this message translates to:
+  /// **'BLE91\'i yükle'**
+  String get restoreHalfwayBle91;
 
   /// Düğme.
   ///
@@ -1614,7 +1632,7 @@ abstract class AppLocalizations {
   /// No description provided for @restoreNeedFile.
   ///
   /// In tr, this message translates to:
-  /// **'Bunun için bilgisayarda hazırlanan dönüş dosyası gerekir. Dosyayı telefona aktarıp seç; uygulama saklar, saat güncellense de geçerli kalır.'**
+  /// **'Bu cihazdan geri dönülemez. Android telefona BLE91\'i ve Ollee uygulamasını kur, saati orada eşleştir ve bu sayfayı aç.'**
   String get restoreNeedFile;
 
   /// No description provided for @restoreFileRow.
@@ -1674,25 +1692,25 @@ abstract class AppLocalizations {
   /// No description provided for @restoreNeedOllee.
   ///
   /// In tr, this message translates to:
-  /// **'Bunun için Ollee\'nin yazılımı gerekir. Telefonda Ollee uygulaması varsa oradan alınır; yoksa Play Store\'dan kur ya da bilgisayarda hazırlanan dönüş dosyasını seç. Uygulama bir kopyasını saklar.'**
+  /// **'Bunun için Ollee\'nin yazılımı gerekir. BLE91 onu bu telefondaki Ollee uygulamasından alır ve bir kopyasını saklar.'**
   String get restoreNeedOllee;
 
   /// No description provided for @restoreOlleeNoApp.
   ///
   /// In tr, this message translates to:
-  /// **'Telefonda Ollee uygulaması yok. Play Store\'dan kur, sonra yeniden dene.'**
+  /// **'Telefonda Ollee uygulaması yok. Play Store\'dan kur, sonra yeniden dene. Uygulamayı açman gerekmez.'**
   String get restoreOlleeNoApp;
 
   /// No description provided for @restoreOlleeNoMatch.
   ///
   /// In tr, this message translates to:
-  /// **'Ollee uygulamasındaki yazılım, BLE91\'in bu sürümünün tanıdığı yazılım değil. BLE91\'i güncelle ya da dönüş dosyasını seç.'**
-  String get restoreOlleeNoMatch;
+  /// **'Ollee uygulamasındaki sürüm farklı. BLE91\'i güncelle. Olmazsa saatte L ve A\'yı 5 saniye tut; {chip} yazınca Ollee uygulamasından yükle.'**
+  String restoreOlleeNoMatch(String chip);
 
   /// No description provided for @restoreOlleeFail.
   ///
   /// In tr, this message translates to:
-  /// **'Ollee uygulaması okunamadı. Yeniden dene ya da dönüş dosyasını seç.'**
+  /// **'Ollee uygulaması okunamadı. Yeniden dene.'**
   String get restoreOlleeFail;
 
   /// No description provided for @rowWatchSoftware.
@@ -4274,6 +4292,60 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Android bu dosyayı kurmadı. Uygulaman değişmedi.'**
   String get appFailInstall;
+
+  /// Düğme ve satır: Ollee uygulamasının Play Store sayfasını açar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Play Store\'da aç'**
+  String get actionOpenStore;
+
+  /// Başlık: saat silinmeden önce Ollee yazılımının kopyası alınamadı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dönüş\nhazır değil.'**
+  String get pairNoCopyTitle;
+
+  /// Telefonda Ollee uygulaması yok; saat daha silinmedi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat daha silinmedi. Ollee\'ye geri dönebilmek için önce Ollee uygulamasını bu telefona kur. BLE91 oradan bir kopya alır; uygulamayı açman gerekmez.'**
+  String get pairNoCopyBody;
+
+  /// Ollee uygulaması kurulu ama okunamadı; saat daha silinmedi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat daha silinmedi. Ollee uygulaması okunamadı, bu yüzden dönüş kopyası alınamadı.'**
+  String get pairNoCopyFail;
+
+  /// Ollee uygulamasındaki yazılım başka sürüm; saat daha silinmedi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat daha silinmedi. Ollee uygulamasındaki yazılım, BLE91\'in tanıdığından farklı bir sürüm; kopya alınamadı. Kurarsan geri dönüş BLE91 ile değil, saat {chip} yazarken Ollee uygulamasıyla yapılır.'**
+  String pairNoCopyOther(String chip);
+
+  /// Altı çizili bağlantı: dönüş kopyası olmadan silme onayına geçer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kopyasız devam et'**
+  String get pairNoCopyGoOn;
+
+  /// Silme onayında ikinci cümle: dönüş kopyası bu cihazda hazır.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ollee\'ye geri dönüş kopyası hazır.'**
+  String get pairCopyReady;
+
+  /// Silme onayında ikinci cümle: kullanıcı kopyasız devam etti (Android).
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri dönüş kopyası yok.'**
+  String get pairCopyNone;
+
+  /// Silme onayında ikinci cümle: Mac ve iPhone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu cihazdan Ollee\'ye geri dönülemez. Bunun için Android telefon ve Ollee uygulaması gerekir.'**
+  String get pairCopyOtherDevice;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

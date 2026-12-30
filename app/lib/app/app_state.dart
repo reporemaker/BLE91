@@ -308,6 +308,15 @@ class AppState extends ChangeNotifier {
   /// Yarıda kalan güncelleme: saat bOOt'ta olabilir.
   bool updateHalfway = false;
 
+  /// Yarıda kalan, Ollee'nin yazılımına dönüştü: saat bütün yazılım alanını sildi, dönüş bOOt'ta bitirilebilir. Başka bir
+  /// yazılım gönderilmeye başlayınca ya da saat BLE91 ile bağlanınca biter.
+  bool returnHalfway = false;
+  void _setReturnHalfway(bool v) {
+    if (returnHalfway == v) return;
+    returnHalfway = v;
+    prefs.setBool('returnHalfway', v);
+  }
+
   /// Saat güncelleme modunda görüldü (bağlı değilken kısa taramayla).
   bool bootSeen = false;
 
@@ -377,6 +386,7 @@ class AppState extends ChangeNotifier {
     _haPend = prefs.getBool('haKeyPending') ?? false;
     watchVersion = prefs.getString('watchVersion');
     updateHalfway = prefs.getBool('halfway') ?? false;
+    returnHalfway = prefs.getBool('returnHalfway') ?? false;
     final p = prefs.getInt('batPct');
     if (p != null) battery = BatterySeen(p, prefs.getInt('batDays'), prefs.getInt('batMv') ?? 0);
   }
@@ -470,6 +480,7 @@ class AppState extends ChangeNotifier {
     if (st != null) {
       watchVersion = st.version;
       prefs.setString('watchVersion', st.version);
+      _setReturnHalfway(false);
       if (updateHalfway) {
         updateHalfway = false;
         prefs.setBool('halfway', false);
@@ -2703,10 +2714,33 @@ class AppState extends ChangeNotifier {
   Future<UpdateResult> restoreOfficial(void Function(UpdateStep, double) onStep) async {
     final b = await store.restore();
     if (b == null) return UpdateResult.fail(UpdateFailure.nothingStored, 'dönüş dosyası yok');
-    final r = await updater.restoreOfficial(b.$1, b.$2, onStep: onStep);
+    // Saat bileti kabul edip silmeye başlayınca hemen yazılır: uygulama yarıda kapanırsa da dönüş bitirilebilsin.
+    final r = await updater.restoreOfficial(
+      b.$1,
+      b.$2,
+      onStep: (s, f) {
+        if (s == UpdateStep.waitingBootloader) _setReturnHalfway(true);
+        onStep(s, f);
+      },
+    );
+    return _afterRestore(r);
+  }
+
+  /// bOOt'ta yarıda kalan dönüşü bitirir ([returnHalfway]).
+  Future<UpdateResult> finishRestore(void Function(UpdateStep, double) onStep) async {
+    if (!returnHalfway) return UpdateResult.fail(UpdateFailure.refused, 'yarıda kalan bir dönüş yok');
+    await checkRestore();
+    final b = await store.restore();
+    if (b == null) return UpdateResult.fail(UpdateFailure.nothingStored, 'dönüş dosyası yok');
+    return _afterRestore(await updater.finishRestore(b.$1, b.$2, onStep: onStep));
+  }
+
+  Future<UpdateResult> _afterRestore(UpdateResult r) async {
     updateHalfway = r.failure == UpdateFailure.halfway;
     prefs.setBool('halfway', updateHalfway);
     if (r.ok) {
+      _setReturnHalfway(false);
+      bootSeen = false;
       // Kullanıcının açık isteği; saatte eşleşme deposu da silindi. Yerel kayıt ve wid hemen silinir (öbür işler
       // "Devam et"te, forget).
       await _dropPeer();
@@ -2726,10 +2760,16 @@ class AppState extends ChangeNotifier {
   }
 
   Future<UpdateResult> recover(void Function(UpdateStep, double) onStep, {Uint8List? image, Uint8List? ticket}) async {
-    final r = image != null && ticket != null ? await updater.recoverWith(image, ticket, onStep: onStep) : await updater.recover(onStep: onStep);
+    final r = image != null && ticket != null ? await updater.recoverWith(image, ticket, onStep: _kernelStep(onStep)) : await updater.recover(onStep: _kernelStep(onStep));
     _afterUpdate(r);
     return r;
   }
+
+  /// BLE91 yazılmaya başladı: Ollee'nin yazılımı artık bu alana yazılamaz.
+  void Function(UpdateStep, double) _kernelStep(void Function(UpdateStep, double) onStep) => (s, f) {
+    if (s == UpdateStep.uploading) _setReturnHalfway(false);
+    onStep(s, f);
+  };
 
   void _afterUpdate(UpdateResult r) {
     updateHalfway = r.failure == UpdateFailure.halfway;
@@ -2755,6 +2795,26 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  /// Ollee uygulamasından son alma denemesinin sonucu; denenmediyse null (Android dışında hep null).
+  OlleeTake? lastTake;
+
+  /// İlk kurulumda saat silinmeden önce: dönüş kopyası var mı, yoksa Ollee uygulamasından alınır. Sonuç [hasRestore]
+  /// ve [lastTake]; kopya yoksa ekran bunu söyler ve kopyasız kurulumu ayrıca seçtirir.
+  Future<void> prepareReturn() async {
+    lastTake = null;
+    await checkRestore();
+    if (!hasRestore && olleeSource) lastTake = await takeFromOllee();
+  }
+
+  /// Ollee uygulamasının Play Store sayfasını açar. Açılamadıysa false.
+  Future<bool> openOlleeStore() async {
+    try {
+      return await _ollee.invokeMethod<bool>('store') ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// İlk kurulum, adım 2: uygulamayla gelen çekirdek resmi yazılımlı saate yüklenir.
   Future<UpdateResult> firstInstall(String id, void Function(UpdateStep, double) onStep) async {
     await _importBundled();
@@ -2766,7 +2826,7 @@ class AppState extends ChangeNotifier {
       await checkRestore();
       if (!hasRestore) await takeFromOllee();
     }
-    final r = await updater.firstInstall(id, fw.image, fw.ticket, onStep: onStep);
+    final r = await updater.firstInstall(id, fw.image, fw.ticket, onStep: _kernelStep(onStep));
     updateHalfway = r.failure == UpdateFailure.halfway;
     prefs.setBool('halfway', updateHalfway);
     if (updateHalfway) bootSeen = true;

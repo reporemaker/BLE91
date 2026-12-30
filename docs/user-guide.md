@@ -56,6 +56,7 @@ You need a Casio F-91W with an Ollee Watch One board, and an Android phone. Afte
 - BLE91 works only on board version **HW 01.05.00**. The app reads the version first and installs nothing on any other board.
 - Installing BLE91 erases Ollee's software and every setting on the watch.
 - To be able to go back later, install the official Ollee app from the Play Store on the same phone **before** you install BLE91.
+- A Mac can install BLE91 but cannot return the watch to Ollee's software. For that you need an Android phone.
 - The watch connects to one device at a time. Close the Ollee app and any other watch app, and keep the watch next to the phone.
 
 ## Install the app
@@ -69,8 +70,9 @@ You need a Casio F-91W with an Ollee Watch One board, and an Android phone. Afte
 Follow these steps if the watch still runs Ollee's software. If it already runs BLE91, go to [Pair the watch](#pair-the-watch).
 
 1. Tap **Find watch**. The app shows **Ollee software**. Tap **Check the board**. Nothing on the watch changes yet.
-2. If the board is 01.05.00, tap **Erase and install**. If the Ollee app is on the phone, BLE91 first saves a copy of the official software for the way back.
-3. Keep the watch next to the phone and the app open. The watch shows `bOOt` during the installation, then starts with BLE91.
+2. If the board is 01.05.00, BLE91 saves a copy of the official software from the Ollee app, so that you can go back later. If the app is missing, tap **Open Play Store**, install it, return to BLE91 and tap **Try again**. You do not need to open the Ollee app.
+3. When the app says that the copy is ready, tap **Erase and install**. To install without a copy, tap **Go on without a copy** first.
+4. Keep the watch next to the phone and the app open. The watch shows `bOOt` during the installation, then starts with BLE91.
 
 If the app says **Didn't work**, the watch has not changed. Check that it is not connected to another phone and tap **Try again**.
 
@@ -673,6 +675,10 @@ The watch is waiting for software. It is not damaged.
 1. Keep the watch next to the phone and close other watch apps.
 2. Open BLE91 and tap **Install software**.
 
+If a return to Ollee's software stopped halfway, the page shows **Install Ollee's software** instead. Tap it to finish the return, or tap **Install BLE91** to stay with BLE91.
+
+In all other cases BLE91 offers only its own software. To go to Ollee's software, install BLE91 first and then follow [Return to Ollee's software](#return-to-ollees-software).
+
 ## Start recovery by hand
 
 Use this only if the app asks for it or nothing else helps. The watch does not work again until you install software.
@@ -692,6 +698,8 @@ This erases BLE91, its modes, all settings and all pairings. You need the Androi
 
 BLE91 reads Ollee's software from the Ollee app on your phone. It checks that it is the expected version (board HW 01.05.00, software 00.01.11) and installs it unchanged.
 
-If the Ollee app contains another version, use the Ollee app itself. It can install the latest official software on a watch that shows `bOOt`.
+If the Ollee app contains another version, first update BLE91. If that does not help, hold **L** and **A** together for 5 seconds until the watch shows `bOOt`, then install the software with the Ollee app itself.
+
+While the watch runs BLE91, the Ollee app does not recognise it. Only a watch that shows `bOOt` accepts software from either app, and it needs no pairing for this.
 
 [Back to contents](#contents)

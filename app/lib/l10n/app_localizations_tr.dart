@@ -378,7 +378,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String pairStockConfirmBody(String board) {
-    return 'Kart $board: BLE91 kurulabilir. Saatteki Ollee yazılımı ve bütün ayarlar silinir. Ollee\'ye geri dönmek için telefondaki Ollee uygulaması ya da bilgisayarda hazırlanan dönüş dosyası gerekir.';
+    return 'Kart $board: BLE91 kurulabilir. Saatteki Ollee yazılımı ve bütün ayarlar silinir.';
   }
 
   @override
@@ -584,6 +584,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String updateFailBody(String chip) {
     return 'Saat bozulmadı; $chip ekranında bekliyor. Telefonun yanına getir, yazılım baştan yüklenir.';
   }
+
+  @override
+  String restoreHalfwayBody(String chip) {
+    return 'Saat bozulmadı; $chip ekranında bekliyor. Telefonun yanına getir, Ollee\'nin yazılımı baştan yüklenir.';
+  }
+
+  @override
+  String get restoreHalfwayAction => 'Ollee yazılımını yükle';
+
+  @override
+  String get restoreHalfwayBle91 => 'BLE91\'i yükle';
 
   @override
   String get actionInstallAgain => 'Yeniden yükle';
@@ -858,8 +869,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Saat Ollee\'nin kendi yazılımına döner. BLE91, modlar ve saatteki bütün ayarlar silinir; bu uygulama saate bir daha bağlanamaz. BLE91\'e geri dönmek için saati bu uygulamayla yeniden kurabilirsin.';
 
   @override
-  String get restoreNeedFile =>
-      'Bunun için bilgisayarda hazırlanan dönüş dosyası gerekir. Dosyayı telefona aktarıp seç; uygulama saklar, saat güncellense de geçerli kalır.';
+  String get restoreNeedFile => 'Bu cihazdan geri dönülemez. Android telefona BLE91\'i ve Ollee uygulamasını kur, saati orada eşleştir ve bu sayfayı aç.';
 
   @override
   String get restoreFileRow => 'Dönüş dosyası';
@@ -889,18 +899,18 @@ class AppLocalizationsTr extends AppLocalizations {
   String get restoreOlleeBusy => 'Okunuyor';
 
   @override
-  String get restoreNeedOllee =>
-      'Bunun için Ollee\'nin yazılımı gerekir. Telefonda Ollee uygulaması varsa oradan alınır; yoksa Play Store\'dan kur ya da bilgisayarda hazırlanan dönüş dosyasını seç. Uygulama bir kopyasını saklar.';
+  String get restoreNeedOllee => 'Bunun için Ollee\'nin yazılımı gerekir. BLE91 onu bu telefondaki Ollee uygulamasından alır ve bir kopyasını saklar.';
 
   @override
-  String get restoreOlleeNoApp => 'Telefonda Ollee uygulaması yok. Play Store\'dan kur, sonra yeniden dene.';
+  String get restoreOlleeNoApp => 'Telefonda Ollee uygulaması yok. Play Store\'dan kur, sonra yeniden dene. Uygulamayı açman gerekmez.';
 
   @override
-  String get restoreOlleeNoMatch =>
-      'Ollee uygulamasındaki yazılım, BLE91\'in bu sürümünün tanıdığı yazılım değil. BLE91\'i güncelle ya da dönüş dosyasını seç.';
+  String restoreOlleeNoMatch(String chip) {
+    return 'Ollee uygulamasındaki sürüm farklı. BLE91\'i güncelle. Olmazsa saatte L ve A\'yı 5 saniye tut; $chip yazınca Ollee uygulamasından yükle.';
+  }
 
   @override
-  String get restoreOlleeFail => 'Ollee uygulaması okunamadı. Yeniden dene ya da dönüş dosyasını seç.';
+  String get restoreOlleeFail => 'Ollee uygulaması okunamadı. Yeniden dene.';
 
   @override
   String get rowWatchSoftware => 'Saat yazılımı';
@@ -2309,4 +2319,34 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get appFailInstall => 'Android bu dosyayı kurmadı. Uygulaman değişmedi.';
+
+  @override
+  String get actionOpenStore => 'Play Store\'da aç';
+
+  @override
+  String get pairNoCopyTitle => 'Dönüş\nhazır değil.';
+
+  @override
+  String get pairNoCopyBody =>
+      'Saat daha silinmedi. Ollee\'ye geri dönebilmek için önce Ollee uygulamasını bu telefona kur. BLE91 oradan bir kopya alır; uygulamayı açman gerekmez.';
+
+  @override
+  String get pairNoCopyFail => 'Saat daha silinmedi. Ollee uygulaması okunamadı, bu yüzden dönüş kopyası alınamadı.';
+
+  @override
+  String pairNoCopyOther(String chip) {
+    return 'Saat daha silinmedi. Ollee uygulamasındaki yazılım, BLE91\'in tanıdığından farklı bir sürüm; kopya alınamadı. Kurarsan geri dönüş BLE91 ile değil, saat $chip yazarken Ollee uygulamasıyla yapılır.';
+  }
+
+  @override
+  String get pairNoCopyGoOn => 'Kopyasız devam et';
+
+  @override
+  String get pairCopyReady => 'Ollee\'ye geri dönüş kopyası hazır.';
+
+  @override
+  String get pairCopyNone => 'Geri dönüş kopyası yok.';
+
+  @override
+  String get pairCopyOtherDevice => 'Bu cihazdan Ollee\'ye geri dönülemez. Bunun için Android telefon ve Ollee uygulaması gerekir.';
 }

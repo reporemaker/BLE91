@@ -44,8 +44,8 @@ Code: [`watch/firmware/src/main.c`](../watch/firmware/src/main.c) (`fl_page_ok`)
 
 1. The app connects to the watch and reads the board version.
 2. If the version is not 01.05.00, the app stops. Nothing on the watch changes.
-3. The app says that Ollee's software and the settings will be erased, and asks for confirmation.
-4. On Android, if the Ollee app is installed, the app reads the official software from it and keeps a copy on the phone for the way back. This file never leaves the phone.
+3. On Android, the app reads the official software from the Ollee app and keeps a copy on the phone for the way back. This file never leaves the phone. If there is no copy, the app says so before it erases anything.
+4. The app says that Ollee's software and the settings will be erased, and asks for confirmation.
 5. The watch enters update mode and the bootloader writes the BLE91 kernel.
 
 Code: [`app/lib/kernel/stock_ollee.dart`](../app/lib/kernel/stock_ollee.dart), [`ota_uploader.dart`](../app/lib/kernel/ota_uploader.dart).
@@ -83,6 +83,7 @@ Code: [`app/lib/app/app_update.dart`](../app/lib/app/app_update.dart), [`AppInst
 
 - On Android, the app reads the official software (00.01.11) from the Ollee app on the same phone, checks its hash and installs it unchanged.
 - BLE91 first deletes its own settings and pairings. Then the whole software area is erased and the official software is written.
+- If the return stops halfway, the app offers to finish it while the watch shows `bOOt`. After an interrupted BLE91 update it does not offer this, because only the kernel area is erased then and the official software does not fit there.
 - Ollee's own app can also install the latest official software on a watch that shows `bOOt`.
 
 ## Recovery
