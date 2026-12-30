@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLE91: uygulama ekranları</title>
+<style>
+  @font-face { font-family: "Overpass"; font-weight: 100 900; font-display: swap; src: url("fonts/overpass-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Overpass"; font-weight: 100 900; font-display: swap; src: url("fonts/overpass-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  :root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --desk: #e6e7ea; --desk-ink: #15171c; --desk-line: #cfd2d8; }
+  @media (prefers-color-scheme: dark) { :root { --desk: #0c0d10; --desk-ink: #eceef2; --desk-line: #2a2d34; } }
+  * { box-sizing: border-box; }
+  html { -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: var(--desk); color: var(--desk-ink); font: 400 17px/1.4 "Overpass", "Helvetica Neue", Arial, sans-serif; }
+  button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+  header { max-width: 1100px; margin: 0 auto; padding: 24px 24px 0; }
+  header h1 { margin: 0 0 4px; font-size: 22px; font-weight: 800; }
+  header p { margin: 0; max-width: 70ch; opacity: 0.75; }
+  header .langs { margin-top: 8px; opacity: 1; } .langs a { color: inherit; margin-left: 8px; } .langs a[aria-current="true"] { font-weight: 800; text-decoration: none; }
+  .group { max-width: 1500px; margin: 0 auto; padding: 26px 24px 0; }
+  .group > h2 { margin: 0 0 12px; font-size: 19px; font-weight: 800; }
+  .row { display: flex; flex-wrap: wrap; gap: 26px 22px; }
+  figure { margin: 0; width: calc(410px * var(--zoom, 0.6)); display: flex; flex-direction: column; }      /* açıklama uzun olsa da kutu telefon genişliğinde kalır; telefonlar sırada hizalı */
+  figure > figcaption { flex: 1; }
+  figcaption { margin-bottom: 8px; font-size: 15px; font-weight: 600; }
+  .bare header, .bare figcaption, .bare .group > h2 { display: none; } .bare .group { padding: 10px; }
+
+  .phone { width: 410px; height: 864px; zoom: var(--zoom, 0.6); border-radius: 58px; background: #050506; padding: 10px; box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6); }
+  .screen { position: relative; width: 390px; height: 844px; border-radius: 48px; overflow: hidden; display: flex; flex-direction: column;
+    --lcd: #c4cdb5; --ghost: #a7b297; --ink: #141a15; background: var(--lcd); color: var(--ink); }
+  .screen ::selection { background: var(--ink); color: var(--lcd); }
+  .island { position: absolute; top: 12px; left: 50%; width: 112px; height: 32px; margin-left: -56px; border-radius: 16px; background: #050506; z-index: 3; }
+  .status { height: 54px; flex: none; display: flex; align-items: flex-end; padding: 0 34px 9px; font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .home { position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: currentColor; opacity: 0.85; }
+  .say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* üst satır: solda ad ya da geri bağlantısı, sağda saatin LAP parçası (telefon bağlıyken yanar) */
+  .top { flex: none; height: 44px; display: flex; justify-content: space-between; align-items: center; padding: 0 26px; }
+  .mark { font-weight: 800; font-size: 19px; letter-spacing: -0.01em; }
+  /* Gezinme satırı: her ekranda aynı yerde, 56 px; geri düğmesi yoksa da yeri boş durur, hiçbir şey kaymaz. */
+  .nav { flex: none; height: 56px; margin-top: 8px; padding: 0 26px; display: flex; justify-content: space-between; align-items: center; }
+  .nav .inv { font-size: 19px; padding: 3px 9px 2px; }
+  /* Geri: saatin tuşu gibi yanan kare bir tuş, yanında yazısı. Sönük parça değildir (sönük = seçili olmayan). */
+  .back { height: 48px; padding: 0 14px 0 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 13px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .back .key { width: 44px; height: 44px; border-radius: 3px; background: var(--ink); display: grid; place-items: center; }
+  .back .key::before { content: ''; width: 12px; height: 12px; margin-left: 6px; border-left: 3.5px solid var(--lcd); border-bottom: 3.5px solid var(--lcd); transform: rotate(45deg); }
+  .back:disabled { cursor: default; } .back:disabled .key { background: var(--ghost); } .back:disabled .key::before { border-color: var(--ink); }
+  .back .lbl { position: relative; top: 2px; }
+  .back:active:not(:disabled) .key { background: var(--lcd); outline: 3px solid var(--ink); outline-offset: -3px; } .back:active:not(:disabled) .key::before { border-color: var(--ink); }
+  .back:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .more:active { background: var(--ink); color: var(--lcd); text-decoration: none; }
+  .inv { background: var(--ink); color: var(--lcd); font-weight: 800; letter-spacing: 0.04em; padding: 1px 6px 0; border-radius: 3px; white-space: nowrap; }
+  .top .inv { font-size: 16px; }
+  .lap.unlit { background: none; color: var(--ghost); }
+
+  .screen.done, .dark .screen { --lcd: #141a15; --ghost: #2c352d; --ink: #c4cdb5; color-scheme: dark; }
+  .dark .screen.done { --lcd: #c4cdb5; --ghost: #a7b297; --ink: #141a15; color-scheme: light; }      /* koyu temada "yazıldı" ekranı açığa döner */   /* yazılım yazıldı: bütün parçalar yanar */
+  .head { margin-top: auto; padding: 0 22px; }
+  .head h2 { margin: 0; font-weight: 900; line-height: 0.86; letter-spacing: -0.05em; white-space: nowrap; }
+  .head h2.live { font-variant-numeric: tabular-nums; }
+
+  .head h2:focus { outline: none; }
+  .head h2 span { display: block; }
+  .head h2 .col { display: inline; position: relative; top: -0.08em; }
+  .blink { display: inline-block; width: 0.19em; height: 0.19em; margin-left: 0.05em; background: currentColor; animation: seg 1s steps(1) infinite; }
+  /* çizginin yalnız iki yüksekliği var: durum ekranı (ilk açılışla aynı) ve liste ekranı */
+  .low { flex: none; min-height: 225px; margin-top: 20px; display: flex; flex-direction: column; }
+  .low.list { height: 428px; }
+  .low::before { content: ''; flex: none; height: 3px; margin: 0 26px; background: var(--ink); }      /* 3 px çizgi kaymaz; liste onun altında kayar */
+  .low.list .body { overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
+  /* menü seçimi çizginin hemen altında, kayan listenin dışında durur */
+  .mbar { flex: none; margin: 16px 26px 0; } .mbar:empty { display: none; } .mbar:not(:empty) + .body { padding-top: 12px; }
+  .menus { display: flex; gap: 5px; } .menus .seg { flex: 1; min-width: 0; min-height: 48px; padding: 2px 2px 0; letter-spacing: -0.01em; }
+  .r[data-row="theme"] .seg, .r[data-row="ui"] .seg { min-width: 76px; }
+  .r[data-row="place"] .seg { padding: 2px 7px 0; }
+  .body { flex: 1; min-height: 0; margin: 0 20px; padding: 16px 6px 0; }      /* yanlarda 6 px: odak çizgisi kesilmesin */
+  .body p { margin: 0 0 14px; font-size: 19px; line-height: 1.35; text-wrap: pretty; }
+  .body p:last-child { margin-bottom: 0; }
+  .body p.legend { margin: 12px 0 0; font-size: 15px; line-height: 1.3; }
+  .body p.err { margin-top: 12px; font-weight: 800; }
+  .r:last-of-type:has(.l):not(:has(b:not(:empty))) { margin-top: 0; }
+
+  /* satırlar: solda ad, sağda değer. Değiştirilebilen değer parça gibi durur (yanan = seçili) */
+  .r { width: 100%; min-height: 52px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0; border: 0;
+    border-bottom: 1.5px solid var(--ink); background: none; text-align: left; font-size: 19px; }
+  .body p + .r { border-top: 1.5px solid var(--ink); }
+  .r > b, .r .val { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  button.r .l { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+  button.r:active { background: var(--ink); color: var(--lcd); }
+  .r .inv { display: inline-block; min-width: 2.3em; margin-right: 10px; text-align: center; text-decoration: none; }
+  .r[data-go^="iyabanci"] > span { display: flex; align-items: center; }      /* yabancı modun uzun adı parçanın yanında kırılır, altına inmez */
+  .seg { display: inline-grid; place-items: center; min-width: 44px; min-height: 34px; padding: 2px 10px 0; border: 0; border-radius: 3px; background: var(--ghost); font-size: 16px; font-weight: 800; }
+  .seg[aria-pressed="true"], .seg[aria-current="true"], .seg:active { background: var(--ink); color: var(--lcd); }
+  .seg.pend { animation: pend 350ms steps(1) 2; }
+  .r[data-flip] { cursor: pointer; }
+  .r:has(.opts) { flex-wrap: wrap; } .r .opts { margin-left: auto; }      /* büyük yazıda seçenekler adın altına iner */
+  /* seçilen satır (mod ekle) ve sürüklenen satır yanar */
+  .r.pick { cursor: pointer; } .r.pick[aria-pressed="true"] { background: var(--ink); color: var(--lcd); box-shadow: -6px 0 0 var(--ink), 6px 0 0 var(--ink); }
+  .r.pick[aria-pressed="true"] .inv { background: var(--lcd); color: var(--ink); }
+  button.r[aria-disabled="true"]:active { background: none; color: inherit; }
+  .ar::before { content: ''; width: 10px; height: 10px; border-left: 3px solid currentColor; border-top: 3px solid currentColor; transform: translateY(3px) rotate(45deg); }
+  .ar.dn::before { transform: translateY(-3px) rotate(225deg); }
+  .seg[aria-disabled="true"] { color: var(--lcd); cursor: default; } .seg[aria-disabled="true"]:active { background: var(--ghost); color: var(--lcd); }
+  .opts { display: flex; gap: 5px; }
+  .opts .seg { min-height: 44px; }
+  .stp { display: flex; align-items: center; gap: 5px; }
+  .stp b { min-width: 2.2ch; text-align: center; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stp .seg { width: 48px; min-height: 48px; font-size: 22px; }
+  .seg:focus-visible, .cta:focus-visible { outline-color: var(--ink); }
+  .seg:focus-visible { outline-offset: 1px; outline-width: 2px; }
+  /* numara saatin göstereceği yazıdır: kutu yok, satır çizgisinin üstünde durur; imleç kare */
+  .field::placeholder { color: var(--ink); opacity: 1; }
+  .field { width: 100%; height: 52px; margin-bottom: 14px; padding: 2px 0 0; border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; background: none; color: var(--ink);
+    font: 800 22px/1 "Overpass", sans-serif; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; caret-color: var(--ink); }      /* Flutter'da imleç kare çizilir */
+  .field:disabled { opacity: 1; }
+  .body .key { font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .02em; word-spacing: .2em; }
+  .field:focus-visible { outline: none; border-bottom-width: 3px; }
+  .body .key.fp { font-size: 30px; font-weight: 800; letter-spacing: .06em; }      /* saatte görülecek parmak izi: büyük, saattekiyle karşılaştırılır */
+
+  .foot { flex: none; min-height: 76px; padding: 18px 26px 0; }
+  .foot:empty { display: none; }
+  .cta { width: 100%; min-height: 58px; border: 0; border-radius: 4px; padding: 0 20px; background: var(--ink); color: var(--lcd); text-align: left; font-size: 21px; font-weight: 800; letter-spacing: -0.01em; transition: transform 140ms var(--ease-out); }
+  .cta:active { transform: scale(0.97); }
+  .cta:disabled { cursor: default; transform: none; }
+  div.cta { display: flex; align-items: center; }
+  .cta:disabled:not(.busy) { background: var(--ghost); color: var(--ink); }      /* basılamayan düğme sönük parçadır */
+  .cta .blink { animation-name: segc; }
+  .chips { height: 58px; display: flex; align-items: center; gap: 5px; }
+  .chips i { flex: 1; height: 12px; border-radius: 2px; background: var(--ghost); }
+  .chips i.lit { background: var(--ink); }
+  .wait { display: flex; align-items: center; gap: 14px; } .wait .chips { flex: 1; }
+  .wait b { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .more { display: block; margin: 12px 0 0 -4px; height: 44px; padding: 0 4px; border: 0; border-radius: 3px; background: none; font-size: 16px; font-weight: 600;
+    text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+
+  /* sekmeler: üç geniş parça; yanan parça bulunulan yer */
+  .tabs { flex: none; min-height: 90px; display: flex; gap: 5px; padding: 10px 26px 30px; }
+  .under { flex: none; min-height: 90px; padding: 0 26px; }
+  .tabs[hidden], .under[hidden] { display: none; }
+  .tabs button { flex: 1; min-height: 50px; padding: 0; border: 0; background: none; text-align: left; font-size: 16px; font-weight: 600; }
+  .tabs button i { display: block; height: 12px; margin-bottom: 8px; border-radius: 2px; background: var(--ghost); }
+  .tabs button[aria-current="page"] { font-weight: 800; }
+  .tabs button[aria-current="page"] i { background: var(--ink); }
+  .tabs button:active i { background: var(--ink); }
+
+  .swap { transition: opacity 180ms var(--ease-out); }
+  .swap.out { opacity: 0; transition-duration: 100ms; }
+  @keyframes seg { 50% { background: var(--ghost); } }
+  @keyframes pend { 50% { background: var(--ghost); color: var(--ink); } }
+  @keyframes segc { 50% { background: transparent; } }
+  /* Görev 7.7 taslağı: grup başlığı satırı (GroupRow: üstte 18, altta 6, 16 px kalın) ve satırların altındaki cümle */
+  .r.gap { min-height: 22px; height: 22px; }
+  .r.grp { min-height: 0; padding: 18px 0 6px; font-size: 16px; font-weight: 800; line-height: 1.2; }
+  .body p.after { margin: 14px 0 0; }
+  .body p.after + .r { border-top: 1.5px solid var(--ink); margin-top: 14px; }
+  .body p.legend + p.legend { margin-top: 2px; }
+  .r > b.wrap { white-space: normal; }
+  .r.sub2 { flex-wrap: wrap; align-items: baseline; padding: 12px 0 13px; row-gap: 5px; text-align: left; }      /* Modlar: adın altında modun ne yaptığı, saate yüklemeden önce */
+  .r.sub2 .sub { flex-basis: 100%; font-size: 15px; line-height: 1.35; font-weight: 400; }
+  /* Taslakta onay bekleyen yeni metin için kesikli çerçeve; yerleşimi değiştirmez, uygulamada çerçeve yok */
+  .pend-text { outline: 2px dashed var(--ink); outline-offset: 3px; } .r > b .pend-text { margin-right: 5px; }
+  .tbl-wrap { max-width: 1500px; margin: 0 auto; padding: 30px 24px 40px; }
+  .tbl-wrap h2 { margin: 0 0 6px; font-size: 19px; font-weight: 800; } .tbl-wrap > p { margin: 0 0 12px; max-width: 90ch; opacity: 0.8; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.35; margin-bottom: 26px; }
+  .tbl th, .tbl td { padding: 8px 10px; border-bottom: 1px solid var(--desk-line); text-align: left; vertical-align: top; }
+  .tbl th { font-weight: 800; } .tbl td:first-child { white-space: nowrap; font-weight: 700; } .tbl code { font: 600 13px/1.3 ui-monospace, Menlo, monospace; }
+  .tbl .was { opacity: 0.6; text-decoration: line-through; }
+  .bare .tbl-wrap { display: none; }
+  @media (prefers-reduced-motion: reduce) { .blink, .seg.pend { animation: none; } .seg.pend { background: var(--ghost); color: var(--ink); outline: 2px solid var(--ink); outline-offset: -2px; } .cta { transition: none; } .cta:active { transform: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Uygulama ekranları (0.1)</h1>
+  <p>Üç sekme: Saat, Yüzler, Ayarlar. Her telefon kendi içinde çalışır: sekmelere, satırlara ve düğmelere dokunabilirsin. İlk açılış ekranı ayrı dosyada.</p>
+  <p><b>Faz 10 taslağı (25 Aralık):</b> Yüzler → Alarm (liste ve düzenleme), Saat → Pil (Pil takıldı satırı kalktı, son 4 gün), Ayarlar → Dil, Uygulama hakkında, 00 ve PL metinleri, Dosyadan mod ekle → Saat meşgul (üç hâl). Yeni ve değişen metinler en altta ilk tabloda.</p>
+  <p>Görev 7.7 taslağı (Faz 7: mod bilgisi, paket modları, her modun kısa özeti) sayfanın sonunda; onay tabloları en altta.</p>
+  <p class="langs">Ekran dili: <a href="?lang=tr" data-lang="tr">Türkçe</a> <a href="?lang=en" data-lang="en">English</a> <a href="?lang=de" data-lang="de">Deutsch</a></p>
+</header>
+<main id="board"></main>
+
+<script src="metinler.js"></script>
+<script src="denetim.js"></script>
+<script>
+// Faz 10 metinleri kullanıcı onayıyla (25 Aralık 2026) lib/l10n/app_{tr,en,de}.arb dosyalarına taşındı; taslak katmanı kalktı.
+// Onay tablosu aynı anahtarları ARB'den (metinler.js) gösterir.
+const F10_KEYS = ['aboutAppBody', 'modSummarySleep', 'importBusy', 'importBusySeconds', 'importBusyWaiting', 'languageBody', 'batteryBody', 'findBody', 'findBodyMacOff'];
+</script>
+<script>
+// Taslak katmanı (L10N_TASLAK) kalktı: onaylanan modAboutRow, importSendTitle, importSendBody Görev 8.7b'de, saatin ışığı
+// (aisik, aisikeski) metinleri Görev 9.6'da lib/l10n/app_{tr,en,de}.arb dosyalarına taşındı. Taslak yalnız metinler.js'ten okur.
+</script>
+<script>
+// Görev 7.7 taslak metinleri kullanıcı onayıyla (24 Aralık 2026) Görev 7.8'de lib/l10n/app_{tr,en,de}.arb dosyalarına
+// taşındı; taslak artık yalnız metinler.js'ten (ARB) okur. Onay tablosu aşağıda aynı anahtarları ARB'den gösterir.
+const F7_KEYS = ['modNoAbout', 'rowAuthorName', 'rowGithubName', 'rowModVersion', 'authorNameNote', 'authorGithubNote', 'authorNew',
+  'authorNameChangedTaken', 'importManifestIgnored', 'rowSource', 'valueSourceFile', 'valueSourceBundled', 'rowNewerVersion', 'modKeysTitle',
+  'a11yBundledMode', 'modStarLegend'];
+</script>
+<script>
+// Ekrandaki bütün metinler lib/l10n/app_*.arb dosyalarından gelir (t('anahtar')). Bu dosyada ekranda görünen metin yazılmaz.
+// Çevrilmeyenler: saatin kendi ekranındaki yazılar (LAP, AL, bOOt …), "BLE91" adı, birimler, örnek veriler.
+const inv = x => `<span class="inv">${x}</span>`;
+const p2 = n => String(n).padStart(2, '0');
+const DAY = [['PZ','PT','SA','CA','PE','CU','CT'], ['SU','MO','TU','WE','TH','FR','SA']];      // saatin gösterdiği kısaltmalar
+const LANGS = [['tr', 'Türkçe'], ['en', 'English']];      // dil adları kendi dillerinde yazılır, çevrilmez
+const Q = new URLSearchParams(location.search);
+// Saatte saklanan ayarlar (taslakta bellekte); dokununca değişir.
+const LDUR = [1, 2, 3, 5], LCOL = ['colorGreen', 'colorBlue', 'colorRed', 'colorYellow', 'colorCyan', 'colorPurple', 'colorWhite'];
+const V = { lb: false, lbm: 1, hm: 0, hs: 0, fmt: 0, lang: 0, alarm: true, chime: false, ah: 7, am: 30, ch: 0, cm: 5, cs: 0, sleep: 1, dur: 1, bg: true, chk: true, nLow: true, nNew: true, nLost: true, cur: 'al', mf: 1, ma: 1, theme: +(Q.get('theme') === 'dark'), ui: LANGS.findIndex(l => l[0] === LANG), gbip: 1, gclose: 4, gdisp: 0, ldur: 1, lcol: 6, aldays: 62, altune: 0, alsnz: 1 };   // ışık: 2 sn beyaz (dev21 saatinin bugünkü L ışığı, LED_ON_COLOR 7)
+const PHONE = ['hm', 'hs', 'bg', 'chk', 'nLow', 'nNew', 'nLost', 'theme', 'ui'];      // telefonda saklanan ayarlar; saate yazılmaz
+const DUR = ['30', '60', '90', '120'], ONOFF = [t('commonOff'), t('commonOn')], ONOFFV = [t('valueOff'), t('valueOn')];
+const SLEEP = ['sleepOff', 'sleepNight', 'sleepAlways'].map(k => t(k)), SLEEPV = ['valueSleepOff', 'valueSleepNight', 'valueSleepAlways'].map(k => t(k));
+const SLEEPH = ['sleepOffTitle', 'sleepNightTitle', 'sleepAlwaysTitle'], SLEEPP = ['sleepOffBody', 'sleepNightBody', 'sleepAlwaysBody'];
+const FMT = ['format24', 'format12'];
+const nOn = () => V.nLow + (V.chk && V.nNew) + V.nLost;
+const alarmT = () => `${p2(V.ah)}:${p2(V.am)}`;
+// Faz 10 alarm listesi örneği: ilk yer V'deki saat; öbürleri örnek veri. days: bit 0 pazar … bit 6 cumartesi; 0 tek sefer.
+const ALS = [{ h: 7, m: 30, on: true }, { h: 9, m: 0, days: 65, on: true }, { h: 6, m: 15, days: 0, on: false }];
+const hm = a => a === ALS[0] ? alarmT() : `${p2(a.h)}:${p2(a.m)}`;
+const WEEK = [1, 2, 3, 4, 5, 6, 0];      // pazartesi başta (tr, de, en-GB)
+const wdName = (d, w) => new Intl.DateTimeFormat(LANG, { weekday: w }).format(new Date(2026, 11, 20 + d));      // 20.12.2026 pazar
+const dayName = d => wdName(d, 'long');
+const nextAlarmDay = () => (new Date().getDay() + 1) % 7;
+const daysText = d => d === 0 ? t('alarmOnce') : d === 127 ? t('alarmDaily') : d === 62 ? t('alarmWeekdays') : d === 65 ? t('alarmWeekend') : WEEK.filter(i => d & (1 << i)).map(i => wdName(i, 'short')).join(' ');
+const alarmRows = del => [{ days: true, l: t('rowDays') }, { l: t('rowTune'), ch: 'altune', o: [t('tuneClassic'), t('tuneSlow'), t('tuneFast'), t('tuneRising')] },
+  { l: t('actionPlayOnWatch'), v: '', go: 'href:#' }, { l: t('rowSnooze'), ch: 'alsnz', o: ONOFF }, ...(del ? [{ gap: true }, { l: t('actionDeleteAlarm'), v: '', go: 'fal' }] : [])];
+const edT = s => s.ed.map(([k, , , w]) => String(+V[k]).padStart(w, '0')).join(':');
+const val = x => typeof x === 'function' ? x() : x;
+const H = (k, p) => t(k, p).split('\n');                  // başlık: satır sonu çevirinin içindedir
+const hOf = s => s.ed ? [edT(s)] : val(s.h);
+const day = () => DAY[V.lang][new Date().getDay()];
+// Örnek veriler
+const D = { ver: '0.1.0', next: '0.1.1', bat: () => t('valueBattery', { percent: pct(100), days: 124 }), lastSeen: t('valueYesterday', { time: '14:20' }), lastSync: t('valueToday', { time: '22:41' }),
+  number: '+00 12 345 67 89', note: { tr: 'Alarm telefondan ayarlanır.', en: 'The alarm can be set from the phone.' }[LANG] };
+
+// Modlar: saatin menülerinde duran ekranlar. Dizinin sırası saatteki sıradır. where: 0 ana menü, 1 ikinci menü, 2 kapalı, 3 menüde durmaz.
+// fixed: yeri değişmez (saat yüzü). keep: kapatılamaz (00: telefon buradan eşleşir). mod: sonradan eklenmiş, kaldırılabilir.
+const M = [
+  { id: 'saat', chip: () => day(), n: 'faceClock', where: 0, page: 'fsaat', v: () => t(FMT[V.fmt]), fixed: true },
+  { id: 'al', chip: 'AL', n: 'faceAlarm', where: 0, page: 'fal', v: () => V.alarm ? alarmT() : t('valueOff') },
+  { id: 'st', chip: 'ST', n: 'faceCountdown', where: 0, page: 'fst', v: () => edT(P.fst) },
+  { id: '00', chip: '00', n: 'faceInfo', where: 0, page: 'f00', v: () => t('valueDays', { days: 124 }), keep: true },
+  { id: 'wa', chip: 'WA', n: 'rowLostScreen', where: 3, page: 'fwa', v: () => t('valueNumberSaved') },
+];
+const CAT = ['PL', '2F', 'Ht', 'HA', '8'];      // eklenebilecek modlar (ikinci menü araçları); eklenince ikinci menünün sonuna gider
+const MODS = { PL: ['modeFind', 'fbu'], '2F': ['mode2fa', 'f2f'], Ht: ['modeHttp', 'fht'], HA: ['modeHa', 'fha'], '8': ['modeBall', 'fball'] };
+// Her bizim modun kısa özeti (karar 11). Saate yüklemeden önce görünür: Modlar listesinde adın altında ve modun sayfasında başlığın altında.
+const SUM = { saat: 'modSummaryClock', al: 'modSummaryAlarm', st: 'modSummaryCountdown', '00': 'modSummarySleep', wa: 'modSummaryLost',
+  PL: 'modSummaryFind', '2F': 'modSummary2fa', Ht: 'modSummaryHttp', HA: 'modSummaryHa', '8': 'modSummaryBall' };
+const mod = c => ({ id: c, chip: c, n: MODS[c][0], page: MODS[c][1], where: 1, mod: true });
+const MODPAGES = ['fbu', 'fbumac', 'fring', 'f2f', 'f2fnone', 'f2facc', 'fht', 'fhtnone', 'fha', 'fhanone', 'fhakey', 'fball'];
+// İkinci menünün örnek verileri. 2F anahtarları yalnız saatte durur (telefonda kopyası yok); Ht istekleri telefonda durur (isteği telefon yapar); HA anahtarı hem saatte hem telefonda.
+const TOTP = [{ c: 'GH', n: 'GitHub', at: '03.11.2026' }, { c: 'CF', n: 'Cloudflare', at: '12.12.2026' }];
+const HT = [['keyA', 'ev.local/isik'], ['keyALong', 'ev.local/kapi'], ['keyL', ''], ['keyLLong', '']];
+const LBM = ['2', '5', '10'];
+const HAKEY = '5f3a 9c21 0b7e 44d8 a1c6 2e90 7f15 b3d4';
+// Giriş alanı türleri: tür, klavye, ekran okuyucu adı, örnek, en çok harf, geçerli mi.
+const FK = { tel: { type: 'tel', im: 'tel', a: 'a11yLostNumber', ph: '+…', ok: v => /\d/.test(v) },
+  key: { type: 'text', im: 'text', a: 'a11yTotpKey', ph: '…', cap: 'characters', ok: v => /^[A-Z2-7]{16,}=*$/i.test(v.replace(/\s/g, '')) },
+  short: { type: 'text', im: 'text', a: 'a11yTotpLabel', ph: '…', cap: 'characters', max: 2, ok: v => v.trim().length > 0 },
+  url: { type: 'url', im: 'url', a: 'a11yHttpUrl', ph: 'https://…', ok: v => /\S+\.\S+/.test(v) } };
+const fk = s => FK[s.fk || 'tel'];
+const WHERE = ['valueInMain', 'valueInSecond', 'valueOff', 'valueWhenLost'];
+let PS = null;                                    // o an çizilen ekran (örnek ekranlar kendi verisini taşır)
+const all = () => PS?.demo && !M.some(m => m.where === 1) ? [...M, ...PS.demo] : M;
+const inMenu = w => all().filter(m => m.where === w);
+const cur = () => val(PS?.fix) || M.find(m => m.id === V.cur) || M[1];
+const menuRows = w => inMenu(w).map(m => ({ chip: val(m.chip), l: t(m.n), v: m.v ? m.v() : '', go: PS?.off ? null : m.page || 'modyer', mid: m.id }));
+const offOf = (id, o) => ({ ...P[id], off: true, cta: null, ro: true, p: [t('offBody', { when: D.lastSeen })], ...o });
+// Satır türleri: nav (go), bilgi (v), seçim (ch; Kapalı | Açık da bir seçimdir). list: liste yüksekliği. ed: birim başına artır-azalt satırı.
+// name: yalnız bu taslak panosundaki başlık (uygulamada görünmez).
+// Ana ekranın başlık önceliği: bOOt > yarıda kaldı > pil az > yeni yazılım > numara yok > bağlı. Saat yoksa: aranıyor (kısa) > bağlı değil.
+const P = {
+  // ── Saat sekmesi
+  home:      { g: 'Saat', name: 'Ana ekran: bağlı', tab: 'saat', h: H('homeConnectedTitle'),
+               rows: [{ l: t('rowTimeSync'), v: D.lastSync, go: 'async' }, { l: t('rowBattery'), v: D.bat(), go: 'pil' }, { l: t('rowVersions'), v: D.ver, go: 'upnone' }] },
+  homenew:   { g: 'Saat', name: 'Ana ekran: kayıp numarası yok', tab: 'saat', h: H('homeConnectedTitle'),
+               rows: [{ l: t('rowBattery'), v: D.bat(), go: 'pil' }, { l: t('rowLostScreen'), v: t('valueNoNumber'), go: 'fwanone' }], cta: [t('homeAddNumberAction'), 'fwanew'] },
+  homeup:    { g: 'Saat', name: 'Ana ekran: yeni yazılım', tab: 'saat', h: H('homeConnectedTitle'),
+               rows: [{ l: t('rowBattery'), v: D.bat(), go: 'pil' }, { l: t('rowUpdateAvailable'), v: t('valueWatchUpdate', { version: D.next }), go: 'upready' }], cta: [t('actionInstallVersion', { version: D.next }), 'upready'] },
+  homelow:   { g: 'Saat', name: 'Ana ekran: pil az', tab: 'saat', h: H('homeLowTitle'), p: [t('homeLowBody', { days: 6 })],
+               rows: [{ l: t('rowBattery'), v: t('valueBattery', { percent: pct(8), days: 6 }), go: 'pil' }, { l: t('rowVersions'), v: D.ver, go: 'upnone' }] },
+  homefind:  { g: 'Saat', name: 'Ana ekran: aranıyor', tab: 'saat', off: true, h: H('searchTitle'), cursor: true, p: [t('homeSearchBody')], scan: true, auto: ['homeoff', 6000] },
+  homeoff:   { g: 'Saat', name: 'Ana ekran: bağlı değil', tab: 'saat', off: true, h: H('homeOffTitle'),
+               rows: [{ l: t('rowLastConnection'), v: D.lastSeen }, { l: t('rowBatteryLastRead'), v: D.bat(), go: 'pil' }, { l: t('rowNotConnecting'), v: '', go: 'homehelp' }] },
+  homehelp:  { g: 'Saat', name: 'Saat bağlanmıyor', tab: 'saat', off: true, back: [t('tabWatch'), 'homeoff'], h: H('lostTitle'),
+               p: [t('homeHelpBody', { chip: inv('bL On') })], cta: [t('actionSearchAgain'), 'homefind'] },
+  homebt:    { g: 'Saat', name: 'Telefonda Bluetooth kapalı', tab: 'saat', off: true, h: H('btOffTitle'), p: [t('homeBtOffBody')] },
+  homeboot:  { g: 'Saat', name: 'Kurtarma: saat bOOt’ta', tab: 'saat', off: true, h: ['bOOt'], p: [t('homeBootBody')], cta: [t('actionInstallSoftware'), 'uprun'] },
+  async:     { g: 'Saat', name: 'Saat ayarı', tab: 'saat', back: [t('tabWatch'), 'home'], h: H('syncTitle'), p: [t('syncBody', { when: D.lastSync })], cta: [t('syncAction'), 'wr:async'] },
+  pil:       { g: 'Saat', name: 'Pil', tab: 'saat', list: true, back: [t('tabWatch'), 'home'], h: H('valueDays', { days: 124 }), p: [t('batteryBody')],
+               rows: [{ l: t('rowCharge'), v: pct(100) }, { l: t('rowVoltage'), v: t('valueMillivolts', { value: 2980 }) }, { l: t('rowAverageDraw'), v: t('valueMicroamps', { value: 25 }) } ] },      // Faz 10: 'Pil takıldı' satırı kalktı (kullanıcı kararı: gerilim ve son 4 günün harcaması yeter)
+  upnone:    { g: 'Saat', name: 'Yazılım: güncel', tab: 'saat', back: [t('tabWatch'), 'home'], h: H('upToDateTitle'),
+               rows: [{ l: t('rowAppVersion'), v: D.ver }, { l: t('rowWatchSoftware'), v: D.ver, go: 'asaat' }, { l: t('rowLastCheck'), v: D.lastSync }], cta: [t('actionCheckAgain'), 'upready'] },
+  upnonehata: { g: 'Saat', name: 'Sürümler: yayın bilgisi alınamadı', tab: 'saat', back: [t('tabWatch'), 'home'], h: H('upToDateTitle'), p: [t('appCheckFail')],
+               rows: [{ l: t('rowAppVersion'), v: D.ver }, { l: t('rowWatchSoftware'), v: D.ver, go: 'asaat' }, { l: t('rowLastCheck'), v: D.lastSeen }], cta: [t('actionCheckAgain'), 'upnone'] },
+  // Uygulamanın yeni sürümü (30 Aralık 2026): GitHub'dan iner; saat yazılımı onun içindedir. Kurulumu Android sorar.
+  upnoneapp: { g: 'Saat', name: 'Sürümler: uygulamanın yenisi var', tab: 'saat', back: [t('tabWatch'), 'home'], h: H('updateAvailableTitle'),
+               rows: [{ l: t('rowAppVersion'), v: D.ver }, { l: t('rowWatchSoftware'), v: D.ver, go: 'asaat' }, { l: t('rowLastCheck'), v: D.lastSync }], cta: [t('actionUpdateApp'), 'uanew'] },
+  uanew:     { g: 'Saat', name: 'Uygulama: yenisi var (Android)', tab: 'saat', back: [t('rowVersions'), 'upnoneapp'], h: H('updateReadyTitle', { version: D.next }), p: [t('appUpdateBody', { size: 59 })], cta: [t('actionDownload'), 'uadown'] },
+  uanewmac:  { g: 'Saat', name: 'Uygulama: yenisi var (Mac)', tab: 'saat', back: [t('rowVersions'), 'upnoneapp'], h: H('updateReadyTitle', { version: D.next }), p: [t('appUpdateMacBody')], cta: [t('actionOpenDownloads'), 'uanewmac'] },
+  uanewios:  { g: 'Saat', name: 'Uygulama: yenisi var (iPhone)', tab: 'saat', back: [t('rowVersions'), 'upnoneapp'], h: H('updateReadyTitle', { version: D.next }), p: [t('appUpdateIosBody')] },
+  uadown:    { g: 'Saat', name: 'Uygulama: iniyor', tab: 'saat', notabs: true, h: H('appDownTitle'), cursor: true, p: [t('appDownBody')], prog: 42, auto: ['uainst', 4200] },
+  uainst:    { g: 'Saat', name: 'Uygulama: indi, Android onay ister', tab: 'saat', back: [t('rowVersions'), 'upnoneapp'], h: H('appInstTitle'), p: [t('appInstBody')], cta: [t('actionInstallApp'), 'upnone'] },
+  uafailnet: { g: 'Saat', name: 'Uygulama: indirme bitmedi', tab: 'saat', back: [t('rowVersions'), 'upnoneapp'], h: H('writeFailTitle'), p: [t('appFailNet')], cta: [t('actionRetry'), 'uadown'] },
+  uafaildosya: { g: 'Saat', name: 'Uygulama: dosya doğrulanamadı', tab: 'saat', back: [t('rowVersions'), 'upnoneapp'], h: H('writeFailTitle'), p: [t('appFailFile')], cta: [t('actionRetry'), 'uadown'] },
+  uafailyer: { g: 'Saat', name: 'Uygulama: telefonda yer yok', tab: 'saat', back: [t('rowVersions'), 'upnoneapp'], h: H('writeFailTitle'), p: [t('appFailSpace')], cta: [t('actionRetry'), 'uadown'] },
+  uafailandroid: { g: 'Saat', name: 'Uygulama: Android kurmadı', tab: 'saat', back: [t('rowVersions'), 'upnoneapp'], h: H('writeFailTitle'), p: [t('appFailInstall')], cta: [t('actionRetry'), 'uadown'] },
+  asaat:     { g: 'Saat', name: 'Saat hakkında', tab: 'saat', list: true, back: [t('rowVersions'), 'upnone'], h: H('aboutWatchOkTitle'),      // çökme varsa ya da bir parça çalışmıyorsa: aboutWatchBadTitle
+               rows: [{ l: t('rowWatchSoftware'), v: D.ver }, { l: t('rowBoard'), v: '01.05.00' }, { l: t('rowCrystal'), v: t('valueWorking') }, { l: t('rowCrashes'), v: t('valueNone') },
+                 { l: t('rowStorage'), v: t('valueBytesUsed', { bytes: 212 }) }, { l: t('rowKnock'), v: t('valueWorking') }] },
+  upready:   { g: 'Saat', name: 'Yazılım: yenisi hazır', tab: 'saat', back: [t('tabWatch'), 'homeup'], h: H('updateReadyTitle', { version: D.next }),
+               p: [D.note, t('updateReadyBody')], cta: [t('actionInstallVersion', { version: D.next }), 'uprun'] },
+  uprun:     { g: 'Saat', name: 'Yazılım: yazılıyor', tab: 'saat', notabs: true, h: H('updateRunTitle'), cursor: true,
+               p: [t('updateRunBody', { chip: inv('bOOt') })], prog: 42, auto: ['updone', 4200] },
+  updone:    { g: 'Saat', name: 'Yazılım: yazıldı', tab: 'saat', done: true, h: H('updateDoneTitle'), p: [t('updateDoneBody', { version: D.next })], cta: [t('commonContinue'), 'home'] },
+  upfail:    { g: 'Saat', name: 'Yazılım: yarıda kaldı', tab: 'saat', off: true, h: H('updateFailTitle'),
+               p: [t('updateFailBody', { chip: inv('bOOt') })], cta: [t('actionInstallAgain'), 'uprun'] },
+  // ── Yüzler sekmesi: saatin ana menüsü, saatteki sırayla
+  yuzler:    { g: 'Yüzler', name: 'Yüzler: ana menü', tab: 'yuzler', menu: 0, list: true, h: H('tabFaces'), p: [t('facesBody')], rows: () => menuRows(0) },
+  fsaat:     { g: 'Yüzler', name: 'Saat yüzü', tab: 'yuzler', back: [t('tabFaces'), () => V.up || 'yuzler'], face: day, h: () => H(FMT[V.fmt]),
+               rows: () => [{ l: t('rowFormat'), ch: 'fmt', o: FMT.map(k => t(k)) }] },      // Faz 10: gün adlarının dili uygulamanın dilidir, ayrı satır yok
+  // Faz 10: alarm listesi (uygulamada dev7'den beri var; taslak geride kalmıştı). Altı yer; AL işaretli ilk alarm saatin tuşlarıyla da kurulur.
+  fal:       { g: 'Yüzler', name: 'Alarm: liste', tab: 'yuzler', list: true, back: [t('tabFaces'), () => V.up || 'yuzler'], face: 'AL', live: true, say: 'a11yAlarmTime', h: () => [alarmT()],
+               p: () => [t('alarmNext', { day: dayName(nextAlarmDay()) }) + ' ' + t('alarmsBody', { chip: inv('AL') })],
+               rows: () => [...ALS.map((a, i) => ({ chip: i ? '' : 'AL', l: hm(a), v: t(a.on ? 'valueOn' : 'valueOff'), sub: daysText(i ? a.days : V.aldays), go: i ? 'falbir' : 'faledit', aria: t('a11yAlarmOnOff', { time: hm(a) }) })),
+                 { l: t('rowChime'), ch: 'chime', o: ONOFF }], cta: [t('actionAddAlarm'), 'falnew'] },
+  // Bir alarm: saat, günler, ritim, erteleme. Saate tek seferde yazılır ve alarm açılır. İlk alarm silinmez.
+  faledit:   { g: 'Yüzler', name: 'Alarm: düzenle (ilk alarm)', tab: 'yuzler', list: true, back: [t('faceAlarm'), 'fal'], face: 'AL', live: true, say: 'a11yAlarmTime', ed: [['ah', t('unitHour'), 23, 2], ['am', t('unitMinute'), 59, 2]],
+               p: () => [V.aldays ? (V.alsnz ? t('alarmSnoozeBody') : '') : t('alarmEditBody')].filter(Boolean),
+               rows: () => alarmRows(false), cta: [t('actionWriteToWatch'), 'wr:fal'] },
+  fst:       { g: 'Yüzler', name: 'Geri sayım süresi', tab: 'yuzler', list: true, back: [t('tabFaces'), () => V.up || 'yuzler'], face: 'CN', live: true, say: 'a11yCountdownTime', p: [t('countdownBody')],
+               ed: [['ch', t('unitHour'), 9, 1], ['cm', t('unitMinute'), 59, 2], ['cs', t('unitSecond'), 59, 2]], cta: [t('actionWriteToWatch'), 'wr:yuzler'] },
+  f00:       { g: 'Yüzler', name: 'Bilgi (00): ekran uykusu ayarı', tab: 'yuzler', back: [t('tabFaces'), () => V.up || 'yuzler'], face: '00', h: () => H(SLEEPH[V.sleep]), p: () => [t(SLEEPP[V.sleep])],
+               rows: () => [{ l: t('faceSleep'), ch: 'sleep', o: SLEEP }, ...(V.sleep ? [{ l: t('rowSleepDelay'), ch: 'dur', o: DUR }] : [])] },
+  fwanone:   { g: 'Yüzler', name: 'Kayıp ekranı: numara yok', tab: 'yuzler', back: [t('tabFaces'), () => V.up || 'yuzler'], face: 'WA', h: H('lostNoneTitle'), p: [t('lostBody', { after: t('lostAfter36h') })], cta: [t('actionAddNumber'), 'fwanew'] },
+  fwa:       { g: 'Yüzler', name: 'Kayıp ekranı: numara kayıtlı', tab: 'yuzler', back: [t('tabFaces'), () => V.up || 'yuzler'], face: 'WA', h: H('lostSavedTitle'),
+               p: [t('lostBody', { after: t('lostAfter36h') })], rows: [{ l: t('rowNumber'), v: D.number }], cta: [t('actionChangeNumber'), 'fwaedit'] },
+  fwanew:    { g: 'Yüzler', name: 'Kayıp ekranı: ilk numara', tab: 'yuzler', back: [t('rowLostScreen'), 'fwanone'], face: 'WA', h: H('numberTitle'), field: '', p: [t('numberHint')], cta: [t('actionWriteToWatch'), 'wr:fwa'] },
+  fwaedit:   { g: 'Yüzler', name: 'Kayıp ekranı: numarayı değiştir', tab: 'yuzler', back: [t('rowLostScreen'), 'fwa'], face: 'WA', h: H('numberTitle'), field: D.number, p: [t('numberHint')], cta: [t('actionWriteToWatch'), 'wr:fwa'] },
+  // ── Ayarlar sekmesi: uygulamanın ve bağlantının ayarları
+  // Ayarlar (24 Aralık 2026 taslağı): uygulamadaki satırlar ve sıra. Görünüm ve dil önce, sonra saatle ilgili olanlar,
+  // sonra sürüm ve hakkında; geri alınamayan "Saati unut" boşlukla ayrı, en altta. Mac kilidi yalnız Mac'te (ayarlarmac).
+  ayarlar:   { g: 'Ayarlar', name: 'Ayarlar (telefon)', tab: 'ayarlar', list: true, h: H('tabSettings'),
+               rows: () => [{ l: t('rowTheme'), ch: 'theme', o: [t('themeLight'), t('themeDark')] }, { l: t('rowLanguage'), v: t('langSystem'), go: 'adil' },
+                 { l: t('rowWatchLight'), v: t('valueLight', { seconds: LDUR[V.ldur], color: t(LCOL[V.lcol]) }), go: 'aisik' },
+                 { l: t('rowConnection'), v: t(V.bg ? 'valueBackgroundOn' : 'valueBackgroundOff'), go: 'abag' }, { l: t('rowNotifications'), v: nOn() ? t('valueCountOn', { count: nOn() }) : t('valueOff'), go: 'abild' },
+                 ...(PS?.mac ? [{ l: t('rowMacLock'), v: t('valueOn'), go: 'amac' }] : []),
+                 { l: t('rowVersions'), v: D.ver, go: 'upnone' }, { l: t('rowAboutApp'), v: '', go: 'aapp' },
+                 { gap: true }, { l: t('actionForgetWatch'), v: '', go: 'aforget' }] },
+  adil:      { g: 'Ayarlar', name: 'Uygulama dili', tab: 'ayarlar', list: true, back: [t('tabSettings'), 'ayarlar'], h: H('langSystemTitle'), p: [t('languageBody')],
+               rows: [{ l: t('langSystem'), v: 'Türkçe' }, { l: 'Türkçe', v: '' }, { l: 'English', v: '' }, { l: 'Deutsch', v: '' }] },
+  amac:      { g: 'Ayarlar', name: 'Mac kilidi (yalnız Mac)', tab: 'ayarlar', back: [t('tabSettings'), 'ayarlarmac'], h: H('macLockTitle'), p: [t('macLockBody')],
+               rows: [{ l: t('rowMacLockFind'), ch: 'mf', o: ONOFF }, { l: t('rowMacLockAway'), ch: 'ma', o: ONOFF }], cta: [t('actionLockNow'), 'amac'] },
+  abag:      { g: 'Ayarlar', name: 'Bağlantı', tab: 'ayarlar', back: [t('tabSettings'), 'ayarlar'], h: () => H(V.bg ? 'connBgTitle' : 'connFgTitle'), p: () => [t(V.bg ? 'connBgBody' : 'connFgBody')],
+               rows: () => [{ l: t('rowBackground'), ch: 'bg', o: ONOFF }, { l: t('rowUpdateCheck'), ch: 'chk', o: ONOFF }] },
+  // Saatin ışığı (kullanıcı onayı 24 Aralık 2026, dev22 ile gelir): kartın renkli LED'i. Seçilen renk L'de, geri sayım
+  // bitişinde ve modların ışığında kullanılır; Bluetooth hatasının kısa kırmızısı değişmez. Süre 4 seçenek (parça), renk 7 seçenek (seçilebilir liste,
+  // 8.7'deki 5-6 seçenekli ayar gibi). Değiştirince saate yazılır (Saat sekmesindeki ayarlar gibi). Eski saatte tek cümle.
+  aisik:     { g: 'Ayarlar', name: 'Saatin ışığı (dev22, onaylı)', tab: 'ayarlar', list: true, back: [t('tabSettings'), 'ayarlar'], h: H('lightTitle'), p: [t('lightBody')],
+               rows: () => [{ l: t('rowLightDuration'), ch: 'ldur', o: LDUR.map(n => t('valueSecondsLeft', { seconds: n })) }, { grp: t('rowLightColor') }, ...LCOL.map((c, i) => ({ l: t(c), sel: ['lcol', i] }))] },
+  aisikeski: { g: 'Ayarlar', name: 'Saatin ışığı: saat dev22\'den eski', tab: 'ayarlar', back: [t('tabSettings'), 'ayarlar'], h: H('lightTitle'), p: [t('lightOld')] },
+  abild:     { g: 'Ayarlar', name: 'Bildirimler', tab: 'ayarlar', back: [t('tabSettings'), 'ayarlar'], h: () => nOn() ? H('notifCountTitle', { count: nOn() }) : H('notifNoneTitle'),
+               rows: () => [{ l: t('notifLow'), ch: 'nLow', o: ONOFF }, V.chk ? { l: t('notifNew'), ch: 'nNew', o: ONOFF } : { l: t('notifNew'), v: t('valueCheckOff'), go: 'abag' }, { l: t('notifLost'), ch: 'nLost', o: ONOFF }] },
+  // Uygulama hakkında (24 Aralık 2026): BLE91'in ne olduğu ve gizlilik tek paragrafta; Ollee geçmez. Geliştirici: Emek Ulaş
+  // (kullanıcı kararı). Web sitesi (remaker.ch/ble91) ve GitHub (github.com/reporemaker) satırları onaylı ama şimdilik
+  // gizli: uygulama önce APK olarak Ollee'ye gidecek (24 Aralık 2026). Kodda yorum satırı. Lisanslar uygulamada Flutter'ın standart lisans sayfasını açar.
+  aapp:      { g: 'Ayarlar', name: 'Uygulama hakkında', tab: 'ayarlar', list: true, back: [t('tabSettings'), 'ayarlar'], h: H('aboutAppTitle'), p: [t('aboutAppBody')],
+               rows: [{ l: t('rowAppVersion'), v: D.ver }, { l: t('rowDeveloper'), v: 'Emek Ulaş' }, /* gizli: { l: t('rowWebsite'), v: 'remaker.ch/ble91' }, { l: t('rowGithub'), v: 'github.com/reporemaker' }, */ { l: t('rowFirmwareLicence'), v: 'MIT' }, { l: t('rowLicences'), v: '', go: 'aapp' }, { l: t('rowLinkLog'), v: '', go: 'alog' }] },
+  // Bağlantı günlüğü (logs/link.log, teknik dosya): satırları uygulamada gösterilmez (dil karışması olmasın). Telefonda
+  // Paylaş; Mac'te "Finder'da göster" satırı ve Kopyala.
+  alog:      { g: 'Ayarlar', name: 'Bağlantı günlüğü', tab: 'ayarlar', back: [t('rowAboutApp'), 'aapp'], h: H('linkLogTitle'), p: [t('linkLogBody')],
+               cta: [t('actionShare'), 'copy'] },
+  alogbos:   { g: 'Ayarlar', name: 'Bağlantı günlüğü (boş)', tab: 'ayarlar', back: [t('rowAboutApp'), 'aapp'], h: H('linkLogTitle'), p: [t('linkLogBody'), t('linkLogEmpty')] },
+  // Geri alınamayan onay: güvenli seçenek düğmede, "unut" altı çizili bağlantıda (onu açan satırın yerine denk gelmez).
+  aforget:   { g: 'Ayarlar', name: 'Saati unut', tab: 'ayarlar', notabs: true, back: [t('tabSettings'), 'ayarlar'], h: H('forgetTitle'),
+               p: [t('forgetBody')], cta: [t('commonCancel'), 'ayarlar'], more: [t('actionForgetWatch'), 'href:ilk-acilis.html' + location.search] },
+};
+// Saat bağlı değilken her yüz sayfası aynı kurala uyar: son okunan değerler düz yazı, denetim ve düğme yok. Bağlanınca saatteki değerler geçerlidir.
+// Yüzler sekmesinin üç görünümü: Ana menü | İkinci menü | Modlar. İlk ikisi saatteki sırayı gösterir; Modlar bütün modları ve nerede durduklarını.
+P.yuzler2 = { g: 'Yüzler', name: 'Yüzler: ikinci menü (boş)', tab: 'yuzler', menu: 1, list: true, h: H('tabFaces'), p: () => [t(inMenu(1).length ? 'menu2Body' : 'menu2EmptyBody')],
+  rows: () => menuRows(1) };
+P.yuzler2ornek = { ...P.yuzler2, name: 'Yüzler: ikinci menü (dolu)', demo: ['PL', '2F', 'Ht'].map(mod) };
+P.modlar = { g: 'Yüzler', name: 'Yüzler: modlar', tab: 'yuzler', menu: 2, list: true, h: H('tabFaces'),
+  p: () => [t('modesBody')],
+  // saattekiler ve saatte olmayanlar birlikte; "Mod ekle" düğmesi yok, saatte olmayan moda dokununca yükleme sayfası
+  // başka yazarların modları (fx: yalnız örnek sayfada) listenin sonunda, hemen altında "Dosyadan mod ekle" (saat bağlıyken)
+  rows: () => [...all().map(m => ({ chip: val(m.chip), l: t(m.n), v: t(WHERE[m.where]), go: PS?.off ? null : 'modyer', mid: m.id })),
+    ...CAT.map(c => ({ chip: c, l: t(MODS[c][0]), v: t('valueNotInstalled'), go: PS?.off ? null : 'modyer', mid: c })),
+    ...(PS?.fx || []).map(m => ({ l: m.l, aria: t('a11yForeignMode', { name: m.l.slice(1) }), v: t(WHERE[m.where]), go: PS?.off ? null : m.page })),      // "*" modda parça yok: ad zaten "*dE"
+    ...(PS?.off ? [] : [{ l: t('importRow'), v: '', go: 'i7yeni' }]),
+    ...(PS?.fx?.length ? [{ legend: t('modStarLegend') }] : [])] };      // açıklama yalnız listede "*" mod varsa      // taslakta dosya seçici atlanır: seçilmiş dosyanın denetimi açılır
+// Bir modun yeri. Seçim saate yazılır (parça yanıp söner). Saat yüzü oynamaz, 00 kapatılamaz, kayıp ekranı menüde durmaz.
+const absId = () => PS?.absent || V.cur;      // saatte olmayan modun kimliği (örnek kartta sabit, gezinmede dokunulan)
+const absent = () => !!PS?.absent || (!PS?.fix && CAT.includes(V.cur));      // saatte olmayan mod: aynı sayfa, tek "Yer" seçimi (yükle + yerleştir tek işlem)
+P.modyer = { g: 'Yüzler', name: 'Modun yeri', tab: 'yuzler', back: [t('menuModes'), () => V.mup || 'modlar'], face: () => absent() ? absId() : val(cur().chip),
+  h: () => absent() ? H('modNotInstalledTitle') : H(['modMainTitle', 'modSecondTitle', 'modOffTitle', 'modLostTitle'][cur().where]),
+  p: () => [t(SUM[absent() ? absId() : cur().id]), ...(absent() ? [t('modInstallBody')] : cur().fixed ? [t('modClockBody')] : cur().where === 3 ? [t('modLostBody', { after: t('lostAfter36h') })] : cur().keep ? [t('modKeepBody')] : [])],
+  // saatte olmayan modda Yer: hiçbiri seçili olmayan iki parçalı seçim (uygulamadaki gibi; dokununca yüklenir ve o menüye girer)
+  rows: () => { if (absent()) return [{ l: t('menuMode'), v: t(MODS[absId()][0]) }, { l: t('rowPlace'), ch: 'place', o: [t('menuMain'), t('menuSecond')], noflip: true }];
+    const m = cur(), o = [t('menuMain'), t('menuSecond'), t('commonOff')];
+    return [...(m.fixed || m.where === 3 ? [] : [{ l: t('rowPlace'), ch: 'place', o: m.keep ? o.slice(0, 2) : o, noflip: true }]),
+      ...(m.page ? [{ l: t('rowModeSettings'), v: '', go: m.page }] : []), ...(m.mod ? [{ l: t('actionRemoveFromWatch'), v: '', go: 'modsil' }] : [])]; } };
+const DEMO = mod('PL');
+P.modyerYok = { ...P.modyer, name: 'Modun yeri: saatte yok', absent: 'PL' };
+P.modyermod = { ...P.modyer, name: 'Modun yeri: sonradan eklenmiş mod', fix: DEMO };
+P.modyer00 = { ...P.modyer, name: 'Modun yeri: kapatılamayan ekran', fix: M[3] };
+P.modsil = { g: 'Yüzler', name: 'Modu kaldır', tab: 'yuzler', notabs: true, back: [t('rowPlace'), 'modyer'], face: () => val(cur().chip), h: H('removeModeTitle'), p: [t('removeModeBody')],
+  cta: [t('commonCancel'), 'modyer'], more: [t('actionRemoveFromWatch'), 'wr:modlar'], fix: () => M.find(m => m.id === V.cur && m.mod) || DEMO };
+// Saatte olmayan mod da modyer sayfasıdır (absent): Yer'de Ana ya da İkinci seçilince saate yüklenir ve o menünün sonuna
+// girer (tek işlem); ardından ayar sayfası "… menüye eklendi" satırıyla açılır. Taslakta yalnız görünüm.
+P.ayarlarmac = { ...P.ayarlar, name: 'Ayarlar (Mac): Mac kilidi satırı', mac: true };
+P.yuzleroff = offOf('yuzler', { name: 'Yüzler: saat bağlı değil' });
+P.yuzler2off = offOf('yuzler2ornek', { name: 'Yüzler: ikinci menü, saat bağlı değil' });
+P.modlaroff = offOf('modlar', { name: 'Yüzler: modlar, saat bağlı değil' });
+P.faloff = offOf('fal', { name: 'Alarm: saat bağlı değil' });
+// Yazma sonuçları. Seçim parçası: dokununca yanıp söner, saat onaylayınca sabit yanar; olmazsa eski parça yanar ve satırın altına tek cümle gelir.
+P.falbir = { ...P.faledit, name: 'Alarm: düzenle (öbür alarmlar, silinebilir)', rows: () => alarmRows(true) };
+P.falnew = { ...P.faledit, name: 'Alarm: yeni alarm', back: [t('faceAlarm'), 'fal'] };
+P.falwr = { ...P.faledit, name: 'Alarm: saate yazılıyor', busy: true };
+P.f00fail = { ...P.f00, name: 'Ekran uykusu: yazılamadı', p: null, err: t('writeFailedInline') };
+P.wrfail = { g: 'Yüzler', name: 'Ayar yazılamadı', tab: 'yuzler', off: true, back: [t('faceAlarm'), 'fal'], face: 'AL', h: H('writeFailTitle'), p: [t('writeFailBody')], cta: [t('actionRetry'), 'faledit'] };
+P.wrold = { g: 'Yüzler', name: 'Saatteki yazılım eski', tab: 'yuzler', back: [t('faceAlarm'), 'fal'], face: 'AL', h: H('oldFwTitle'), p: [t('oldFwBody')], cta: [t('actionUpdateSoftware'), 'upready'] };
+
+// ── İkinci menü: araçlar. Her yüzün sayfası saatteki yazısını parça olarak gösterir; saat çizimi yok.
+const B2 = () => [t('menuSecond'), () => V.up || 'yuzler2'];
+const acc = () => TOTP[V.acc || 0];
+Object.assign(P, {
+  // PL: saatte A uzun telefonu çaldırır. Geride kaldı uyarısı saatte L uzun ile de açılıp kapanır.
+  fbu:     { g: 'İkinci menü', name: 'PL: Telefonu bul', tab: 'yuzler', back: B2(), face: 'PL', h: H('findTitle'),
+             p: () => [t('findBody', { chip: inv('PL') }), ...(V.lb ? [t('findLeftBody', { minutes: +LBM[V.lbm] })] : [])],
+             rows: () => [{ l: t('rowLeftBehind'), ch: 'lb', o: ONOFF }, ...(V.lb ? [{ l: t('rowLeftBehindAfter'), ch: 'lbm', o: LBM }] : [])] },
+  // Mac'te "Saatten kilitle" kapalıyken saatteki A Mac'te hiçbir şey yapmaz (S8, kullanıcı kararı 25 Aralık 2026).
+  fbumac:  { g: 'İkinci menü', name: 'PL: Telefonu bul (Mac, kilit kapalı)', tab: 'yuzler', back: B2(), face: 'PL', h: H('findTitle'),
+             p: () => [t('findBodyMacOff', { chip: inv('PL') }), ...(V.lb ? [t('findLeftBody', { minutes: +LBM[V.lbm] })] : [])],
+             rows: () => [{ l: t('rowLeftBehind'), ch: 'lb', o: ONOFF }, ...(V.lb ? [{ l: t('rowLeftBehindAfter'), ch: 'lbm', o: LBM }] : [])] },
+  // Saat telefonu çaldırınca uygulama bu ekranla öne gelir; ekran ters döner, tek iş susturmak.
+  fring:   { g: 'İkinci menü', name: 'PL: telefon çalıyor', tab: 'yuzler', notabs: true, done: true, face: 'PL', h: H('ringTitle'), cursor: true, p: [t('ringBody')], cta: [t('actionStopRing'), 'fbu'] },
+  // 2F: kodu saat hesaplar; uygulama kodu göstermez, yalnız hesapları yönetir.
+  f2f:     { g: 'İkinci menü', name: '2F: hesaplar', tab: 'yuzler', list: true, back: B2(), face: '2F', h: H('totpCountTitle', { count: TOTP.length }), p: [t('totpBody')],
+             rows: () => TOTP.map((a, i) => ({ chip: a.c, l: a.n, v: '', go: 'f2facc', acc: i })), cta: [t('actionAddAccount'), 'f2fkey'] },
+  f2fnone: { g: 'İkinci menü', name: '2F: hesap yok', tab: 'yuzler', back: B2(), face: '2F', h: H('totpNoneTitle'), p: [t('totpBody')], cta: [t('actionAddAccount'), 'f2fkey'] },
+  f2fkey:  { g: 'İkinci menü', name: '2F: anahtar', tab: 'yuzler', back: [t('mode2fa'), 'f2f'], face: '2F', h: H('totpKeyTitle'), field: '', fk: 'key', p: [t('totpKeyHint')],
+             cta: [t('commonContinue'), 'f2fname'] },
+  f2fname: { g: 'İkinci menü', name: '2F: kısa ad', tab: 'yuzler', back: [t('commonBack'), 'f2fkey'], face: '2F', h: H('totpLabelTitle'), field: '', fk: 'short', p: [t('totpLabelHint')], cta: [t('actionWriteToWatch'), 'wr:f2f'] },
+  f2facc:  { g: 'İkinci menü', name: '2F: bir hesap', tab: 'yuzler', back: [t('mode2fa'), 'f2f'], face: () => acc().c, h: () => [acc().n], p: [t('totpAccountBody')],
+             rows: () => [{ l: t('rowWatchName'), v: acc().c }, { l: t('rowAdded'), v: acc().at }, { l: t('actionDeleteFromWatch'), v: '', go: 'f2fdel' }] },
+  f2fdel:  { g: 'İkinci menü', name: '2F: hesabı sil', tab: 'yuzler', notabs: true, back: [t('commonBack'), 'f2facc'], face: () => acc().c, h: H('totpDeleteTitle'), p: [t('totpDeleteBody')],
+             cta: [t('commonCancel'), 'f2facc'], more: [t('actionDeleteFromWatch'), 'wr:f2f'] },
+  // Ht: dört tuş, her biri telefonda saklanan bir istek. Telefon bağlı değilse istek gitmez.
+  fht:     { g: 'İkinci menü', name: 'Ht: istekler', tab: 'yuzler', list: true, back: B2(), face: 'Ht', h: H('httpCountTitle', { count: HT.filter(k => k[1]).length }), p: [t('httpBody', { chip: inv('Ht') })],
+             rows: () => HT.map(([k, u]) => ({ l: t(k), v: u || t('valueEmpty'), go: u ? 'fhtedit' : 'fhtnew' })) },
+  fhtnone: { g: 'İkinci menü', name: 'Ht: istek yok', tab: 'yuzler', list: true, back: B2(), face: 'Ht', h: H('httpNoneTitle'), p: [t('httpBody', { chip: inv('Ht') })],
+             rows: () => HT.map(([k]) => ({ l: t(k), v: t('valueEmpty'), go: 'fhtnew' })) },
+  fhtedit: { g: 'İkinci menü', name: 'Ht: bir tuşun isteği', tab: 'yuzler', list: true, back: [t('modeHttp'), 'fht'], face: 'Ht', h: H('httpEditTitle'), field: 'https://' + HT[0][1], fk: 'url', p: [t('httpEditHint')],
+             rows: () => [{ l: t('rowMethod'), ch: 'hm', o: ['GET', 'POST'], noflip: true }, { l: t('rowOnWatch'), ch: 'hs', o: [t('httpShowCode'), t('httpShowReply')] }, { l: t('actionClearButton'), v: '', go: 'fht' }],
+             cta: [t('actionSave'), 'fht'] },
+  // HA: saat Home Assistant'a telefonsuz yayın yapar. Anahtarı uygulama üretir, saate yazar, kullanıcı Home Assistant'a girer.
+  fha:     { g: 'İkinci menü', name: 'HA: hazır', tab: 'yuzler', back: B2(), face: 'HA', h: H('haReadyTitle'), p: [t('haBody')],
+             rows: [{ l: t('rowDevice'), v: 'BLE91 4F2A' }, { l: t('rowKey'), v: '', go: 'fhakey' }] },
+  fhanone: { g: 'İkinci menü', name: 'HA: anahtar yok', tab: 'yuzler', back: B2(), face: 'HA', h: H('haNoKeyTitle'), p: [t('haBody')], cta: [t('actionMakeKey'), 'wr:fhakey'] },
+  fhakey:  { g: 'İkinci menü', name: 'HA: anahtar', tab: 'yuzler', back: [t('modeHa'), 'fha'], face: 'HA', h: H('haKeyTitle'), p: [t('haKeyBody'), `<span class="key">${HAKEY}</span>`],
+             rows: [{ l: t('actionNewKey'), v: '', go: 'fhanew' }], cta: [t('actionCopy'), 'copy'] },
+  fhanew:  { g: 'İkinci menü', name: 'HA: yeni anahtar', tab: 'yuzler', notabs: true, back: [t('commonBack'), 'fhakey'], face: 'HA', h: H('haNewTitle'), p: [t('haNewBody')],
+             cta: [t('commonCancel'), 'fhakey'], more: [t('actionNewKey'), 'wr:fhakey'] },
+  // 8: ayarı yok. Sayfa saatin göstereceği beş cevabı ve anlamlarını listeler.
+  fball:   { g: 'İkinci menü', name: '8: karar topu', tab: 'yuzler', list: true, back: B2(), face: '8', h: H('ballTitle'), p: [t('ballBody', { chip: inv('8') })],
+             rows: [['YES', 'ballYes'], ['nO', 'ballNo'], ['50-50', 'ballHalf'], ['SurE', 'ballSure'], ['SOOn', 'ballSoon']].map(([c, k]) => ({ chip: c, l: t(k), v: '' })) },
+});
+P.fhtnew = { ...P.fhtedit, name: 'Ht: boş tuşa istek', field: '', rows: () => P.fhtedit.rows().slice(0, 2) };
+
+// ── Dosyadan mod ekle (Görev 4.8 taslağı): başka yazarların modları (.romod). Uygulama yalnız taşır, hiçbir şey imzalamaz;
+// dosya telefonda saklanmaz. Yuvayı uygulama seçer, kullanıcı yuva görmez. Son söz saatin: saatte parmak izi görünür, A kurar, L iptal eder.
+// Sıra (dev22, Görev 9.5): denetim, yer, "Saatte onayla" (veri henüz gitmedi), A, "Saate gönderiliyor", kuruldu. L ya da süre
+// veriden önce olur: saate hiçbir görüntü gitmez. Eski saatte (dev21 ve öncesi) bugünkü sıra: önce gönderim, sonra onay (iyukleeski).
+// Saat çizimi yok: saatteki parmak izi sayfaları çizilmez, yalnız metin. Örnek veriler: ad (görüntü başlığındaki iki harf), parmak izleri, boyut.
+const G4 = 'Dosyadan mod ekle';
+const FX = { chip: 'dE', fp: '3H8C2n 9E0r6G', full: ['5f3a 9c21 0b7e 44d8', 'a1c6 2e90 7f15 b3d4', '8e07 c2d9 61fa 0b3e', '9d44 27c1 e5a8 3f60'], kb: 2.4 };
+const star = n => '*' + n;      // "*" uygulamanın koyduğu işaret: kodda eklenir, dosyadaki addan gelmez (ARB'de yok)
+const FXM = { id: 'y:dE', chip: 'dE', l: star('dE'), where: 1, page: 'iyabanci' };      // saatte kurulu yabancı mod (dev20: adı ve parmak izi saatten)
+const FX19 = { id: 'y:9', l: star(t('foreignModeFallback', { slot: 9 })), where: 2, page: 'iyabanci19' };      // dev19: adı bilinmiyor
+const kb = n => t('valueKilobytes', { value: new Intl.NumberFormat(LANG).format(n) });
+const fpP = () => [`${t('importWatchFpLabel')}<br><span class="key fp">${FX.fp}</span>`, `${t('importFullFpLabel')}<br><span class="key">${FX.full.join('<br>')}</span>`];
+const BM = [t('menuModes'), 'imodlar'];
+// Denetim: saate bir şey gönderilmez. Başlık modun adı; yazar cümlesi, saatte görülecek ve tam parmak izi. Güncellemede yer seçimi yok (mod yerinde kalır).
+const ichk = (name, author, up) => ({ g: G4, name, tab: 'yuzler', list: true, back: BM, h: [FXM.l],
+  p: [t(author), ...(up ? [t('importUpdateNote')] : []), ...fpP()], rows: [{ l: t('rowAuthorName'), v: t('valueNoAuthor') }, { l: t('rowSize'), v: kb(FX.kb) }], cta: [t('commonContinue'), up ? 'ionay' : 'iyer'] });
+// Kabul edilmez: tek cümle neden (dosya okunduysa önce yazar cümlesi) ve "Başka dosya seç". Saate bir şey gönderilmez.
+const iret = (name, p, face) => ({ g: G4, name, tab: 'yuzler', back: BM, face, h: H('importRejectTitle'), p, cta: [t('actionPickOtherFile'), 'iyeni'] });
+const ires = (name, h, p, cta, o) => ({ g: G4, name, tab: 'yuzler', back: BM, face: FX.chip, h: H(h), p, cta, ...o });
+// Yabancı modun sayfası: Yeri (Ana / İkinci / Kapalı), parmak izi, Saatten kaldır. Ayar sayfası yok.
+const IYAB = { g: G4, name: '* mod (dosyadan eklenen) (dev20)', tab: 'yuzler', back: BM, face: FX.chip, fix: FXM,
+  h: () => [cur().l], p: [t('foreignBody')],
+  rows: () => [{ l: t('rowPlace'), ch: 'place', o: [t('menuMain'), t('menuSecond'), t('commonOff')], noflip: true }, ...(PS?.fix === FX19 ? [] : [{ l: t('rowAuthorName'), v: t('valueNoAuthor') }, { l: t('rowFingerprint'), v: FX.fp }]),
+    { l: t('actionRemoveFromWatch'), v: '', go: PS?.fix === FX19 ? 'iyabancisil19' : 'iyabancisil' }] };
+const IYER = { g: G4, name: 'Yer seçimi', tab: 'yuzler', back: [t('commonBack'), 'iyeni'], face: FX.chip, h: H('modNotInstalledTitle'), p: [t('modInstallBody')], absent: true, iplace: 'ionay',
+  rows: [{ l: t('menuMode'), v: FXM.l }, { l: t('rowPlace'), ch: 'place', o: [t('menuMain'), t('menuSecond')], noflip: true }] };
+Object.assign(P, {
+  imodlar:   { ...P.modlar, g: G4, name: 'Modlar: en altta "Dosyadan mod ekle"; * mod listede', fx: [FXM], end: true },
+  iyeni:     ichk('Denetim: yeni yazar', 'authorNew'),
+  itanidik:  ichk('Denetim: tanıdık yazar, saattekinin yeni sürümü', 'authorKnown', true),
+  idegismis: ichk('Denetim: yazar değişmiş', 'authorChanged'),
+  iretbozuk: iret('Kabul edilmez: dosya bozuk', [t('importBadDamaged')]),
+  iretuid:   iret('Kabul edilmez: mod numarası BLE91\'in kendi modunun numarası', [t('importBadUid')]),
+  iretyazar: iret('Kabul edilmez: aynı numara, başka yazar', [t('authorChanged'), t('importSameIdOther')], FX.chip),
+  iretsurum: iret('Kabul edilmez: bu sürüm zaten kurulu', [t('authorKnown'), t('importSameVersion')], FX.chip),
+  ieski:     { g: G4, name: 'Saat yazılımı eski: "Dosyadan mod ekle" satırına dokununca, dosya seçici açılmadan', tab: 'yuzler', back: BM, h: H('oldFwTitle'), p: [t('importOldFw')], cta: [t('actionUpdateSoftware'), 'upready'] },
+  iyer:      IYER,
+  iyerdolu:  { ...IYER, name: 'Yer seçimi: ikinci menü dolu', p: [t('modInstallBody'), t('menuFullNamed', { menu: t('menuSecond'), used: 6, max: 6 })],
+               rows: [IYER.rows[0], { ...IYER.rows[1], dis: [1] }] },
+  // dev22: yer seçilince önce saatte onay. Geri ve sekmeler kapalı. Saatte parmak izi görünür, veri henüz gitmedi; L ya da süre
+  // dolarsa saat iptal eder (kurulmadı). Gezinmede A 4 sn sonra basılmış sayılır: gönderim başlar. Tek başına açılan örnek süreyi doldurur.
+  ionay:     { g: G4, name: 'Yer seçilince ilk bu (dev22): saatte onayla, 30 sn; veri henüz gitmedi. A: gönderim başlar; L ya da süre: kurulmadı', tab: 'yuzler', notabs: true, busy: true, back: [t('commonBack'), 'iyer'], face: FX.chip, h: H('importWaitTitle'),
+               p: [t('importWaitBody'), `<span class="key fp">${FX.fp}</span>`], count: 30, timeout: 'ikurulmadi', auto: ['iyukle', 4000] },
+  iyukle:    { g: G4, name: 'Saatte A\'dan sonra (dev22): saate gönderiliyor; gönderim bitince kurulur', tab: 'yuzler', notabs: true, busy: true, back: [t('commonBack'), 'iyer'], face: FX.chip, h: H('importSendTitle'), p: [t('importSendBodyApproved')], cursor: true, prog: 40, auto: ['ikuruldu', 2500] },
+  // Eski saat (dev21 ve öncesi): bugünkü sıra. Önce gönderim (henüz kurulmadı), sonra saatte onay; A kurar.
+  iyukleeski: { g: G4, name: 'Eski saat (dev21 ve öncesi): önce saate gönderiliyor (henüz kurulmadı), sonra saatte onayla', tab: 'yuzler', notabs: true, busy: true, back: [t('commonBack'), 'iyer'], face: FX.chip, h: H('importSendTitle'), p: [t('importSendBody')], cursor: true, prog: 40, auto: ['ionayeski', 2500] },
+  ionayeski: { g: G4, name: 'Eski saat: saatte onayla (görüntü saatte; A kurar)', hide: true, tab: 'yuzler', notabs: true, busy: true, back: [t('commonBack'), 'iyer'], face: FX.chip, h: H('importWaitTitle'),
+               p: [t('importWaitBody'), `<span class="key fp">${FX.fp}</span>`], count: 30, timeout: 'ikurulmadi', auto: ['ikuruldu', 4000] },
+  ikuruldu:  { ...IYAB, name: 'Kuruldu: modun sayfası açılır', p: [t('addedToSecond')] },
+  iguncel:   { ...IYAB, name: 'Güncellendi: modun sayfası', p: [t('importUpdated')] },
+  ikurulmadi: ires('Kurulmadı: saatte L ya da süre doldu (veri gitmeden)', 'importNotInstalledTitle', [t('importCancelled')], [t('commonContinue'), 'imodlar']),
+  imesgul:   ires('Saat meşgul: L ile retten sonra, kalan süre biliniyor (dev23)', 'importBusyTitle', [t('importBusySeconds', { seconds: 40 })], [t('actionRetry'), 'ionay']),
+  imesgul2:  ires('Saat meşgul: L ile retten sonra, eski çekirdek (süre yok)', 'importBusyTitle', [t('importBusy')], [t('actionRetry'), 'ionay']),
+  imesgul3:  ires('Saat meşgul: başka bir mod onay bekliyor', 'importBusyTitle', [t('importBusyWaiting')], [t('actionRetry'), 'ionay']),
+  // dev22: onaydan önce ya da gönderim bitmeden koptu: saat kurmadı. Gönderim bitmişken koptu: A basılmıştı, kurulmuş olabilir.
+  ikoptuerken: ires('Bağlantı koptu: onay beklerken ya da gönderim bitmeden (kurulmadı)', 'importLostTitle', [t('importLostEarlyBody')], [t('commonContinue'), 'modlaroff'], { off: true }),
+  ikoptugitti: ires('Bağlantı koptu: gönderim bitmişti (kurulmuş olabilir)', 'importLostTitle', [t('importLostSentBody')], [t('commonContinue'), 'modlaroff'], { off: true }),
+  ikoptu:    ires('Bağlantı koptu: eski saat (dev21 ve öncesi), onay beklerken', 'importLostTitle', [t('importLostBody')], [t('commonContinue'), 'modlaroff'], { off: true }),
+  ireddetti: ires('Saat reddetti (ör. dosya bozuk)', 'importNotInstalledTitle', [t('importBadDamaged')], [t('commonContinue'), 'imodlar']),
+  iyerlesmedi: { ...IYAB, name: 'Kuruldu ama menüye girmedi', fix: { ...FXM, where: 2 }, p: [t('importUnplaced')] },
+  iyabanci:  IYAB,
+  iyabancisil: { g: G4, name: '* modu kaldır', tab: 'yuzler', notabs: true, back: [t('rowPlace'), 'iyabanci'], face: FX.chip, h: H('removeModeTitle'), p: [t('removeForeignBody')],
+               cta: [t('commonCancel'), 'iyabanci'], more: [t('actionRemoveFromWatch'), 'wr:imodlar'] },
+  imodlar19: { ...P.modlar, g: G4, name: 'Modlar: dev19, yabancı modun adı bilinmiyor', fx: [FX19], end: true },
+  iyabanci19: { ...IYAB, name: '* mod (dosyadan eklenen) (dev19): adı ve parmak izi bilinmiyor', back: [t('menuModes'), 'imodlar19'], face: null, fix: FX19, p: [t('foreignBody'), t('foreignNoInfo19')],
+               rows: () => IYAB.rows() },
+});
+P.iyabancisil19 = { ...P.iyabancisil, name: '* modu kaldır (dev19)', back: [t('rowPlace'), 'iyabanci19'], face: null, cta: [t('commonCancel'), 'iyabanci19'], more: [t('actionRemoveFromWatch'), 'wr:imodlar19'] };
+P.f2fbad = { ...P.f2fname, name: '2F: ad saatte farklı görünür', field: 'TUQ7', p: [t('totpLabelHint'), t('totpNameOdd', { letters: 'Q, 7' })] };
+
+// ── Görev 7.7 taslağı (Faz 7): mod bilgisi (manifest), paket modları, her modun kısa özeti. Metinler ARB'den (Görev 7.8).
+// Örnek veriler (yazarın yazdığı, çevrilmez; yazar üç dilde yazmış sayılır, ekran kendi dilindekini gösterir; eksik dilde "en").
+// Mod adı her dilde "Garaj" (veri). Yazar adı yalnız ASCII, en çok 18 karakter; GitHub adı düz yazı, bağlantı yok.
+const BM7 = [t('menuModes'), 'i7modlar'];
+const AY = { name: 'Jane Doe', gh: 'jane-doe', ver: '1.0.0' };      // tanıdık ya da yeni yazar
+const GA = { chip: 'GA', l: star('Garaj'), where: 1,
+  about: { tr: 'Garaj kapısının açılışlarını sayar. A kapıyı açar ya da kapatır, L sayacı gösterir.',
+           en: 'Counts garage door openings. A opens or closes the door, L shows the counter.',
+           de: 'Zählt, wie oft das Garagentor geöffnet wird. A öffnet oder schließt, L zeigt den Zähler.' }[LANG],
+  keys: [['keyA', { tr: 'Aç ya da kapat', en: 'Open or close', de: 'Öffnen/schließen' }], ['keyL', { tr: 'Kapı ya da sayaç', en: 'Door or counter', de: 'Tor oder Zähler' }],
+         ['keyALong', { tr: 'Sayacı sıfırla', en: 'Reset counter', de: 'Zähler auf null' }]].map(([k, x]) => [k, x[LANG]]) };
+const TP = { chip: 'TP', l: star('Tempo'), a: { name: 'Max Muster', ver: '0.3' },      // paket modu, saatte yok (GitHub adı yazılmamış)
+  about: { tr: 'Seçtiğin hızda kısa bip çalar; koşarken ya da müzik çalışırken ritmi tutarsın.',
+           en: 'Beeps at the pace you choose, so you keep the rhythm while running or practising music.',
+           de: 'Piept im gewählten Takt, damit du beim Laufen oder Musizieren den Rhythmus hältst.' }[LANG],
+  keys: [['keyA', { tr: 'Başlat ya da durdur', en: 'Start or stop', de: 'Start oder Stopp' }], ['keyL', { tr: 'Hızı değiştir', en: 'Change pace', de: 'Tempo ändern' }]].map(([k, x]) => [k, x[LANG]]) };
+const authRows = a => [{ l: t('rowAuthorName'), v: a.name }, ...(a.gh ? [{ l: t('rowGithubName'), v: a.gh }] : []), ...(a.ver ? [{ l: t('rowModVersion'), v: a.ver }] : [])];
+const keyRows = m => [{ grp: t('modKeysTitle') }, ...m.keys.map(([k, x]) => ({ l: t(k), v: x }))];
+const PLACE3 = () => ({ l: t('rowPlace'), ch: 'place', o: [t('menuMain'), t('menuSecond'), t('commonOff')], noflip: true });
+
+// Denetim sayfası (kullanıcı kararı, 24 Aralık 2026: kurmadan önce modun ne yaptığı görünür; uygulamadaki sırayla aynı):
+// başlık, (yazar uyarısı varsa uyarı cümlesinin kendisi, karar C), yazarın açıklaması (yoksa modNoAbout; bozuk manifestte ayrıca
+// importManifestIgnored), Saatte ne yapar (tuş yoksa yok), sonra kimlik bölümü: yazar cümlesi, parmak izleri, Yazar adı /
+// GitHub adı / Sürüm / Boyutu, ad notu ve (GitHub adı varsa) GitHub cümlesi. Saate bir şey gönderilmez. Ayrılmış ad (BLE91)
+// ayrı: "Kabul edilmez." ve tek cümle.
+const G7D = 'Faz 7 taslağı: denetim sayfası (dosyadan mod ekle), Görev 7.8 sırası: önce modun ne yaptığı, sonra kimlik';
+// Uyarı varsa (karar C, 24 Aralık 2026) yazar cümlesinin kendisi başlığın hemen altına çıkar, aşağıda tekrar edilmez.
+const i7chk = (name, author, o = {}) => { const a = o.a || AY, m = o.m === undefined ? GA : o.m;
+  return { g: G7D, name, tab: 'yuzler', list: true, back: BM7, h: [o.l || GA.l],
+    p: [...(o.warn ? [author] : []), m?.about || t('modNoAbout'), ...(o.ignored ? [t('importManifestIgnored')] : [])],
+    rows: [...(m?.keys ? keyRows(m) : []), ...(o.warn ? [] : [{ para: author }]), ...fpP().map(x => ({ para: x })),
+      ...(a ? [...authRows(a), { l: t('rowSize'), v: kb(FX.kb) }, { note: t('authorNameNote') }, ...(a.gh ? [{ note: t('authorGithubNote') }] : [])]
+            : [{ l: t('rowAuthorName'), v: t('valueNoAuthor') }, { l: t('rowSize'), v: kb(FX.kb) }])],
+    cta: [t('commonContinue'), 'i7yer'], ...o }; };
+Object.assign(P, {
+  i7yeni:     i7chk('Yeni yazar (manifestli dosya): authorNew yeni metni', t('authorNew')),
+  i7tanidik:  i7chk('Tanıdık yazar, adı aynı', t('authorKnown')),
+  i7adidegisti: i7chk('Anahtar tanıdık, adı değişmiş (bilgi): authorNameChanged', t('authorNameChanged', { oldName: 'Jane Doe', newName: 'John Smith' }), { a: { ...AY, name: 'John Smith' } }),
+  i7adalinmis: i7chk('Anahtar yeni, ad hafızada başka anahtarla (uyarı): authorNameTaken başlığın altında (karar C); satırda dosyanın adı', t('authorNameTaken', { name: 'Jane Doe' }), { warn: true, a: { name: 'Jane D0e', gh: 'jane-d0e', ver: '1.0.0' } }),
+  i7b:        i7chk('Karar B: anahtar tanıdık, adı değişmiş ve ad başka anahtarda (uyarı): authorNameChangedTaken başlığın altında (karar C)', t('authorNameChangedTaken', { oldName: 'Max Muster', newName: 'Jane Doe' }), { warn: true, a: { name: 'Jane Doe', ver: '1.0.0' } }),
+  i7bozuk:    i7chk('Mod bilgisi okunamadı: yok sayılır, ad saatteki kısaltma, açıklama ve tuş yok, kurulum serbest', t('authorNew'), { l: star('GA'), m: null, a: null, ignored: true }),
+  i7ayrilmis: { ...iret('Yazar adı BLE91 (ayrılmış ad): kurulmaz', [t('importReservedName')], 'GA'), g: G7D, back: BM7 },
+  i7yer:      { ...IYER, g: G7D, name: 'Yer seçimi: kurduğun modun açıklaması üstte', p: [GA.about, t('modInstallBody')], back: [t('commonBack'), 'i7yeni'], face: 'GA', rows: [{ l: t('menuMode'), v: GA.l }, IYER.rows[1]] },
+});
+
+// Modun sayfası (başka yazarın modu): başlık "*Garaj", hemen altında açıklama (manifestin about alanı; yoksa modNoAbout),
+// satırlar: Yeri, (Yeni sürümü var), Yazar adı, GitHub adı, Sürüm, Geldiği yer, Parmak izi, Saatte ne yapar, Saatten kaldır.
+const G7M = 'Faz 7 taslağı: modun sayfası (başka yazarların modları)';
+const i7mod = (name, src, o = {}) => ({ g: G7M, name, tab: 'yuzler', list: true, back: BM7, face: GA.chip, fix: { ...GA }, h: () => [cur().l],
+  p: [GA.about, t('foreignBody')],
+  rows: () => [PLACE3(), ...(o.newer ? [{ l: t('rowNewerVersion'), v: '1.1.0', go: 'ionay' }] : []), ...authRows(AY), { l: t('rowSource'), v: t(src) },
+    { l: t('rowFingerprint'), v: FX.fp }, ...keyRows(GA), { l: t('actionRemoveFromWatch'), v: '', go: 'iyabancisil' }], ...o });
+Object.assign(P, {
+  i7dosya:    i7mod('Dosyadan eklenen mod: Geldiği yer Dosya', 'valueSourceFile'),
+  i7paket:    i7mod('Uygulamayla gelen mod (paket), saatte kurulu: Geldiği yer BLE91 güncellemesi', 'valueSourceBundled'),
+  i7yenisurum: i7mod('Paket modu, uygulama güncellemesi yeni sürüm getirdi: dokununca yüklenir, saatte onaylanır', 'valueSourceBundled', { newer: true }),
+  // saatte olmayan paket modu: bizim saatte olmayan modlarımız gibi; Yer seçilince yüklenir, saatte parmak izi + kısa A
+  // (denetim sayfası yok: parmak izi listede sabit)
+  i7kurulmamis: { g: G7M, name: 'Paket modu, saatte yok: Yer seçilince yüklenir ve saatte onaylanır', tab: 'yuzler', list: true, back: BM7, face: TP.chip, absent: true, iplace: 'ionay',
+    h: H('modNotInstalledTitle'), p: [TP.about, t('modInstallBody')],
+    rows: [{ l: t('menuMode'), v: TP.l }, { l: t('rowPlace'), ch: 'place', o: [t('menuMain'), t('menuSecond')], noflip: true }, ...authRows(TP.a), { l: t('rowSource'), v: t('valueSourceBundled') }, ...keyRows(TP)] },
+  i7aciklamasiz: { ...IYAB, g: G7M, name: 'Açıklaması olmayan mod (manifestsiz Faz 4 dosyası "*dE"): modNoAbout; yazar satırı Faz 4\'teki gibi', back: BM7, p: [t('modNoAbout'), t('foreignBody')] },
+});
+
+// ── Görev 8.6 taslağı (Faz 8, dev21): başka yazarın modunun ayar sayfası. Uygulama sayfayı manifestteki şemadan kendi
+// satırlarıyla çizer (kod çalıştırmaz, yazı alanı yok): bool -> Kapalı / Açık, int -> azalt / artır (değer etikette),
+// choice 2..4 -> seçim, 5..6 -> liste. Etiketler yazarın metni (çevrilmez), çerçeve ARB'den. Değişiklikler birikir; 2 sn durunca
+// ya da sayfadan çıkınca tek yazma. Örnek şema garaj modunun (docs/mode-development.md, 8. bölüm): Açılınca bip, Otomatik kapanma (0..600 sn, 30'ar), Ekran.
+const G8 = 'Faz 8 taslağı: modun ayar sayfası (dev21), onaylı';
+const GS = { bip: { tr: 'Açılınca bip', en: 'Beep on open', de: 'Piepton' }[LANG],
+  close: { tr: 'Otomatik kapanma', en: 'Auto close', de: 'Auto schließen' }[LANG], unit: { tr: 'sn', en: 's', de: 's' }[LANG],
+  disp: { tr: 'Ekran', en: 'Display', de: 'Anzeige' }[LANG],
+  opts: [{ tr: 'Kapı', en: 'Door', de: 'Tor' }[LANG], { tr: 'Sayaç', en: 'Counter', de: 'Zähler' }[LANG]] };
+const setRows = () => [{ l: GS.bip, ch: 'gbip', o: ONOFF }, { l: GS.close, sst: ['gclose', 20, 30, GS.unit] }, { l: GS.disp, ch: 'gdisp', o: GS.opts, noflip: true }];
+const i8 = (name, o = {}) => ({ g: G8, name, tab: 'yuzler', list: true, back: [GA.l, 'i8mod'], face: GA.chip, h: H('foreignSettingsTitle'),
+  p: o.p || [], rows: () => o.old ? [] : [...setRows(), { note: t('foreignSettingsNote') }] });
+Object.assign(P, {
+  i8mod:   { ...i7mod('Modun sayfası: ayarı olan mod, Yerin altında "Ayarları" satırı ("Uygulamada ayarı yok." yazmaz)', 'valueSourceFile'), g: G8, p: [GA.about],
+             rows: () => [PLACE3(), { l: t('foreignSettingsRow'), v: '', go: 'i8ayar' }, ...authRows(AY), { l: t('rowSource'), v: t('valueSourceFile') },
+               { l: t('rowFingerprint'), v: FX.fp }, ...keyRows(GA), { l: t('actionRemoveFromWatch'), v: '', go: 'iyabancisil' }] },
+  i8ayar:  i8('Ayar sayfası: üç tür (açık/kapalı, sayı, seçim) ve sabit not; değiştirince saate yazılır'),
+  i8mesgul: i8('Saat şu an yazmıyor (ERR YS BUSY): not üstte, değerler durur, sonra yeniden denenir', { p: [t('foreignSettingsBusy')] }),
+  i8dolu:  i8('Modun yeri dolu (ERR YS FULL): yazılamadı', { p: [t('foreignSettingsFull')] }),
+  i8eski:  i8('Saat dev21\'den eski: satır yok, tek cümle', { p: [t('foreignSettingsOld')], old: true }),
+});
+
+// Kullanıcı kararı (24 Aralık 2026, onaylı): Modlar'da ayarı olan KURULU moda dokununca önce ayarları açılır. Başlık modun
+// adı (*Garaj), en üstte Yeri, altında ayar satırları ve sabit not, en altta "Mod hakkında": modun sayfası (açıklama, yazar,
+// parmak izi, tuşlar, Saatten kaldır); oradaki "Ayarları" ve "Yeri" satırları kalkar (geri zaten ayarlara gider).
+// Ayarı olmayan modlar ve kurulmamış modlar değişmez (doğrudan modun sayfası).
+const G8E = 'Faz 8 ek taslağı: ayarı olan kurulu mod, önce Yeri ve ayarlar (onaylı)';
+Object.assign(P, {
+  i8ilk:      { g: G8E, name: 'Modlar\'da kurulu moda dokununca: Yeri ve ayarlar, en altta Mod hakkında', tab: 'yuzler', list: true, back: BM7,
+                face: GA.chip, h: () => [GA.l], p: [],
+                rows: () => [PLACE3(), ...setRows(), { note: t('foreignSettingsNote') }, { l: t('modAboutRow'), v: '', go: 'i8hakkinda' }] },
+  i8hakkinda: { ...P.i8mod, g: G8E, name: 'Mod hakkında: modun sayfası, "Ayarları" ve "Yeri" yok; Geri ayarlara', back: [GA.l, 'i8ilk'],
+                rows: () => [...authRows(AY), { l: t('rowSource'), v: t('valueSourceFile') },
+                  { l: t('rowFingerprint'), v: FX.fp }, ...keyRows(GA), { l: t('actionRemoveFromWatch'), v: '', go: 'iyabancisil' }] },
+});
+
+// Modlar listesi: bizim modlar, sonra paket modları (kurulu ya da değil), sonra dosyadan eklenenler; her grup kendi içinde
+// ada göre. Tek dipnot "* Başka yazarın modu." (kullanıcı kararı, 24 Aralık 2026); nereden geldiği modun sayfasında.
+const G7L = 'Faz 7 taslağı: Modlar listesi';
+P.i7modlar = { ...P.modlar, g: G7L, name: 'Modlar: paket modları (kurulu ve kurulmamış) ve dosyadan eklenen; liste sonu', end: true,
+  rows: () => [...all().map(m => ({ chip: val(m.chip), l: t(m.n), v: t(WHERE[m.where]), go: 'modyer', mid: m.id })),
+    ...CAT.map(c => ({ chip: c, l: t(MODS[c][0]), v: t('valueNotInstalled'), go: 'modyer', mid: c })),
+    { l: GA.l, aria: t('a11yBundledMode', { name: 'Garaj' }), v: t('valueInSecond'), go: 'i7paket' },
+    { l: TP.l, aria: t('a11yBundledMode', { name: 'Tempo' }), v: t('valueNotInstalled'), go: 'i7kurulmamis' },
+    { l: FXM.l, aria: t('a11yForeignMode', { name: 'dE' }), v: t(WHERE[FXM.where]), go: 'i7aciklamasiz' },
+    { l: t('importRow'), v: '', go: 'i7yeni' },
+    { legend: t('modStarLegend') }] };
+
+// Bizim modların özeti (karar 11): Modlar'da modun sayfası, başlığın hemen altında 1-2 cümle. Saatte olmayan modda da.
+const G7S = 'Faz 7 taslağı: bizim modların kısa özeti (Modlar\'da modun sayfası)';
+const sumP = () => P.modyer.p();      // özet artık asıl modun sayfasında
+const sumPage = (name, o) => ({ ...P.modyer, g: G7S, name, p: sumP, ...o });
+Object.assign(P, {
+  s7saat: sumPage('Saat (saat yüzü)', { fix: M[0] }),
+  s7al:   sumPage('AL: Alarm', { fix: M[1] }),
+  s7st:   sumPage('ST: Geri sayım ve kronometre', { fix: M[2] }),
+  s700:   sumPage('00: Ekran uykusu', { fix: M[3] }),
+  s7wa:   sumPage('WA: Kayıp ekranı', { fix: M[4] }),
+  s7pl:   sumPage('PL: Telefon - laptop (saatte, ikinci menüde)', { fix: mod('PL') }),
+  s72f:   sumPage('2F: 2FA kodları (saatte yok)', { absent: '2F' }),
+  s7ht:   sumPage('Ht: Telefondan istek (saatte yok)', { absent: 'Ht' }),
+  s7ha:   sumPage('HA: Home Assistant (saatte yok)', { absent: 'HA' }),
+  s78:    sumPage('8: Karar topu (saatte yok)', { absent: '8' }),
+});
+
+// Karar (24 Aralık 2026): tanıdık bir anahtar, başka bir tanıdık yazarın adıyla gelirse B (uyarı). A yalnız karşılaştırma için.
+const G7Q = 'Faz 7 taslağı: karar B (uyarı), tanıdık anahtar başka tanıdık yazarın adını alırsa (Max Muster anahtarı "Jane Doe" adıyla)';
+const MQ = { name: 'Jane Doe', ver: '2.0' };
+Object.assign(P, {
+  q7bilgi: i7chk('A) Bugünkü davranış: bilgi tonu (authorNameChanged)', t('authorNameChanged', { oldName: 'Max Muster', newName: 'Jane Doe' }), { g: G7Q, a: MQ }),
+  q7uyari: i7chk('B) Seçildi: uyarı tonu (authorNameChangedTaken); uyarı cümlesi başlığın altında (karar C)', t('authorNameChangedTaken', { oldName: 'Max Muster', newName: 'Jane Doe' }), { g: G7Q, a: MQ, warn: true }),
+});
+
+const TABS = [['saat', t('tabWatch'), 'home'], ['yuzler', t('tabFaces'), 'yuzler'], ['ayarlar', t('tabSettings'), 'ayarlar']];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let SIZE = { 1: 80, 2: 100 };
+
+function measure() {       // dil başına iki boy; Türkçede ilk açılışla aynı olsun diye o ekranın en geniş başlıkları da ölçülür
+  const m = document.createElement('div'); m.className = 'head'; m.style.cssText = 'position:absolute;visibility:hidden';
+  m.innerHTML = '<h2 style="font-size:100px"></h2>'; document.querySelector('.screen').append(m);
+  const h = m.firstChild, fit = { 1: 108, 2: 108 }, W = document.querySelector('.screen').clientWidth - 48;      // 390 px ekranda 342
+  const pair = Object.keys(L10N[LANG]).filter(k => /Title$/.test(k) && !/\{/.test(L10N[LANG][k])).map(k => [H(k), 0]);
+  for (const [ls, c] of [...pair, ...Object.values(P).map(s => [hOf(s), s.cursor])]) { h.innerHTML = ls.map(l => `<span>${l}${c ? '<i class="blink"></i>' : ''}</span>`).join('');
+    fit[ls.length] = Math.min(fit[ls.length], 100 * W / Math.max(...[...h.children].map(e => e.scrollWidth))); }
+  SIZE = fit; m.remove();
+}
+function rowHtml(r, ro) {
+  const chip = r.chip ? inv(r.chip) : '', on = k => k === 'place' ? (absent() ? -1 : cur().where) : +V[k];
+  if (r.sel) return `<button class="r pick" aria-pressed="${+V[r.sel[0]] === r.sel[1]}" data-ch="${r.sel[0]},${r.sel[1]}"><span>${r.l}</span><b></b></button>`;      // seçilebilir liste satırı (5+ seçenek)
+  if (r.pick) return `<button class="r pick" aria-pressed="false" data-pick="${r.pick}"><span>${chip}${r.l}</span><b></b></button>`;
+  if (r.legend) return `<p class="legend" aria-hidden="true">${r.legend}</p>`;
+  if (r.days) return `<div class="r days" role="group" aria-label="${r.l}"><span>${r.l}: ${daysText(V.aldays)}</span><span class="opts">${WEEK.map(i =>
+    `<button class="seg" aria-pressed="${!!(V.aldays & (1 << i))}" data-day="${i}" aria-label="${dayName(i)}">${wdName(i, 'narrow')}</button>`).join('')}</span></div>`;      // Faz 10: gün gün aç/kapa (DayRow)
+  if (r.gap) return `<div class="r gap" aria-hidden="true"></div>`;      // geri alınamayan satırı öbürlerinden ayırır
+  if (r.grp) return `<div class="r grp" role="heading" aria-level="3">${r.grp}</div>`;      // Görev 7.7: grup başlığı (GroupRow)
+  if (r.note) return `<p class="after">${nb(r.note)}</p>`;      // Görev 7.7: satırların altındaki cümle
+  if (r.para) return `<p class="after">${nb(r.para)}</p>`;      // Görev 7.8: satırların arasındaki paragraf (ParaRow, parmak izleri)
+  if (r.go && r.sub) return `<button class="r sub2" data-go="${r.go}" ${r.aria ? `aria-label="${r.aria}. ${r.sub.replace(/"/g, '&quot;')}"` : ''} ${r.mid ? `data-mid="${r.mid}"` : ''}><span>${chip}<span class="l">${r.l}</span></span><b>${nb(r.v)}</b><small class="sub"${r.slang ? ` lang="${r.slang}"` : ''}>${r.sub}</small></button>`;
+  if (r.go) return `<button class="r" data-go="${r.go}" ${r.aria ? `aria-label="${r.aria}"` : ''} ${r.mid ? `data-mid="${r.mid}"` : ''} ${r.acc != null ? `data-acc="${r.acc}"` : ''}><span>${chip}<span class="l">${r.l}</span></span><b>${nb(r.v)}</b></button>`;
+  if (r.sst) { const [k, m, st, u] = r.sst; return `<div class="r"><span>${r.l}: ${V[k] * st}&nbsp;${u}</span><span class="stp"><button class="seg" data-sst="${k},-1,${m}" aria-label="${t('a11yDecrease', { label: r.l })}">−</button><button class="seg" data-sst="${k},1,${m}" aria-label="${t('a11yIncrease', { label: r.l })}">+</button></span></div>`; }
+  if (r.ch && ro) return `<div class="r"><span>${r.l}</span><b>${(r.o === ONOFF ? ONOFFV : r.o === SLEEP ? SLEEPV : r.o)[on(r.ch)]}</b></div>`;
+  // iki seçenekli satırda satırın tamamı dokunulur (öbür seçeneğe geçer); dil satırında yalnız parçanın kendisi
+  if (r.ch) return `<div class="r" role="group" aria-label="${r.l}" data-row="${r.ch}" ${r.o.length === 2 && !r.noflip ? `data-flip="${r.ch}"` : ''}><span>${r.l}</span><span class="opts">${r.o.map((o, i) =>
+    `<button class="seg" aria-pressed="${on(r.ch) === i}" data-ch="${r.ch},${i}" ${r.ch === 'ui' ? `lang="${LANGS[i][0]}"` : ''} ${r.dis?.includes(i) ? 'aria-disabled="true"' : ''}>${o}</button>`).join('')}</span></div>`;
+  return `<div class="r"><span>${chip}${r.l}</span><b${r.wrap ? ' class="wrap"' : ''}>${nb(r.v)}</b></div>`;
+}
+function paint(sc, id, quiet) {
+  const s = P[id]; PS = s; const hs = hOf(s), q = c => sc.querySelector(c), busy = s.busy || sc._busy, cta = val(s.cta);
+  const keep = sc.dataset.id === id ? q('.body').scrollTop : 0;      // aynı ekran yeniden çizilirse liste yerinde kalır
+  sc.dataset.id = id; sc.classList.toggle('done', !!s.done);
+  q('.top').innerHTML = `<span class="mark">BLE91</span><span class="inv lap ${s.off ? 'unlit' : ''}" role="img" aria-label="${t(s.off ? 'a11yWatchNotConnected' : 'a11yWatchConnected')}">LAP</span>`;
+  q('.nav').innerHTML = (s.back ? `<button class="back" data-go="${val(s.back[1])}" ${busy ? 'disabled' : ''} aria-label="${t('a11yBack', { target: s.back[0] })}"><span class="key" aria-hidden="true"></span><span class="lbl">${t('commonBack')}</span></button>` : '<span></span>')
+    + (s.face ? inv(val(s.face)) : '');
+  const h = q('h2'); h.style.fontSize = SIZE[hs.length] + 'px'; h.classList.toggle('live', !!s.live);
+  s.say ? h.setAttribute('aria-label', `${t(s.say)} ${hs[0]}`) : h.removeAttribute('aria-label');
+  h.innerHTML = hs.map((l, i) => `<span>${s.live ? l.replaceAll(':', '<span class="col">:</span>') : l}${s.cursor && i === hs.length - 1 ? '<i class="blink"></i>' : ''}</span>`).join('');
+  q('.low').classList.toggle('list', !!s.list);
+  const ps = val(s.p) || [], zero = s.ed && s.ed.every(([k]) => !V[k]) && s.ed.length > 2, dis = busy ? 'disabled' : '';      // sıfır süreli geri sayım yazılmaz
+  const to = s.off ? ['yuzleroff', 'yuzler2off', 'modlaroff'] : ['yuzler', 'yuzler2', 'modlar'];
+  q('.mbar').innerHTML = s.menu == null ? '' : `<div class="menus" role="group" aria-label="${t('a11yMenus')}">${['menuMain', 'menuSecond', 'menuModes'].map((k, i) =>
+    `<button class="seg" aria-current="${i === s.menu}" data-go="${i === s.menu ? id : to[i]}">${t(k)}</button>`).join('')}</div>`;
+  q('.body').innerHTML = ps.map((x, i) => `<p ${s.field != null && !i ? 'id="hint"' : ''}>${nb(x)}</p>`).join('') + (s.field != null ? `<input class="field" type="${fk(s).type}" inputmode="${fk(s).im}" autocomplete="off" autocorrect="off" spellcheck="false" ${fk(s).cap ? `autocapitalize="${fk(s).cap}"` : 'autocapitalize="none"'} ${fk(s).max ? `maxlength="${fk(s).max}"` : ''} enterkeyhint="done" aria-label="${t(fk(s).a)}" aria-describedby="hint" placeholder="${fk(s).ph}" value="${sc._field ?? s.field}" ${dis}>` : '')
+    + (s.ed || []).map(u => `<div class="r"><span>${u[1]}</span><span class="stp"><button class="seg" data-st="${u[0]},-1,${u[2]}" aria-label="${t('a11yDecrease', { label: u[1] })}" ${dis}>−</button><button class="seg" data-st="${u[0]},1,${u[2]}" aria-label="${t('a11yIncrease', { label: u[1] })}" ${dis}>+</button></span></div>`).join('')
+    + (val(s.rows) || []).map(r => rowHtml(r, s.ro)).join('') + (s.err ? `<p class="err" role="alert">${s.err}</p>` : '');
+  const chips = `<span class="chips">${'<i></i>'.repeat(12)}</span>`;
+  q('.foot').innerHTML = s.count != null ? `<div class="wait" role="timer">${chips}<b></b></div>` : s.prog != null ? `<div class="wait" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.prog}" aria-label="${hs.join(' ')}">${chips}<b>${pct(s.prog)}</b></div>` : s.scan ? chips
+    : busy && cta ? `<div class="cta busy" role="status">${t('statusWriting')}<i class="blink"></i></div>` : cta ? `<button class="cta" data-go="${cta[1]}" ${zero || (s.field != null && !fk(s).ok(sc._field ?? s.field)) || (cta[1] === 'wr:modlar' && s.rows && !sc._pick) ? 'disabled' : ''}>${cta[0]}</button>` : '';
+  q('.body').scrollTop = s.end && !keep ? 1e5 : keep;      // end: örnek sayfa listenin sonunu gösterir
+  const tabs = q('.tabs'), under = q('.under');      // onay isteyen ya da yarıda bırakılamayan ekranda sekme yok; yerinde ikincil bağlantı durabilir
+  tabs.hidden = !!s.notabs; under.hidden = !s.notabs;
+  under.innerHTML = s.more ? `<button class="more" data-go="${s.more[1]}" ${busy ? 'disabled' : ''}>${s.more[0]}</button>` : '';
+  tabs.innerHTML = TABS.map(([k, n, go]) => `<button data-go="${go}" ${busy ? 'disabled' : ''} ${k === s.tab ? 'aria-current="page"' : ''}><i></i>${n}</button>`).join('');
+  const plain = ps.join(' ').replace(/<[^>]+>/g, ''), head = (s.say ? t(s.say) + ' ' + hs[0] : hs.join(' ')).replace(/[.?!]$/, '') + '. ';
+  if (!quiet) q('.say').textContent = (sc._saved ? t('a11ySaved') + ' ' : '') + (quiet === false ? '' : head) + plain;      // odak başlığa taşındıysa başlığı odak okur
+  sc._saved = false;      // durum başına tek duyuru
+  clearInterval(sc._live); const cs = [...sc.querySelectorAll('.chips i')];
+  if (s.scan) { let k = 0; const f = () => { cs.forEach((c, i) => c.classList.toggle('lit', reduce ? i <= k : i === k)); k = (k + 1) % cs.length; }; f(); sc._live = setInterval(f, reduce ? 500 : 83); }
+  if (s.prog != null) cs.forEach((c, i) => c.classList.toggle('lit', i < Math.round(s.prog * 12 / 100)));
+  // saatte onay: geri sayım (saniyede bir). Süre dolunca saat iptal eder: "Kurulmadı".
+  if (s.count != null) { let n = s.count; const w = q('.wait'), f = () => { cs.forEach((c, i) => c.classList.toggle('lit', i < Math.ceil(n * cs.length / s.count)));
+      w.lastChild.textContent = t('valueSecondsLeft', { seconds: n }); w.setAttribute('aria-label', t('a11yTimeLeft', { seconds: n })); };
+    f(); sc._live = setInterval(() => { if (--n < 0) { clearInterval(sc._live); return show(sc, s.timeout); } f(); }, 1000); }
+}
+// cut: kullanıcının kendi yaptığı geçiş (sekme, geri) beklemeden olur; uygulamanın kendi yaptığı geçiş (bulundu, yazıldı) kısa bir solmayla gelir.
+function show(sc, id, still, cut) {
+  clearTimeout(sc._auto); clearTimeout(sc._swap); clearTimeout(sc._pend); sc._busy = false;
+  sc._lock = performance.now() + (P[id].notabs ? 1000 : 400);      // yeni ekran, kendisinden önce başlamış dokunuşu kabul etmez
+  const was = P[sc.dataset.id], now = P[id];
+  if (was?.ed && sc._snap && !sc._commit && was.ed !== now.ed) Object.assign(V, sc._snap);      // yazmadan çıkıldı: eski değer geri gelir
+  if (now.ed && was?.ed !== now.ed) sc._snap = Object.fromEntries(now.ed.map(([k]) => [k, V[k]]));
+  sc._commit = false; sc._pick = null;
+  const first = !sc.dataset.id, sw = [...sc.querySelectorAll('.swap')];
+  const land = () => { sc._field = null; paint(sc, id, first || still ? undefined : false); sw.forEach(e => e.classList.remove('out')); if (!first && !still) sc.querySelector('.head h2').focus({ preventScroll: true }); };
+  if (first || cut || sc.dataset.id === id) land();
+  else { sw.forEach(e => e.classList.add('out')); sc._swap = setTimeout(land, 100); }
+  if (now.auto && !still) sc._auto = setTimeout(() => show(sc, now.auto[0]), now.auto[1]);
+}
+const phone = id => `<figure><figcaption>${P[id].name}</figcaption><div class="phone"><div class="screen" data-start="${id}">
+  <span class="island"></span><div class="status"><span class="clk"></span></div><div class="top"></div><div class="nav"></div><span class="say" aria-live="polite"></span>
+  <div class="head swap"><h2 tabindex="-1"></h2></div><div class="low"><div class="mbar"></div><div class="body swap"></div><div class="foot"></div></div>
+  <nav class="tabs" aria-label="${t('a11yTabs')}"></nav><div class="under" hidden></div><span class="home"></span></div></div></figure>`;
+
+const only = location.hash.slice(1), ids = P[only] ? [only] : Object.keys(P).filter(i => !P[i].hide);      // hide: yalnız gezinmede açılan ara sayfa
+document.documentElement.classList.toggle('dark', !!V.theme);
+if (location.search.includes('bare')) { document.body.classList.add('bare'); document.documentElement.style.setProperty('--zoom', '1'); }
+document.getElementById('board').innerHTML = [...new Set(ids.map(i => P[i].g))].map(g =>
+  `<section class="group"><h2>${g}</h2><div class="row">${ids.filter(i => P[i].g === g).map(phone).join('')}</div></section>`).join('');
+// Görev 7.7: onay tabloları (telefonun dışında; üç dil yan yana). Kullanıcı her satırı tek tek onaylar ya da düzeltir.
+if (!P[only]) {
+  const TL = ['tr', 'en', 'de'], esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const SUMROWS = [['saat', 'Saat', 'faceClock'], ['al', 'AL', 'faceAlarm'], ['st', 'ST', 'faceCountdown'], ['00', '00', 'faceInfo'], ['wa', 'WA', 'rowLostScreen'],
+    ['PL', 'PL', 'modeFind'], ['2F', '2F', 'mode2fa'], ['Ht', 'Ht', 'modeHttp'], ['HA', 'HA', 'modeHa'], ['8', '8', 'modeBall']];
+  const sumT = `<table class="tbl"><thead><tr><th>Kimlik</th><th>Anahtar</th>${TL.map(l => `<th>${l}</th>`).join('')}</tr></thead><tbody>${SUMROWS.map(([id, chip, n]) =>
+    `<tr><td>${chip} <span style="font-weight:400">(${esc(L10N.tr[n])})</span></td><td><code>${SUM[id]}</code></td>${TL.map(l => `<td lang="${l}">${esc(L10N[l][SUM[id]])}<br><small>${L10N[l][SUM[id]].length} karakter</small></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const other = F7_KEYS;
+  const keyT = `<table class="tbl"><thead><tr><th>Anahtar</th>${TL.map(l => `<th>${l}</th>`).join('')}</tr></thead><tbody>${other.map(k =>
+    `<tr><td><code>${k}</code></td>${TL.map(l => `<td lang="${l}">${esc(L10N[l][k])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const qT = `<table class="tbl"><thead><tr><th>Seçenek</th>${TL.map(l => `<th>${l}</th>`).join('')}</tr></thead><tbody>${[['A) bilgi (seçilmedi)', L10N, 'authorNameChanged'], ['B) uyarı (seçildi, 24 Aralık 2026)', L10N, 'authorNameChangedTaken']].map(([n, src, k]) =>
+    `<tr><td>${n}<br><code>${k}</code></td>${TL.map(l => `<td lang="${l}">${esc(src[l][k].replace(/\{oldName\}/g, 'Max Muster').replace(/\{newName\}/g, 'Jane Doe'))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const f10T = `<table class="tbl"><thead><tr><th>Anahtar</th>${TL.map(l => `<th>${l}</th>`).join('')}</tr></thead><tbody>${F10_KEYS.map(k =>
+    `<tr><td><code>${k}</code></td>${TL.map(l => `<td lang="${l}">${esc(L10N[l][k])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  queueMicrotask(() => document.getElementById('board').insertAdjacentHTML('afterend', `<section class="tbl-wrap" id="faz10"><h2>Faz 10: yeni ve değişen metinler (onaylı, ARB'de)</h2><p>25 Aralık 2026'da onaylandı. Alarm metinleri değişmedi (ARB'de zaten var).</p>${f10T}</section>`));      // ozet tablosundan önce
+  document.getElementById('board').insertAdjacentHTML('afterend', `<section class="tbl-wrap" id="ozet">
+    <h2>Bizim modların kısa özeti (ARB'de; 24 Aralık 2026'da gerçek işleve göre yeniden yazıldı)</h2><p>Modlar'da modun sayfasında, başlığın hemen altında görünür. Mod başına bir ARB anahtarı; en çok yaklaşık 140 karakter. Yeni bir bizim mod özeti olmadan eklenemez.</p>${sumT}
+    <h2 id="anahtarlar">Görev 7.7: öbür yeni metinler (onaylı, ARB'de)</h2><p>Mod adı, yazar adı, GitHub adı, sürüm ve yazarın açıklaması veridir, çevrilmez.</p>${keyT}
+    <h2 id="soru">Karar: tanıdık anahtar başka tanıdık yazarın adını alırsa</h2><p>Örnek: daha önce "Max Muster" adıyla kurulan anahtar, yeni dosyada "Jane Doe" adını kullanıyor; "Jane Doe" adı da hafızada başka bir anahtarla duruyor. Kullanıcı B'yi seçti (24 Aralık 2026): uyarı cümlesi.</p>${qT}
+  </section>`);
+}
+document.querySelectorAll('.langs a').forEach(a => a.setAttribute('aria-current', a.dataset.lang === LANG));
+
+const locked = sc => performance.now() < sc._lock;
+const step = (sc, el) => { if (locked(sc)) return; const [k, d, m] = el.dataset.st.split(','), st = P[sc.dataset.id]; V[k] = (V[k] + +d + +m + 1) % (+m + 1);
+  const h = sc.querySelector('h2'); h.innerHTML = `<span>${edT(st).replaceAll(':', '<span class="col">:</span>')}</span>`; h.setAttribute('aria-label', `${t(st.say)} ${edT(st)}`);      // basılan düğme yerinde kalır
+  if (st.ed.length > 2) sc.querySelector('.cta').disabled = st.ed.every(([u]) => !V[u]);
+  sc.querySelector('.say').textContent = edT(st); };      // yeni değer okunur
+let repT = 0, repI = 0, repeated = false;                  // artır-azalt basılı tutulunca yinelenir
+const repStop = () => { clearTimeout(repT); clearInterval(repI); setTimeout(() => { repeated = false; }, 0); };
+document.addEventListener('pointerdown', e => { const el = e.target.closest('[data-st]'), sc = el?.closest('.screen'); if (!el || el.disabled || e.button) return;
+  repStop(); repeated = false; repT = setTimeout(() => { repI = setInterval(() => { repeated = true; step(sc, el); }, 90); }, 400); });
+['pointerup', 'pointercancel', 'pointerleave', 'blur', 'contextmenu', 'visibilitychange'].forEach(ev => addEventListener(ev, repStop, true));
+function choose(sc, k, i) {
+  PS = P[sc.dataset.id]; if (k === 'place' && PS.iplace) return show(sc, PS.iplace);      // dosyadan mod: yer seçilince yükleme başlar
+  if (k === 'place' && absent()) return;      // saatte olmayan modda taslakta yalnız görünüm
+  const m = cur(), was = k === 'place' ? m.where : +V[k];
+  if (was === +i) return;      // zaten yanan parça: yazılacak bir şey yok
+  if (k === 'theme') { if (performance.now() < (choose._th || 0)) return; choose._th = performance.now() + 400; }      // ekran saniyede en çok iki kez ters döner
+  if (k === 'place') { m.where = +i; if (M.includes(m)) M.push(M.splice(M.indexOf(m), 1)[0]); }      // taşınan mod yeni menünün sonuna gider
+  else V[k] = typeof V[k] === 'boolean' ? !!+i : +i;
+  paint(sc, sc.dataset.id, true); const n = sc.querySelector(`[data-ch="${k},${+i}"]`); n?.focus();
+  if (k === 'theme') { document.documentElement.classList.toggle('dark', !!V.theme); V.theme ? Q.set('theme', 'dark') : Q.delete('theme'); history.replaceState(null, '', '?' + Q + location.hash);
+    document.querySelectorAll('.screen').forEach(o => o !== sc && paint(o, o.dataset.id, true));      // aynı karede bütün uygulama ters döner
+    return void (sc.querySelector('.say').textContent = t('a11yRowValue', { label: t('rowTheme'), value: t(V.theme ? 'themeDark' : 'themeLight') })); }
+  if (k === 'ui') { Q.set('lang', LANGS[V.ui][0]); sessionStorage.setItem('refocus', sc.dataset.start); return void (location.search = '?' + Q); }      // uygulamada aynı ekranda kalır, odak dil seçiminde durur
+  if (PHONE.includes(k)) return void (['abild', 'abag'].includes(sc.dataset.id) && (sc.querySelector('.say').textContent = [...hOf(PS), ...(val(PS.p) || [])].join(' ')));
+  clearTimeout(sc._pend); n?.classList.add('pend');      // saat onaylayana kadar yanıp söner; art arda dokunuşta yalnız sonuncusu duyurulur
+  sc._pend = setTimeout(() => { n?.classList.remove('pend'); sc.querySelector('.say').textContent = t('a11ySaved'); }, 700);
+}
+document.addEventListener('click', e => {
+  const sc = e.target.closest('.screen'); if (!sc) return;
+  const el = e.target.closest('[data-go],[data-ch],[data-st],[data-sst],[data-pick],[data-day]') || e.target.closest('[data-flip]'); if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
+  PS = P[sc.dataset.id];
+  const nav = el.matches('.tabs button, .back, .menus .seg');
+  if (locked(sc) && !(nav && sc._lock !== Infinity)) return;      // sekme ve geri kilide takılmaz; yazma sürerken hiçbir şey çalışmaz
+  if (el.dataset.pick) { sc._pick = el.dataset.pick; sc.querySelectorAll('.r.pick').forEach(r => r.setAttribute('aria-pressed', r === el)); return void (sc.querySelector('.cta').disabled = false); }
+  if (el.matches('.menus .seg')) { if (el.getAttribute('aria-current') === 'true') return;      // menü seçimi: odak seçilen parçada kalır, hangi menü olduğu söylenir
+    show(sc, el.dataset.go, true, true); const c = sc.querySelector('.menus [aria-current="true"]'); c.focus({ preventScroll: true });
+    return void (sc.querySelector('.say').textContent = c.textContent + '. ' + (val(P[el.dataset.go].p) || []).join(' ')); }
+  if (el.dataset.acc) V.acc = +el.dataset.acc;
+  if (el.dataset.mid) { V.cur = el.dataset.mid; if (el.dataset.go === 'modyer') V.mup = sc.dataset.id === 'yuzler2' ? 'yuzler2' : 'modlar'; }
+  if (['fsaat', 'fal', 'fst', 'f00', 'fwa', 'fwanone', ...MODPAGES].includes(el.dataset.go) && !nav) V.up = ['yuzler2', 'modyer'].includes(sc.dataset.id) ? sc.dataset.id : 'yuzler';
+  if (el.dataset.go) { const go = el.dataset.go;
+    if (go.startsWith('href:')) return void (location.href = go.slice(5));
+    if (go === 'copy') return void (sc.querySelector('.say').textContent = t('a11yCopied'));
+    if (!go.startsWith('wr:')) return show(sc, go, false, nav);
+    sc._busy = true; sc._commit = true; sc._lock = Infinity; sc._field = sc.querySelector('.field')?.value; paint(sc, sc.dataset.id, true);
+    sc.querySelector('.say').textContent = t('statusWriting');      // saat cevap verene kadar bekler; 6 saniyede cevap gelmezse "wrfail"
+    const from = sc.dataset.id, s = P[from], pick = sc._pick, gone = from === 'modsil' ? cur() : null;
+    return void (sc._auto = setTimeout(() => {      // saat onayladı: değer ancak şimdi işlenir
+      if (from === 'faledit') V.alarm = true;
+      if (gone && M.includes(gone)) { M.splice(M.indexOf(gone), 1); CAT.push(gone.id); V.cur = 'al'; }
+      sc._saved = true; show(sc, go.slice(3)); }, 900)); }
+  if (el.dataset.day) { V.aldays ^= 1 << +el.dataset.day; show(sc, sc.dataset.id, true); return void sc.querySelector(`[data-day="${el.dataset.day}"]`)?.focus(); }
+  if (el.dataset.sst) { const [k, d, m] = el.dataset.sst.split(','); V[k] = Math.max(0, Math.min(+m, V[k] + +d)); return show(sc, sc.dataset.id, true); }      // sınırda durur (uygulama da sınıra çeker)
+  if (el.dataset.st) { if (repeated) return void (repeated = false); return step(sc, el); }      // basılı tutmanın sonundaki tık sayılmaz
+  if (el.dataset.ch) return choose(sc, ...el.dataset.ch.split(','));
+  choose(sc, el.dataset.flip, +!V[el.dataset.flip]);
+});
+document.addEventListener('input', e => { if (!e.target.matches('.field')) return; const sc = e.target.closest('.screen'); sc._field = e.target.value; sc.querySelector('.cta').disabled = !fk(P[sc.dataset.id]).ok(e.target.value); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.field')) e.target.closest('.screen').querySelector('.cta')?.click(); });
+const tick = () => { const d = new Date(); document.querySelectorAll('.clk').forEach(e => e.textContent = p2(d.getHours()) + ':' + p2(d.getMinutes())); };
+tick(); setInterval(tick, 1000);
+document.fonts.ready.then(() => { measure(); document.querySelectorAll('.screen').forEach(sc => show(sc, sc.dataset.start, true));
+  const back = sessionStorage.getItem('refocus'); sessionStorage.removeItem('refocus');      // dil değişti: odak dil seçimine döner, yeni dilde duyurulur
+  const sc = back && document.querySelector(`.screen[data-start="${back}"]`), seg = sc?.querySelector(`[data-ch="ui,${V.ui}"]`);
+  if (seg) { seg.focus({ preventScroll: true }); sc.querySelector('.say').textContent = t('a11yRowValue', { label: t('rowLanguage'), value: LANGS[V.ui][1] }); } });
+</script>
+</body>
+</html>

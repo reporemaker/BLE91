@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLE91: ilk açılış</title>
+<style>
+  @font-face { font-family: "Overpass"; font-weight: 100 900; font-display: swap; src: url("fonts/overpass-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Overpass"; font-weight: 100 900; font-display: swap; src: url("fonts/overpass-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  :root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --desk: #e6e7ea; --desk-ink: #15171c; --desk-line: #cfd2d8; }
+  @media (prefers-color-scheme: dark) { :root { --desk: #0c0d10; --desk-ink: #eceef2; --desk-line: #2a2d34; } }
+  * { box-sizing: border-box; }
+  html { -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: var(--desk); color: var(--desk-ink); font: 400 17px/1.4 "Overpass", "Helvetica Neue", Arial, sans-serif; }
+  button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+  header { max-width: 900px; margin: 0 auto; padding: 24px 24px 0; }
+  header h1 { margin: 0 0 4px; font-size: 22px; font-weight: 800; }
+  header p { margin: 0 0 14px; max-width: 64ch; opacity: 0.75; }
+  .langs a { color: inherit; margin-right: 8px; } .langs a[aria-current="true"] { font-weight: 800; text-decoration: none; }
+  .jump { display: flex; flex-wrap: wrap; gap: 6px; }
+  .jump button { border: 1.5px solid var(--desk-line); background: none; border-radius: 999px; padding: 6px 14px; font-size: 15px; font-weight: 600; }
+  .jump button[aria-current="true"] { background: var(--desk-ink); border-color: var(--desk-ink); color: var(--desk); }
+  .row { display: flex; flex-wrap: wrap; gap: 28px 44px; justify-content: center; padding: 22px 24px 48px; }
+  figure { margin: 0; width: calc(410px * var(--zoom, 0.86)); display: flex; flex-direction: column; }      /* açıklama uzun olsa da kutu telefon genişliğinde kalır; telefonlar sırada hizalı */
+  figure > figcaption { flex: 1; }
+  figcaption { margin-bottom: 10px; font-size: 18px; font-weight: 800; }
+  .bare header, .bare figcaption { display: none; } .bare .row { padding: 10px; gap: 14px; }
+
+  .phone { width: 410px; height: 864px; zoom: var(--zoom, 0.86); border-radius: 58px; background: #050506; padding: 10px; box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6); }
+  .screen { position: relative; width: 390px; height: 844px; border-radius: 48px; overflow: hidden; display: flex; flex-direction: column; }
+  .island { position: absolute; top: 12px; left: 50%; width: 112px; height: 32px; margin-left: -56px; border-radius: 16px; background: #050506; z-index: 3; }
+  .status { height: 54px; flex: none; display: flex; align-items: flex-end; padding: 0 34px 9px; font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .home { position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: currentColor; opacity: 0.85; }
+  .top { flex: none; display: flex; justify-content: space-between; align-items: center; padding: 10px 26px 0; }
+  .mark { font-weight: 800; font-size: 19px; letter-spacing: -0.01em; }
+  .foot { flex: none; padding: 0 26px 34px; }
+  .cta { width: 100%; height: 58px; border: 0; border-radius: 4px; padding: 0 20px; text-align: left; font-size: 21px; font-weight: 800; letter-spacing: -0.01em; transition: transform 140ms var(--ease-out); }
+  .cta:active { transform: scale(0.97); }
+  .tcount { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .tcount span { font-weight: 600; }
+  .tcount.last span { animation: segt 1s steps(1) infinite; }
+  .say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .chips { flex: 1; height: 58px; display: flex; align-items: center; gap: 5px; }
+  .chips i { flex: 1; height: 12px; border-radius: 2px; background: var(--ghost); }
+  .chips i.lit { background: var(--ink); }
+  .more { display: block; margin: 12px 0 0; height: 44px; padding: 0 4px; margin-left: -4px; border-radius: 3px; border: 0; background: none; font-size: 16px; font-weight: 600;
+    text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+  .more:active { background: var(--ink); color: var(--lcd); text-decoration: none; }
+  .more[hidden] { display: block; visibility: hidden; }
+  .swap { transition: opacity 180ms var(--ease-out); }
+  .swap.out { opacity: 0; transition-duration: 100ms; }
+
+  /* Telefonun kendi pencereleri (izin, eşleşme kodu): uygulama çizmez */
+  .scrim { position: absolute; inset: 0; z-index: 4; background: rgb(0 0 0 / 0.45); display: grid; place-items: center; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 200ms var(--ease-out), visibility 0s 200ms; }
+  .scrim.on { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+  .alert { width: 280px; border-radius: 18px; overflow: hidden; text-align: center; background: #f1f1f4; color: #111216;
+    font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif; transform: scale(0.95); transition: transform 240ms var(--ease-out); }
+  .scrim.on .alert { transform: none; }
+  .alert h3 { margin: 20px 18px 4px; font-size: 17px; line-height: 1.25; font-weight: 600; text-wrap: balance; }
+  .alert p { margin: 0 18px 16px; font-size: 13.5px; line-height: 1.35; }
+  .alert .field { margin: 0 18px 18px; height: 40px; border: 1px solid #c6c7cd; border-radius: 9px; background: #fff; display: grid; place-items: center; }
+  .alert .field i { width: 2px; height: 22px; background: #0a62d6; animation: blink 1s steps(1) infinite; }
+  .alert .acts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #c6c7cd; }
+  .alert .acts button { height: 46px; border: 0; background: none; color: #0a62d6; font-size: 17px; }
+  .alert .acts button + button { border-left: 1px solid #c6c7cd; font-weight: 600; }
+
+  /* ───────── A: bütün ekran LCD; yanan ve yanmayan parça mantığı ───────── */
+  .a { --lcd: #c4cdb5; --ghost: #a7b297; --ink: #141a15; background: var(--lcd); color: var(--ink); }
+  .a[data-s="done"], .dark .a { --lcd: #141a15; --ghost: #2c352d; --ink: #c4cdb5; }
+  .dark .a[data-s="done"] { --lcd: #c4cdb5; --ghost: #a7b297; --ink: #141a15; }   /* bütün parçalar yanar: ekran tersine döner */
+  .a .steps { display: flex; gap: 5px; }
+  .wait { display: flex; align-items: center; gap: 14px; }
+  .a .steps i { width: 22px; height: 12px; border-radius: 2px; background: var(--ghost); }
+  .a .steps i.lit { background: var(--ink); }
+  .a .steps i.now { background: var(--ink); animation: seg 1s steps(1) infinite; }   /* sönen parça boşluk değil, sönük parça olur */
+  .a .head { margin-top: auto; padding: 0 22px; }
+  .a h2 { margin: 0; font-weight: 900; line-height: 0.86; letter-spacing: -0.05em; white-space: nowrap; }
+  .a h2 span { display: block; }
+  .a .blink { display: inline-block; width: 0.19em; height: 0.19em; margin-left: 0.05em; background: currentColor; animation: seg 1s steps(1) infinite; }
+  .a .body { flex: none; margin: 20px 26px 0; padding-top: 16px; border-top: 3px solid var(--ink); min-height: 130px; }
+  .a .body p { margin: 0; font-size: 19px; line-height: 1.35; text-wrap: pretty; }
+  .a .body p + p { margin-top: 6px; }
+  .a .inv { background: var(--ink); color: var(--lcd); font-weight: 800; letter-spacing: 0.04em; padding: 1px 6px 0; border-radius: 3px; white-space: nowrap; }
+  .a .dev { display: flex; justify-content: space-between; align-items: baseline; font-size: 19px; }
+  .a .dev b { font-weight: 800; font-size: 22px; }
+  .a button.dev { width: 100%; min-height: 52px; padding: 0; border: 0; border-bottom: 1.5px solid var(--ink); background: none; text-align: left; }
+  .a button.dev:active { background: var(--ink); color: var(--lcd); }
+  .a .foot { margin-top: 18px; }
+  .a .cta { background: var(--ink); color: var(--lcd); }
+  .a .cta:focus-visible { outline-color: var(--ink); }
+  .a h2:focus { outline: none; }
+
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes seg { 50% { background: var(--ghost); } }
+  @keyframes segt { 50% { color: var(--ghost); } }
+  @media (prefers-reduced-motion: reduce) {
+    .a .blink, .alert .field i, .a .steps i.now, .tcount.last span { animation: none; }
+    .a .steps i.now { background: linear-gradient(90deg, var(--ink) 50%, var(--ghost) 50%); }   /* süren adım, biten adımdan ayrı kalır */
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>İlk açılış ekranı</h1>
+  <p>Karşılama ve bağlama tek ekranda. Telefondaki düğmeler çalışır; aşağıdan bir duruma doğrudan geçebilirsin.</p>
+  <p class="langs">Ekran dili: <a href="?lang=tr" data-lang="tr">Türkçe</a> <a href="?lang=en" data-lang="en">English</a> <a href="?lang=de" data-lang="de">Deutsch</a></p>
+  <div class="jump" id="jump"></div>
+</header>
+
+<div class="row">
+  <figure>
+    <div class="phone"><div class="screen a" data-s="idle">
+      <span class="island"></span>
+      <div class="status"><span class="clk"></span></div>
+      <div class="top"><span class="mark">BLE91</span><span class="steps" role="img" aria-label=""><i></i><i></i><i></i><i></i></span></div>
+      <span class="say" aria-live="polite"></span>
+      <div class="head swap"><h2 data-r="h" tabindex="-1"></h2></div>
+      <div class="body swap" data-r="body"></div>
+      <div class="foot"><div data-r="act"></div><button class="more" data-r="more"></button></div>
+      <div class="scrim"><div class="alert" role="alertdialog"></div></div>
+      <span class="home"></span>
+    </div></div>
+  </figure>
+
+</div>
+
+<script src="metinler.js"></script>
+<script src="denetim.js"></script>
+<script>
+const inv = t => `<span class="inv">${t}</span>`;
+// Her durum: dev başlık (satır satır), tek cümle, tek eylem. lit = tamamlanan adım sayısı, now = süren adım.
+// Ekrandaki bütün metinler lib/l10n/app_*.arb dosyalarından gelir (t('anahtar')). name: yalnız bu taslaktaki geçiş düğmesinin adı.
+// Telefonun kendi pencerelerini işletim sistemi çizer ve kendi dilinde yazar; izin gerekçesi de (ios/Runner/*.lproj/InfoPlist.strings) öyle.
+const OS = { tr: { usage: 'BLE91, saatini bulmak ve ona bağlanmak için Bluetooth kullanır.', permH: '“BLE91” Bluetooth kullanmak istiyor', deny: 'İzin Verme', allow: 'İzin Ver', pairH: 'Bluetooth Eşleştirme İsteği', pairP: '“BLE91” telefonunla eşleşmek istiyor. Saatte gösterilen kodu gir.', cancel: 'Vazgeç', pair: 'Eşleştir', label: 'Telefonun kendi penceresi' },
+             de: { usage: 'BLE91 verwendet Bluetooth, um deine Uhr zu finden und sich mit ihr zu verbinden.', permH: '„BLE91“ möchte Bluetooth verwenden', deny: 'Nicht erlauben', allow: 'Erlauben', pairH: 'Bluetooth-Kopplungsanfrage', pairP: '„BLE91“ möchte sich mit deinem Telefon koppeln. Gib den auf der Uhr angezeigten Code ein.', cancel: 'Abbrechen', pair: 'Koppeln', label: 'Das eigene Fenster des Telefons' },
+             en: { usage: 'BLE91 uses Bluetooth to find your watch and connect to it.', permH: '“BLE91” Would Like to Use Bluetooth', deny: 'Don’t Allow', allow: 'Allow', pairH: 'Bluetooth Pairing Request', pairP: '“BLE91” would like to pair with your phone. Enter the code shown on “BLE91”.', cancel: 'Cancel', pair: 'Pair', label: 'The phone’s own dialog' } }[LANG];
+document.documentElement.classList.toggle('dark', new URLSearchParams(location.search).get('theme') === 'dark');      // tema uygulamanın ayarından gelir
+const H = (k, p) => t(k, p).split('\n');
+const S = {
+  idle:   { name: 'Karşılama', lit: 0, h: H('pairIdleTitle'), cursor: true, p: [t('pairIdleBody')], cta: t('pairIdleAction'), next: 'perm' },
+  perm:   { name: 'Bluetooth izni', base: 'idle', alert: { h: OS.permH, p: OS.usage, no: [OS.deny, 'denied'], yes: [OS.allow, 'search'] } },
+  denied: { name: 'İzin kapalı', lit: 0, h: H('pairDeniedTitle'), p: [t('pairDeniedBody')], cta: t('actionOpenSettings'), next: 'search' },
+  // iPhone'da uygulama Bluetooth anahtarını açamaz: düğme yok, açılınca arama kendiliğinden başlar. Android'de burada "Bluetooth’u aç" düğmesi olur.
+  btoff:  { name: 'Telefonda Bluetooth kapalı', lit: 0, h: H('btOffTitle'), p: [t('pairBtOffBody')], hold: true, more: [t('commonCancel'), 'idle'] },
+  // Gerçek uygulamada arama 20 saniyede saat bulamazsa "lost" durumuna düşer; taslak hep bulur.
+  search: { name: 'Aranıyor', lit: 0, now: 0, h: H('searchTitle'), cursor: true, p: [t('pairSearchBody')], scan: true, more: [t('commonCancel'), 'idle'], auto: ['found', 2600] },
+  // Tek saat bulunduysa sormadan ilerler; birden çok saat çıkarsa "pick" durumunda seçilir.
+  found:  { name: 'Bulundu', lit: 1, h: H('pairFoundTitle'), dev: true, full: true, auto: ['allow1', 1700] },
+  pick:   { name: 'Birden çok saat', lit: 1, h: H('pairPickTitle'), list: [['BLE91', t('deviceNear')], ['BLE91', t('deviceFar')]], empty: true, more: [t('commonCancel'), 'idle'] },
+  allow1: { name: 'Saatte 00', lit: 1, now: 1, h: H('pairAllow1Title'), p: [t('pairAllow1Body', { chip: inv('00') })], cta: t('pairAllow1Action'), next: 'allow2', more: [t('commonCancel'), 'idle'] },
+  allow2: { name: 'Saatte OPEn', lit: 1, now: 1, h: H('pairAllow2Title'), p: [t('pairAllow2Body', { chip: inv('bL OPEn') })], cta: t('pairAllow2Action'), next: 'connect', more: [t('pairAllow2NoWindow'), 'nowin'] },
+  // Eşleşme uygulamanın içinde (5.4): kod saatte görünür, kullanıcı uygulamaya yazar (gerçek ekranda 6 haneli alan),
+  // uygulama kodu hiçbir zaman göstermez. Kod tutarsa saatte A. Pencere kapalıysa başlık pairWindowTitle olur.
+  connect: { name: 'Bağlanıyor', lit: 2, now: 2, h: H('pairConnectTitle'), cursor: true, p: [t('pairConnectBody')], scan: true, more: [t('commonCancel'), 'idle'], auto: ['code', 2000] },
+  code:   { name: 'Kod', lit: 2, now: 2, h: H('pairCodeTitle'), p: [t('pairCodeBody')], cta: t('pairConfirmAction'), next: 'press', more: [t('commonCancel'), 'idle'] },
+  press:  { name: 'A’ya bas', lit: 2, now: 2, h: H('pairPressAOnWatch'), p: [t('pairPressABody', { chip: inv('On') })], scan: true, more: [t('commonCancel'), 'idle'], auto: ['sync', 2000] },
+  sync:   { name: 'Son adım', lit: 3, now: 3, h: H('pairSyncTitle'), cursor: true, p: [t('pairSyncBody')], scan: true, auto: ['done', 1800] },
+  // Pil okunamadıysa pairDoneBodyNoBattery kullanılır; uydurma sayı gösterilmez.
+  done:   { name: 'Bağlandı', lit: 4, h: H('pairDoneTitle'), p: [t('pairDoneBody', { percent: pct(100), days: 124 })], cta: t('commonContinue'), next: 'idle' },
+  lost:   { name: 'Saat yok', lit: 0, h: H('lostTitle'), p: [t('pairLostBody', { chip: inv('bL On') })], cta: t('actionSearchAgain'), next: 'search', more: [t('pairLostMaybeBusy'), 'busy'] },
+  busy:   { name: 'Saat meşgul', lit: 0, h: H('pairBusyTitle'), p: [t('pairBusyBody')], cta: t('actionSearchAgain'), next: 'search' },
+  nowin:  { name: 'bL OPEn yazmıyor', lit: 1, now: 1, h: H('pairNoWindowTitle'), p: [t('pairNoWindowBody', { chip: inv('00') })], cta: t('actionStartOver'), next: 'allow1', more: [t('pairNoWindowBoot'), 'boot'] },
+  boot:   { name: 'bOOt', lit: 0, h: ['bOOt'], p: [t('pairBootBody')], cta: t('actionInstallSoftware'), next: 'idle', more: [t('commonCancel'), 'idle'] },
+  wrong:  { name: 'Kod tutmadı', lit: 1, now: 1, h: H('pairCodeWrongTitle'), p: [t('pairCodeWrongBody')], cta: t('pairRetryAction'), next: 'allow2', more: [t('commonCancel'), 'idle'] },
+  abort:  { name: 'Eşleşme olmadı', lit: 1, now: 1, h: H('pairAbortTitle'), p: [t('pairAbortBody'), t('pairWhyConnection')], cta: t('pairRetryAction'), next: 'allow2', more: [t('pairMaybeOldKernel'), 'old'] },
+  old:    { name: 'Eski yazılım', lit: 1, h: H('pairOldTitle'), p: [t('pairOldBody', { chip: inv('bOOt') })], cta: t('pairOldAction'), next: 'boot', more: [t('commonCancel'), 'idle'] },
+};
+const STEP = ['a11yStepFind', 'a11yStepPrepare', 'a11yStepCode', 'a11yStepSet'];
+
+const sc = document.querySelector('.screen'), q = r => sc.querySelector(`[data-r="${r}"]`);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const chips = n => `<span class="chips">${'<i></i>'.repeat(n)}</span>`;
+let cur = '', autoT = 0, liveT = 0, swapT = 0, lockUntil = 0, first = true, SIZE = { 1: 96, 2: 108 };
+
+function measure() {                                  // yalnız iki başlık boyu: tek satırlılar ve iki satırlılar kendi içinde eşit
+  const h = q('h'), fit = { 1: 108, 2: 108 };
+  // uygulama ekranlarıyla aynı iki boy (dil başına): o dosyanın başlıkları da ölçüye girer
+  const app = Object.keys(L10N[LANG]).filter(k => /Title$/.test(k) && !/\{/.test(L10N[LANG][k])).map(k => ({ h: H(k) }));
+  for (const st of [...Object.values(S), ...app]) { if (!st.h) continue;
+    h.style.fontSize = '100px'; h.innerHTML = st.h.map(l => `<span>${l}${st.cursor ? '<i class="blink"></i>' : ''}</span>`).join('');
+    const w = Math.max(...[...h.children].map(e => e.scrollWidth));
+    fit[st.h.length] = Math.min(fit[st.h.length], 100 * 342 / w); }
+  SIZE = fit;
+}
+function paint(base) {
+  sc.dataset.s = base.key;
+  const h = q('h'); h.style.fontSize = SIZE[base.h.length] + 'px';
+  h.innerHTML = base.h.map((l, i) => `<span>${l}${base.cursor && i === base.h.length - 1 ? '<i class="blink"></i>' : ''}</span>`).join('');
+  q('body').innerHTML = base.list ? base.list.map(([a, b]) => `<button class="dev" data-go="allow1"><b>${a}</b><span>${b}</span></button>`).join('') : base.dev ? `<div class="dev"><b>BLE91</b><span>${t('deviceNear')}</span></div>` : base.p.map(x => `<p>${nb(x)}</p>`).join('');
+  const steps = sc.querySelector('.steps');
+  [...steps.children].forEach((el, i) => { el.className = i < base.lit ? 'lit' : i === base.now ? 'now' : ''; });
+  steps.setAttribute('aria-label', base.now != null ? t('a11yStepNow', { step: base.now + 1, name: t(STEP[base.now]) }) : base.lit === 4 ? t('a11yStepsAllDone') : base.lit ? t('a11yStepsDone', { done: base.lit }) : t('a11yStepsNone'));
+  const label = steps.getAttribute('aria-label');
+  q('act').innerHTML = base.empty ? '<div style="height:58px"></div>' : base.scan || base.full || base.hold ? chips(12) : `<button class="cta" data-go="${base.next}">${base.cta}</button>`;
+  const m = q('more'); m.hidden = !base.more; if (base.more) { m.textContent = base.more[0]; m.dataset.go = base.more[1]; } else delete m.dataset.go;
+  const say = sc.querySelector('.say');               // durum başına tek duyuru: başlık, cümle, adım
+  say.textContent = `${base.h.join(' ')}. ${q('body').textContent} ${label}`.replace('..', '.');
+  if (sc.querySelector('.foot').contains(document.activeElement) || document.activeElement === document.body && !first) h.focus({ preventScroll: true });
+  clearInterval(liveT);
+  const cs = [...sc.querySelectorAll('.chips i')];
+  if (base.scan) {                                    // arama: yanan parça soldan sağa yürür
+    let k = 0;                                        // az hareket: yürüyen parça yerine yarım saniyede bir dolan sıra
+    const f = () => { cs.forEach((c, i) => c.classList.toggle('lit', reduce ? i <= k : i === k)); k = (k + 1) % cs.length; }; f(); liveT = setInterval(f, reduce ? 500 : 83);
+  }
+  if (base.full) cs.forEach(c => c.classList.add('lit'));
+}
+function show(id, still) {
+  clearTimeout(autoT);
+  const st = S[id], key = st.base ?? id, base = { ...S[key], key }, prevKey = S[cur] ? (S[cur].base ?? cur) : '';
+  cur = id; lockUntil = performance.now() + 500;      // düğme yer değiştirmeden gelen ikinci dokunuş adım atlatmasın
+  if (key !== prevKey) {
+    const sw = [...sc.querySelectorAll('.swap')];
+    clearTimeout(swapT);                              // bekleyen eski geçiş boyanmaz
+    if (first) paint(base);
+    else { sw.forEach(e => e.classList.add('out')); swapT = setTimeout(() => { paint(base); sw.forEach(e => e.classList.remove('out')); }, 100); }
+  }
+  first = false;
+  const a = st.alert, s = sc.querySelector('.scrim'); s.classList.toggle('on', !!a);
+  if (a) s.firstElementChild.setAttribute('aria-label', OS.label);
+  if (a) s.firstElementChild.innerHTML = `<h3>${a.h}</h3><p>${a.p}</p>${a.field ? '<div class="field"><i></i></div>' : ''}<div class="acts"><button data-go="${a.no[1]}">${a.no[0]}</button><button data-go="${a.yes[1]}">${a.yes[0]}</button></div>`;
+  if (st.auto && !still) autoT = setTimeout(() => show(st.auto[0]), st.auto[1]);
+  [...document.getElementById('jump').children].forEach(b => b.setAttribute('aria-current', b.dataset.go === id));
+}
+document.querySelectorAll('.langs a').forEach(a => a.setAttribute('aria-current', a.dataset.lang === LANG));
+document.getElementById('jump').innerHTML = Object.entries(S).map(([k, v]) => `<button data-go="${k}">${v.name}</button>`).join('');
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]');
+  if (!g || !S[g.dataset.go] || g.closest('.screen') && performance.now() < lockUntil) return; show(g.dataset.go); });
+
+const p2 = n => String(n).padStart(2, '0');
+const tick = () => { const d = new Date(); document.querySelectorAll('.clk').forEach(e => e.textContent = p2(d.getHours()) + ':' + p2(d.getMinutes())); };
+tick(); setInterval(tick, 1000);
+if (location.search.includes('bare')) { document.body.classList.add('bare'); document.documentElement.style.setProperty('--zoom', '1'); }
+const h = location.hash.slice(1);
+document.fonts.ready.then(() => { measure(); show(S[h] ? h : 'idle', !!S[h]); });      // #durum ile doğrudan açılır
+</script>
+</body>
+</html>

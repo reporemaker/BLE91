@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bg_channel">Saat bağlantısı</string>
+    <string name="bg_title">BLE91</string>
+    <string name="bg_text">Saate bağlı kalıyor</string>
+</resources>

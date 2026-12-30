@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLE91: sahip kartı ve sahiplik ekranı (taslak)</title>
+<style>
+  @font-face { font-family: "Overpass"; font-weight: 100 900; font-display: swap; src: url("fonts/overpass-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Overpass"; font-weight: 100 900; font-display: swap; src: url("fonts/overpass-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  :root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --desk: #e6e7ea; --desk-ink: #15171c; --desk-line: #cfd2d8; --zoom: 0.72; }
+  body.dark { --desk: #0c0d10; --desk-ink: #eceef2; --desk-line: #2a2d34; }
+  * { box-sizing: border-box; }
+  html { -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: var(--desk); color: var(--desk-ink); font: 400 17px/1.4 "Overpass", "Helvetica Neue", Arial, sans-serif; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+  /* ───────── sayfa (taslak tahtası) ───────── */
+  header { max-width: 1500px; margin: 0 auto; padding: 24px 24px 0; }
+  header h1 { margin: 0 0 4px; font-size: 22px; font-weight: 800; }
+  header p { margin: 0 0 10px; max-width: 78ch; opacity: 0.8; }
+  .switch { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+  .switch span { font-size: 15px; font-weight: 700; margin-right: 4px; }
+  .switch button { border: 1.5px solid var(--desk-line); background: none; border-radius: 999px; padding: 5px 14px; font-size: 15px; font-weight: 600; min-height: 36px; }
+  .switch button[aria-pressed="true"] { background: var(--desk-ink); border-color: var(--desk-ink); color: var(--desk); }
+  .switch i { width: 18px; }
+  .group { max-width: 1500px; margin: 0 auto; padding: 26px 24px 0; }
+  .group > h2 { margin: 0 0 4px; font-size: 19px; font-weight: 800; }
+  .group > p { margin: 0 0 14px; max-width: 78ch; font-size: 15px; opacity: 0.8; }
+  .row { display: flex; flex-wrap: wrap; gap: 26px 26px; align-items: flex-start; }
+  figure { margin: 0; width: calc(410px * var(--zoom)); display: flex; flex-direction: column; }      /* açıklama uzun olsa da kutu telefon genişliğinde kalır; telefonlar sırada hizalı */
+  figure > figcaption { flex: 1; }
+  figcaption { margin-bottom: 8px; min-height: 40px; font-size: 15px; font-weight: 700; max-width: calc(410px * var(--zoom)); }
+  figcaption small { display: block; font-weight: 400; opacity: 0.75; }
+  .tag { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 3px; background: var(--desk-ink); color: var(--desk); font-size: 13px; font-weight: 800; letter-spacing: 0.02em; }
+  main { padding-bottom: 48px; }
+  .bare header, .bare .group > h2, .bare .group > p { display: none; } .bare .group { max-width: none; }
+
+  /* ───────── telefon çerçevesi (öbür taslaklarla aynı) ───────── */
+  .phone { width: 410px; height: 864px; zoom: var(--zoom); border-radius: 58px; background: #050506; padding: 10px; box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6); }
+  .screen { position: relative; width: 390px; height: 844px; border-radius: 48px; overflow: hidden; display: flex; flex-direction: column;
+    --lcd: #c4cdb5; --ghost: #a7b297; --ink: #141a15; background: var(--lcd); color: var(--ink); }
+  .dark .screen { --lcd: #141a15; --ghost: #2c352d; --ink: #c4cdb5; color-scheme: dark; }
+  .island { position: absolute; top: 12px; left: 50%; width: 112px; height: 32px; margin-left: -56px; border-radius: 16px; background: #050506; z-index: 3; }
+  .status { height: 54px; flex: none; display: flex; align-items: flex-end; padding: 0 34px 9px; font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .homebar { position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: currentColor; opacity: 0.85; }
+
+  /* ───────── Mac penceresi: 312 × 640 nokta = 390 × 800 mantıksal, 0,8 ölçek (lib/ui/desk_scale.dart) ───────── */
+  .mac { zoom: var(--zoom); width: 312px; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.35), 0 24px 50px -20px rgb(0 0 0 / 0.55); background: #ececec; }
+  .dark .mac { background: #2b2b2d; box-shadow: 0 0 0 0.5px rgb(255 255 255 / 0.18), 0 24px 50px -20px rgb(0 0 0 / 0.8); }
+  .mac .bar { height: 28px; display: flex; align-items: center; padding: 0 9px; gap: 8px; position: relative; font: 600 13px -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif; color: #4a4a4d; }
+  .dark .mac .bar { color: #c9c9cc; }
+  .mac .bar i { width: 12px; height: 12px; border-radius: 50%; background: #fe5f57; } .mac .bar i:nth-child(2) { background: #febc2e; } .mac .bar i:nth-child(3) { background: #28c840; }
+  .mac .bar b { position: absolute; left: 0; right: 0; text-align: center; font-weight: 600; pointer-events: none; }
+  .mac .view { width: 312px; height: 640px; overflow: hidden; }
+  .mac .screen { width: 390px; height: 800px; border-radius: 0; transform: scale(0.8); transform-origin: 0 0; }
+
+  /* ───────── uygulamanın iskeleti (lib/ui/page.dart) ───────── */
+  .top { flex: none; height: 44px; display: flex; justify-content: space-between; align-items: center; padding: 0 26px; }
+  .mark { font-weight: 800; font-size: 19px; line-height: 1.2; letter-spacing: -0.01em; }
+  .inv { background: var(--ink); color: var(--lcd); font-weight: 800; letter-spacing: 0.04em; padding: 1px 6px 0; border-radius: 3px; white-space: nowrap; line-height: 1.3; }
+  .top .inv { font-size: 16px; }
+  .nav { flex: none; height: 56px; margin-top: 8px; padding: 0 26px; display: flex; justify-content: space-between; align-items: center; }
+  .back { height: 48px; padding: 0 14px 0 0; border: 0; background: none; color: var(--ink); font-size: 19px; font-weight: 800; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 13px; }
+  .back .key { width: 44px; height: 44px; border-radius: 3px; background: var(--ink); display: grid; place-items: center; }
+  .back .key::before { content: ''; width: 12px; height: 12px; margin-left: 6px; border-left: 3.5px solid var(--lcd); border-bottom: 3.5px solid var(--lcd); transform: rotate(45deg); }
+  .back:disabled { cursor: default; } .back:disabled .key { background: var(--ghost); } .back:disabled .key::before { border-color: var(--ink); }
+  .back .lbl { position: relative; top: 2px; }
+  .head { margin-top: auto; padding: 0 22px; }
+  .head h2 { margin: 0; font-weight: 900; line-height: 0.86; letter-spacing: -0.05em; white-space: nowrap; }
+  .head h2 span { display: block; }
+  .blink { display: inline-block; width: 0.19em; height: 0.19em; margin-left: 0.05em; background: currentColor; animation: seg 1s steps(1) infinite; }
+  .low { flex: none; min-height: 225px; margin-top: 20px; display: flex; flex-direction: column; }
+  .low.list { height: 428px; }
+  .low::before { content: ''; flex: none; height: 3px; margin: 0 26px; background: var(--ink); }
+  .body { flex: 1; min-height: 0; margin: 0 20px; padding: 16px 6px 0; }
+  .low.list .body { overflow: hidden auto; scrollbar-width: none; padding-bottom: 8px; }
+  .body p { margin: 0 0 14px; font-size: 19px; line-height: 1.35; text-wrap: pretty; }
+  .body p:last-child { margin-bottom: 0; }
+  .r { width: 100%; min-height: 52px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0; border: 0;
+    border-bottom: 1.5px solid var(--ink); background: none; text-align: left; font-size: 19px; line-height: 1.35; }
+  .body p + .r { border-top: 1.5px solid var(--ink); }
+  .r > b { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  button.r .l { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+  button.r:active { background: var(--ink); color: var(--lcd); }
+  .foot { flex: none; min-height: 76px; padding: 18px 26px 0; }
+  .foot:empty { display: none; }
+  .cta { width: 100%; min-height: 58px; border: 0; border-radius: 4px; padding: 0 20px; background: var(--ink); color: var(--lcd); text-align: left; font-size: 21px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; transition: transform 140ms var(--ease-out); }
+  .cta:active { transform: scale(0.97); }
+  .cta:disabled { cursor: default; transform: none; background: var(--ghost); color: var(--lcd); }      /* basılamayan düğme sönük parçadır */
+  div.cta { display: flex; align-items: center; }
+  .cta .blink { margin-left: 2px; margin-top: 6px; animation-name: segc; }
+  .tabs { flex: none; min-height: 90px; display: flex; gap: 5px; padding: 10px 26px 30px; }
+  .tabs button { flex: 1; min-height: 50px; padding: 0; border: 0; background: none; text-align: left; font-size: 16px; font-weight: 600; line-height: 1.4; }
+  .tabs button i { display: block; height: 12px; margin-bottom: 8px; border-radius: 2px; background: var(--ghost); }
+  .tabs button[aria-current="page"] { font-weight: 800; }
+  .tabs button[aria-current="page"] i { background: var(--ink); }
+  .more { display: inline-flex; align-items: center; height: 44px; padding: 0 4px; border: 0; border-radius: 3px; background: none; font-size: 16px; font-weight: 600; line-height: 1.2;
+    text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+  .more:active { background: var(--ink); color: var(--lcd); text-decoration: none; }
+
+  /* ───────── eşleşme sayfasının iskeleti (lib/screens/pair.dart) ───────── */
+  .ptop { flex: none; display: flex; justify-content: space-between; align-items: center; padding: 10px 26px 0; }
+  .steps { display: flex; gap: 5px; } .steps i { width: 22px; height: 12px; border-radius: 2px; background: var(--ghost); } .steps i.lit { background: var(--ink); }
+  .pbody { flex: none; margin: 20px 26px 0; padding-top: 16px; min-height: 130px; border-top: 3px solid var(--ink); }
+  .pbody p { margin: 0; font-size: 19px; line-height: 1.35; text-wrap: pretty; } .pbody p + p { margin-top: 6px; }
+  .pfoot { flex: none; padding: 18px 26px 34px; }
+  .pfoot .slot { height: 56px; padding-top: 12px; } .pfoot .slot .more { margin-left: -4px; }
+
+  /* ───────── YENİ: sahip kartı ─────────
+     Açılış ekranında gezinme satırının yerinde durur (orada geri tuşu yok, satır boş). Ortalı, en çok üç satır.
+     Satırın biri yoksa yer bırakılmaz: kart kalan satırlar kadar. Uzun satır tek satırda kalır, sığmazsa küçülür. */
+  .card { flex: none; margin-top: 8px; min-height: 56px; padding: 6px 26px 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; }
+  .card .in { display: flex; flex-direction: column; align-items: center; max-width: 338px; border: 0; background: none; padding: 0; color: inherit; border-radius: 3px; }
+  .card .ln { display: block; white-space: nowrap; font-size: 19px; line-height: 1.3; font-weight: 400; }
+  .card .nm { font-weight: 800; }
+  .card .tel { font-variant-numeric: tabular-nums; }
+  .card button.in:active { background: var(--ink); color: var(--lcd); }
+  /* B: çerçeveli kart, ad bir boy büyük */
+  .optB .card .in { border: 1.5px solid var(--ink); border-radius: 4px; padding: 9px 18px 7px; min-width: 200px; }
+  .optB .card .ln { font-size: 17px; line-height: 1.35; font-weight: 600; }
+  .optB .card .nm { font-size: 22px; line-height: 1.2; font-weight: 800; margin-bottom: 2px; }
+  /* veri yok: aynı yerde küçük bağlantı */
+  .card .more { margin-top: 0; }
+  /* saati bulan kişi: e-posta ve telefon düz yazı (dokunma, altı çizili yok; düğme yok) */
+  .card.find { margin-top: 18px; min-height: 0; }
+  .card.find .ln { color: inherit; min-height: 44px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+  .card.find .nm { margin-bottom: 2px; }
+  .optB .card.find .in { padding-bottom: 2px; }
+
+  /* ───────── YENİ: sahiplik ekranı alanları ─────────
+     Kutu yok: satır çizgisinin üstünde (numara alanıyla aynı dil). Solda adı, sağında yazılan; odaktaki satırın çizgisi 3 px. */
+  .fr { cursor: text; justify-content: flex-start; gap: 12px; }
+  .fr .fl { flex: none; width: 92px; }
+  .fr input { flex: 1; min-width: 0; height: 50px; border: 0; padding: 0; line-height: 1.35; background: none; color: var(--ink); font-size: 19px; font-weight: 800; letter-spacing: 0.01em; caret-color: var(--ink); outline: none; }
+  .fr input::placeholder { color: var(--ink); opacity: 1; font-weight: 800; }
+  .fr input[type="tel"] { font-variant-numeric: tabular-nums; }
+  .fr input:disabled { opacity: 1; -webkit-text-fill-color: var(--ink); }
+  .fr:focus-within { border-bottom-width: 3px; margin-bottom: -1.5px; }
+  .fr.focus { border-bottom-width: 3px; margin-bottom: -1.5px; }
+  .fr.focus input { caret-color: transparent; }
+  .fr .caret { display: none; width: 12px; height: 12px; background: var(--ink); margin-left: 2px; align-self: center; animation: seg 1s steps(1) infinite; }
+  .fr.focus .caret { display: block; }
+  .fr.focus input { flex: 0 1 auto; field-sizing: content; }
+
+  @keyframes seg { 50% { background: var(--ghost); } }
+  @keyframes segc { 50% { background: transparent; } }
+  .still .blink, .still .caret { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .blink, .caret { animation: none; } .cta { transition: none; } .cta:active { transform: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sahip kartı ve sahiplik ekranı · taslak</h1>
+  <p>Saatini kaybedersen bulan kişi sana ulaşabilsin diye: ad soyad, e-posta, telefon (üçü de isteğe bağlı) saatte saklanır, uygulamanın açılış ekranında en üstte ortalı durur.
+    Uygulamanın geri kalanı değişmez; telefon ekranları 390 × 844, Mac penceresi 312 × 640 nokta (0,8 ölçek). Örnek veriler uydurmadır.</p>
+  <div class="switch" role="group" aria-label="Görünüm">
+    <span>Kart</span><button data-opt="A">A · düz yazı (önerilen)</button><button data-opt="B">B · çerçeveli</button>
+    <i></i><span>Tema</span><button data-theme="light">Açık</button><button data-theme="dark">Koyu</button>
+  </div>
+</header>
+<main id="board"></main>
+
+<script src="denetim.js"></script>
+<script>
+// ───────── örnek veri ve metinler (taslak yalnız Türkçe) ─────────
+const OWNER = { name: 'Emek Suna', mail: 'me@ab.test', tel: '+00 76 123 4567' };
+const T = {
+  connected: 'Bağlı.', update: 'Güncelleme var', updateV: 'saat 0.2.1', sync: 'Saat ayarı', syncV: 'bugün 22:41', battery: 'Pil', batteryV: '%100, 124 gün',
+  tabs: ['Saat', 'Yüzler', 'Ayarlar'], back: 'Geri', write: 'Saate yaz', writing: 'Yazılıyor',
+  // yeni metinler (ARB anahtar önerileri raporda)
+  add: 'Sahiplik ekle', titleEmpty: 'Sahibi?', titleSaved: 'Kayıtlı.', titleFound: 'Sahibi\nvar.',
+  fName: 'Ad soyad', fMail: 'E-posta', fTel: 'Telefon',
+  body: 'Saatini kaybedersen bulan kişi sana ulaşabilsin diye. Yazdıkların saatte saklanır; BLE91 uygulamasıyla saate bağlanan herkes görür. Yalnız göstermek istediklerini yaz.',
+  clear: 'Silmek için alanı boşalt ve saate yaz.',
+  foundBody: () => 'Bulduysan haber ver.',
+  mine: 'Bu saat benim',
+};
+// Başlık boyu: uygulamadaki gibi iki boy, en geniş Türkçe başlığa göre (lib/ui/titles.dart listesi + yeni başlıklar).
+const TITLES = [["Aranıyor",1],["Saat\nyok.",0],["Saatini\nbağla",1],["İzin\nkapalı.",0],["Bluetooth",0],["Bulundu.",0],["Hangisi?",0],["00’a\ngeç.",0],["Basılı\ntut.",0],["Kodu\nyaz.",0],["Son\nadım",1],["Bağlandı.",0],["Saat\nmeşgul.",0],["Önce\n00.",0],["Bağlanıyor",1],["Pencere\nkapalı.",0],["Doğru.\nA’ya bas.",0],["Kod\ntutmadı.",0],["Olmadı.",0],["Eski\nyazılım.",0],["Eşleşti.",0],["Yeniden\neşleştir.",0],["Başka\nsaat.",0],["Bağlı.",0],["Pil\naz.",0],["Bağlı\ndeğil.",0],["Ayarlı.",0],["Saat güncel.",0],["Sağlam.",0],["Arızalı.",0],["Yükleniyor",1],["Yüklendi.",0],["Yarıda\nkaldı.",0],["Kapalı.",0],["Elle.",0],["Gece.",0],["Hep.",0],["Numara\nyok.",0],["Kayıtlı.",0],["Numara?",0],["Yazılım\neski.",0],["Bağımsız.",0],["Saati\nunut?",0],["Saat\nbiliyor.",0],["Saatte\nyok.",0],["Hep\nbağlı.",0],["Açıkken\nbağlı.",0],["Ana\nmenüde.",0],["İkinci\nmenüde.",0],["Durdu.",0],["Kayıpken.",0],["Modu\nkaldır?",0],["Telefonu\nbul.",0],["Çalıyor.",1],["Hesap\nyok.",0],["2 hesap.",0],["Anahtar?",0],["Saatteki\nad?",0],["Yeni ad?",0],["Hesabı\nsil?",0],["Boş.",0],["2 istek.",0],["İstek?",0],["Hazır.",0],["Anahtar\nyok.",0],["Anahtar.",0],["Yeni\nanahtar?",0],["Sor.",0],["0.1.10\nhazır.",0],["3 açık.",0],["124 gün",0],["Saat",0],["Yüzler",0],["Ayarlar",0],["24 saat",0],["12 saat",0],["bOOt",0],["23:59",0],["9:59:59",0]];
+const NEW_TITLES = [[T.titleEmpty, 0], [T.titleFound, 0]];
+
+const Q = new URLSearchParams(location.search);
+let OPT = Q.get('opt') === 'B' ? 'B' : 'A', THEME = Q.get('theme') === 'dark' ? 'dark' : 'light';
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const nb = s => s.replace(/(\d) (?=[\p{L}%])/gu, '$1\u00a0').replace(/(bugün|dün) (?=\d)/g, '$1\u00a0');
+let SIZE = { 1: 80, 2: 80 }, SIZE_OLD = null;
+
+function measure(list) {
+  const sc = document.querySelector('.screen'); const m = document.createElement('div'); m.className = 'head'; m.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0';
+  m.innerHTML = '<h2 style="font-size:100px"></h2>'; sc.append(m);
+  const h = m.firstChild, fit = { 1: 108, 2: 108 }, W = 390 - 48;
+  for (const [t, c] of list) { const ls = t.split('\n');
+    h.innerHTML = ls.map(l => `<span><span style="display:inline">${esc(l)}</span>${c ? '<i style="display:inline-block;width:24px"></i>' : ''}</span>`).join('');
+    const w = Math.max(...[...h.children].map(e => e.scrollWidth)); fit[ls.length >= 2 ? 2 : 1] = Math.min(fit[ls.length >= 2 ? 2 : 1], 100 * W / w); }
+  m.remove(); return { 1: Math.floor(fit[1]), 2: Math.floor(fit[2]) };
+}
+
+// ───────── parçalar ─────────
+const topRow = () => `<div class="top"><span class="mark">BLE91</span><span class="inv" role="img" aria-label="Saat bağlı">LAP</span></div>`;
+const nav = (back, busy) => `<div class="nav">${back ? `<button class="back" ${busy ? 'disabled' : ''} aria-label="Geri: ${back}"><span class="key" aria-hidden="true"></span><span class="lbl">${T.back}</span></button>` : '<span></span>'}</div>`;
+const head = (txt, cursor) => { const ls = txt.split('\n'); return `<div class="head"><h2 style="font-size:${SIZE[ls.length >= 2 ? 2 : 1]}px">${ls.map((l, i) => `<span>${esc(l)}${cursor && i === ls.length - 1 ? '<i class="blink"></i>' : ''}</span>`).join('')}</h2></div>`; };
+const tabs = (cur = 0) => `<div class="tabs" role="group" aria-label="Sekmeler">${T.tabs.map((t, i) => `<button ${i === cur ? 'aria-current="page"' : ''}><i></i>${t}</button>`).join('')}</div>`;
+const navRow = (l, v) => `<button class="r"><span class="l">${l}</span><b>${nb(v)}</b></button>`;
+
+function card(o, mode) {
+  const lines = [];
+  if (o.name) lines.push(`<span class="ln nm">${esc(o.name)}</span>`);
+  if (mode === 'find') {
+    if (o.mail) lines.push(`<div class="ln">${esc(o.mail)}</div>`);
+    if (o.tel) lines.push(`<div class="ln tel">${esc(o.tel)}</div>`);
+    return `<div class="card find"><div class="in" role="group" aria-label="Saatin sahibi">${lines.join('')}</div></div>`;
+  }
+  if (o.mail) lines.push(`<span class="ln">${esc(o.mail)}</span>`);
+  if (o.tel) lines.push(`<span class="ln tel">${esc(o.tel)}</span>`);
+  if (!lines.length) return `<div class="card"><button class="more">${T.add}</button></div>`;
+  const say = ['Sahiplik', o.name, o.mail, o.tel].filter(Boolean).join(', ');
+  return `<div class="card"><button class="in" aria-label="${esc(say)}. Düzenle">${lines.join('')}</button></div>`;
+}
+
+function shell(inner, mac) {
+  if (mac) return `<div class="mac"><div class="bar"><i></i><i></i><i></i><b>BLE91</b></div><div class="view"><div class="screen">${inner}</div></div></div>`;
+  return `<div class="phone"><div class="screen"><span class="island"></span><div class="status">9:41</div>${inner}<span class="homebar"></span></div></div>`;
+}
+
+// Açılış ekranı (saat bağlı, numara kayıtlı): başlık "Bağlı.", güncelleme, saat ayarı, pil.
+function home(o, mac) {
+  return shell(topRow() + card(o, 'home') + head(T.connected) +
+    `<div class="low"><div class="body">${navRow(T.update, T.updateV)}${navRow(T.sync, T.syncV)}${navRow(T.battery, T.batteryV)}</div></div>` + tabs(0), mac);
+}
+
+// Sahiplik ekranı. v: alanların değerleri; saved: saatte kayıtlı kart var mı; busy: yazılıyor; focus: odaktaki alan.
+function owner({ v = {}, saved = false, busy = false, focus = null, mac = false }) {
+  const f = (k, label, type, ph, extra) => `<label class="r fr ${focus === k ? 'focus' : ''}"><span class="fl">${label}</span><input type="${type}" ${extra} value="${esc(v[k] || '')}" placeholder="${ph}" autocomplete="off" spellcheck="false" ${busy ? 'disabled' : ''}><i class="caret" aria-hidden="true"></i></label>`;
+  const any = v.name || v.mail || v.tel;
+  const canWrite = any || saved;
+  const paras = `<p>${T.body}</p>${saved ? `<p>${T.clear}</p>` : ''}`;
+  const foot = busy ? `<div class="cta busy" role="status">${T.writing}<i class="blink"></i></div>` : `<button class="cta" ${canWrite ? '' : 'disabled'}>${T.write}</button>`;
+  return shell(topRow() + nav('Saat', busy) + head(saved ? T.titleSaved : T.titleEmpty) +
+    `<div class="low list"><div class="body">${paras}${f('name', T.fName, 'text', '…', 'autocapitalize="words" maxlength="32"')}${f('mail', T.fMail, 'email', '…', 'autocapitalize="none" maxlength="64"')}${f('tel', T.fTel, 'tel', '+…', 'inputmode="tel" maxlength="24"')}</div><div class="foot">${foot}</div></div>` + tabs(0), mac);
+}
+
+// Saati bulan kişi: eşleşmemiş uygulama saati bulup bağlandı, saatte kart var ("Bulundu." adımının yerinde).
+function finder(o) {
+  return shell(`<div class="ptop"><span class="mark">BLE91</span><span class="steps" aria-hidden="true"><i class="lit"></i><i></i><i></i><i></i></span></div>` + card(o, 'find') + head(T.titleFound) +
+    `<div class="pbody"><p>${esc(T.foundBody())}</p></div><div class="pfoot"><div style="height:58px"></div><div class="slot"><button class="more">${T.mine}</button></div></div>`);
+}
+
+// ───────── tahta ─────────
+const fig = (cap, sub, html, id, opt = OPT) => `<figure ${id ? `id="${id}"` : ''}><figcaption>${cap}${sub ? `<small>${sub}</small>` : ''}</figcaption><div class="${opt === 'B' ? 'optB' : 'optA'}">${html}</div></figure>`;
+function render() {
+  document.body.classList.toggle('dark', THEME === 'dark');
+  document.querySelectorAll('[data-opt]').forEach(b => b.setAttribute('aria-pressed', b.dataset.opt === OPT));
+  document.querySelectorAll('[data-theme]').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === THEME));
+  const only = Q.get('only');
+  const groups = [
+    ['opts', 'Kartın yeri ve yazısı', 'İkisi de gezinme satırının yerinde (açılış ekranında orası boş), en üste dayalı, ortalı. A: satır yazısıyla aynı boy, çerçevesiz. B: çerçeveli, ad bir boy büyük.', () =>
+      fig('A · düz yazı <span class="tag">ÖNERİLEN</span>', 'ad 19/800, e-posta ve telefon 19/400, satır 1,3', home(OWNER), 'f-optA', 'A') +
+      fig('B · çerçeveli', 'ad 22/800, e-posta ve telefon 17/600, 1,5 px çerçeve', home(OWNER), 'f-optB', 'B')],
+    ['home', 'Açılış ekranı', 'Kart yalnız girilen satırlar kadar. Veri yoksa aynı yerde yalnız “Sahiplik ekle”. Karta ya da bağlantıya dokununca sahiplik ekranı açılır.', () =>
+      fig('a · üç satır', '', home(OWNER), 'f-a') +
+      fig('b · yalnız ad', '', home({ name: OWNER.name }), 'f-b') +
+      fig('c · yalnız telefon', '', home({ tel: OWNER.tel }), 'f-c') +
+      fig('d · veri yok', '“Sahiplik ekle” 16/600, 44 nokta', home({}), 'f-d')],
+    ['owner', 'Sahiplik ekranı', 'Üç isteğe bağlı alan, açıklama, “Saate yaz”. Silmek için alanı boşaltıp yazmak yeter; ayrı bir “kaldır” düğmesi yok.', () =>
+      fig('e · boş', 'yazacak bir şey yokken düğme sönük', owner({}), 'f-e') +
+      fig('f · dolu', 'kayıtlı kart açıldı, telefon alanında', owner({ v: OWNER, saved: true, focus: 'tel' }), 'f-f') +
+      fig('f · yazılıyor', 'geri, alanlar ve sekmeler beklerken basılmaz', owner({ v: OWNER, saved: true, busy: true }), 'f-f2')],
+    ['find', 'Saati bulan kişi', 'Eşleşmemiş bir uygulama saati bulunca, saatte kart varsa “Bulundu.” adımının yerine bu gelir. Saatin sahibi kendi saatine yeni telefondan bağlanıyorsa “Bu saat benim” eşleşmeye devam eder.', () =>
+      fig('g · ilk açılış', 'e-posta ve numara düz yazı, dokunulmaz', finder(OWNER), 'f-g')],
+    ['mac', 'Mac penceresi', 'Aynı ekran, 0,8 ölçekte (312 × 640 nokta).', () =>
+      fig('a · Mac', '', home(OWNER, true), 'f-mac') + fig('f · Mac', '', owner({ v: OWNER, saved: true, mac: true }), 'f-mac2')],
+  ];
+  document.getElementById('board').innerHTML = groups.filter(g => !only || only.split(',').includes(g[0]))
+    .map(([id, h, p, f]) => `<section class="group" id="g-${id}"><h2>${h}</h2><p>${p}</p><div class="row">${f()}</div></section>`).join('');
+  if (Q.has('still')) document.body.classList.add('still');
+}
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-opt]'), t = e.target.closest('[data-theme]');
+  if (o) { OPT = o.dataset.opt; render(); } if (t) { THEME = t.dataset.theme; render(); }
+});
+if (Q.has('bare')) document.body.classList.add('bare');
+if (Q.get('zoom')) document.documentElement.style.setProperty('--zoom', Q.get('zoom'));
+document.fonts.ready.then(() => {
+  document.getElementById('board').innerHTML = shell('');
+  SIZE_OLD = measure(TITLES); SIZE = measure([...TITLES, ...NEW_TITLES]);
+  window.SIZES = { old: SIZE_OLD, now: SIZE };
+  render();
+  document.title = document.title + ` · başlık ${SIZE[1]}/${SIZE[2]}` + (SIZE_OLD[1] !== SIZE[1] || SIZE_OLD[2] !== SIZE[2] ? ` (eskisi ${SIZE_OLD[1]}/${SIZE_OLD[2]})` : '');
+});
+</script>
+</body>
+</html>

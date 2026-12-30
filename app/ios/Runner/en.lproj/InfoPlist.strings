@@ -1,0 +1,4 @@
+/* iOS permission prompts (English) */
+"NSBluetoothAlwaysUsageDescription" = "BLE91 uses Bluetooth to find your watch and connect to it.";
+"NSBluetoothPeripheralUsageDescription" = "BLE91 uses Bluetooth to find your watch and connect to it.";
+"NSLocalNetworkUsageDescription" = "Your watch's buttons can send requests to devices on your local network (e.g. Home Assistant).";

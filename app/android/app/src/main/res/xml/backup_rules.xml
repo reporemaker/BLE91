@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 ve öncesi otomatik yedek: BLE91 eşleşme anahtarları (peers.json) yedeğe girmez; geri kalanı varsayılan gibi. -->
+<full-backup-content>
+    <exclude domain="file" path="peers.json" />
+    <exclude domain="file" path="peers.json.tmp" />
+    <!-- bağlantı günlüğü yalnız bu cihazda kalır -->
+    <exclude domain="file" path="logs/" />
+</full-backup-content>

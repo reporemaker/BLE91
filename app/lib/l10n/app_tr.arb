@@ -1,0 +1,3087 @@
+{
+  "@@locale": "tr",
+  "tabWatch": "Saat",
+  "@tabWatch": {
+    "description": "Alt sekme. Saat = cihaz."
+  },
+  "tabFaces": "Yüzler",
+  "@tabFaces": {
+    "description": "Orta sekmenin adı ve o sekmenin başlığı. Sekmenin adı Yüzler'dir; içindeki her ekrana mod denir."
+  },
+  "tabSettings": "Ayarlar",
+  "@tabSettings": {
+    "description": "Alt sekme ve Ayarlar ekranının başlığı."
+  },
+  "commonOn": "Açık",
+  "@commonOn": {
+    "description": "İki parçalı seçimde seçenek."
+  },
+  "commonOff": "Kapalı",
+  "@commonOff": {
+    "description": "İki parçalı seçimde seçenek."
+  },
+  "valueOn": "açık",
+  "@valueOn": {
+    "description": "Satır değeri, cümle içi küçük harf."
+  },
+  "valueOff": "kapalı",
+  "@valueOff": {
+    "description": "Satır değeri, cümle içi küçük harf."
+  },
+  "commonCancel": "Vazgeç",
+  "@commonCancel": {
+    "description": "Vazgeçme eylemi: ilk açılışta ikincil bağlantı, saati unutma onayında düğme."
+  },
+  "commonContinue": "Devam et",
+  "@commonContinue": {
+    "description": "Düğme."
+  },
+  "actionSearchAgain": "Yeniden ara",
+  "@actionSearchAgain": {
+    "description": "Düğme: saati yeniden arar."
+  },
+  "actionRetry": "Yeniden dene",
+  "@actionRetry": {
+    "description": "Düğme."
+  },
+  "actionStartOver": "Baştan dene",
+  "@actionStartOver": {
+    "description": "Düğme."
+  },
+  "actionWriteToWatch": "Saate yaz",
+  "@actionWriteToWatch": {
+    "description": "Düğme: ayarı saate gönderir."
+  },
+  "actionInstallSoftware": "Yazılımı yükle",
+  "@actionInstallSoftware": {
+    "description": "Düğme."
+  },
+  "actionOpenSettings": "Ayarları aç",
+  "@actionOpenSettings": {
+    "description": "Düğme: telefonun ayarlarını açar."
+  },
+  "statusWriting": "Yazılıyor",
+  "@statusWriting": {
+    "description": "Düğmenin yerine geçen durum; sonunda kare imleç yanıp söner, nokta yok."
+  },
+  "valueToday": "bugün {time}",
+  "@valueToday": {
+    "description": "Satır değeri ve cümle içi; küçük harf.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "valueYesterday": "dün {time}",
+  "@valueYesterday": {
+    "description": "Satır değeri ve cümle içi; küçük harf.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "valueDays": "{days} gün",
+  "@valueDays": {
+    "description": "Süre.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "valueBattery": "{percent}, {days} gün",
+  "@valueBattery": {
+    "description": "Pil satırının değeri. percent dile göre biçimlenmiş gelir (%100 / 100%).",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "valueMillivolts": "{value} mV",
+  "@valueMillivolts": {
+    "description": "Birim çevrilmez.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "valueMicroamps": "{value} µA",
+  "@valueMicroamps": {
+    "description": "Birim çevrilmez.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "valueNone": "yok",
+  "@valueNone": {
+    "description": "Satır değeri."
+  },
+  "valueWorking": "çalışıyor",
+  "@valueWorking": {
+    "description": "Satır değeri."
+  },
+  "searchTitle": "Aranıyor",
+  "@searchTitle": {
+    "description": "Başlık; sonunda kare imleç yanıp söner, nokta yok. Satır başına en çok 9 harf."
+  },
+  "lostTitle": "Saat\nyok.",
+  "@lostTitle": {
+    "description": "Başlık. Satır başına en çok 8 harf."
+  },
+  "a11yWatchConnected": "Saat bağlı",
+  "@a11yWatchConnected": {
+    "description": "Ekran okuyucu: LAP yanıyor."
+  },
+  "a11yWatchNotConnected": "Saat bağlı değil",
+  "@a11yWatchNotConnected": {
+    "description": "Ekran okuyucu: LAP sönük."
+  },
+  "a11yDecrease": "{label}: azalt",
+  "@a11yDecrease": {
+    "description": "Ekran okuyucu: − düğmesi.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yIncrease": "{label}: artır",
+  "@a11yIncrease": {
+    "description": "Ekran okuyucu: + düğmesi.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "a11ySaved": "Saate yazıldı.",
+  "@a11ySaved": {
+    "description": "Ekran okuyucu duyurusu."
+  },
+  "a11yTabs": "Bölümler",
+  "@a11yTabs": {
+    "description": "Ekran okuyucu: sekme çubuğunun adı."
+  },
+  "pairIdleTitle": "Saatini\nbağla",
+  "@pairIdleTitle": {
+    "description": "Başlık; sonunda kare imleç, nokta yok. Satır başına en çok 9 harf."
+  },
+  "pairIdleBody": "Saati doğru tut, pili gör, yazılımı güncelle. Hesap gerekmez.",
+  "@pairIdleBody": {
+    "description": "Tek cümle."
+  },
+  "pairIdleAction": "Saati ara",
+  "@pairIdleAction": {
+    "description": "Düğme."
+  },
+  "pairDeniedTitle": "İzin\nkapalı.",
+  "@pairDeniedTitle": {
+    "description": "Başlık."
+  },
+  "pairDeniedBody": "Saati bulmak için Bluetooth izni gerekiyor.",
+  "btOffTitle": "Bluetooth",
+  "@btOffTitle": {
+    "description": "Başlık; ad olduğu için nokta yok."
+  },
+  "pairBtOffBody": "Telefonunda Bluetooth kapalı. Açınca arama kendiliğinden başlar.",
+  "@pairBtOffBody": {
+    "description": "Başlıktaki 'Bluetooth' sözünü tamamlar."
+  },
+  "pairSearchBody": "Saati telefonun yanına getir.",
+  "pairFoundTitle": "Bulundu.",
+  "@pairFoundTitle": {
+    "description": "Başlık."
+  },
+  "deviceNear": "hemen yanında",
+  "@deviceNear": {
+    "description": "Bulunan saatin yakınlığı."
+  },
+  "deviceFar": "biraz uzakta",
+  "@deviceFar": {
+    "description": "Bulunan saatin yakınlığı."
+  },
+  "pairPickTitle": "Hangisi?",
+  "@pairPickTitle": {
+    "description": "Başlık: birden çok saat bulundu."
+  },
+  "pairAllow1Title": "00’a\ngeç.",
+  "@pairAllow1Title": {
+    "description": "Başlık. 00 saatin ekranındaki yüz adıdır, değişmez."
+  },
+  "pairAllow1Body": "Saatin sol alt tuşuna, ekranda {chip} görünene kadar bas.",
+  "@pairAllow1Body": {
+    "placeholders": {
+      "chip": {
+        "type": "String",
+        "description": "Saatin kendi ekranında yazan metin; ters renkli etiket olarak çizilir. Çevrilmez, yeri değişebilir."
+      }
+    }
+  },
+  "pairAllow1Action": "00 göründü",
+  "@pairAllow1Action": {
+    "description": "Düğme."
+  },
+  "pairAllow2Title": "Basılı\ntut.",
+  "@pairAllow2Title": {
+    "description": "Başlık."
+  },
+  "pairAllow2Body": "Sol üst tuşu 2 saniye tut. Ekranda {chip} yazar.",
+  "@pairAllow2Body": {
+    "placeholders": {
+      "chip": {
+        "type": "String",
+        "description": "Saatin kendi ekranında yazan metin; ters renkli etiket olarak çizilir. Çevrilmez, yeri değişebilir."
+      }
+    }
+  },
+  "pairAllow2Action": "bL OPEn yazdı",
+  "@pairAllow2Action": {
+    "description": "Düğme. bL OPEn saatin ekranındaki yazıdır, değişmez."
+  },
+  "pairAllow2NoWindow": "bL OPEn yazmıyor",
+  "@pairAllow2NoWindow": {
+    "description": "İkincil bağlantı."
+  },
+  "pairCodeTitle": "Kodu\nyaz.",
+  "@pairCodeTitle": {
+    "description": "Başlık: saatteki kodu uygulamaya yazma."
+  },
+  "pairCodeBody": "Saatte 6 haneli bir kod göründü. Aynısını buraya yaz. Uygulama kodu göstermez, yalnız denetler.",
+  "@pairCodeBody": {
+    "description": "Kod saatte görünür, kullanıcı uygulamaya yazar; uygulama kodu hiçbir zaman göstermez."
+  },
+  "pairEnterCodeHint": "Saatteki 6 haneli kod",
+  "@pairEnterCodeHint": {
+    "description": "Kod alanının adı (ekran okuyucu)."
+  },
+  "pairConfirmAction": "Onayla",
+  "@pairConfirmAction": {
+    "description": "Düğme: yazılan kodu denetle."
+  },
+  "pairConnectTitle": "Bağlanıyor",
+  "@pairConnectTitle": {
+    "description": "Başlık; sonunda kare imleç, nokta yok."
+  },
+  "pairConnectBody": "Saat kodu hazırlıyor. Saati yakında tut.",
+  "pairWindowTitle": "Pencere\nkapalı.",
+  "@pairWindowTitle": {
+    "description": "Başlık: saatte eşleşme penceresi açık değil."
+  },
+  "pairWindowHint": "Saatte 00 yüzünde L’ye uzun bas. Ekranda {chip} yazınca kod gelir.",
+  "@pairWindowHint": {
+    "placeholders": {
+      "chip": {
+        "type": "String",
+        "description": "Saatin kendi ekranında yazan metin; ters renkli etiket olarak çizilir. Çevrilmez, yeri değişebilir."
+      }
+    }
+  },
+  "pairPressAOnWatch": "Doğru.\nA’ya bas.",
+  "@pairPressAOnWatch": {
+    "description": "Başlık: kod tuttu, saatte A'ya basılmalı."
+  },
+  "pairPressABody": "Saatin sağındaki A tuşuna bas. Eşleşince saatte 2 saniye {chip} yazar.",
+  "@pairPressABody": {
+    "placeholders": {
+      "chip": {
+        "type": "String",
+        "description": "Saatin kendi ekranında yazan metin; ters renkli etiket olarak çizilir. Çevrilmez, yeri değişebilir."
+      }
+    }
+  },
+  "pairCodeWrongTitle": "Kod\ntutmadı.",
+  "@pairCodeWrongTitle": {
+    "description": "Başlık: yazılan kod saattekiyle aynı değil."
+  },
+  "pairCodeWrongBody": "Deneme bitti: uygulama bağlantıyı kesti, saat de pencereyi kapattı. Kapanmadıysa saatte M’ye bas. Yeniden denemek için L’ye yeniden uzun bas.",
+  "@pairCodeWrongBody": {
+    "description": "Tek hak: yanlış kodda uygulama bağlantıyı keser, saat pencereyi kendisi kapatır."
+  },
+  "pairRetryAction": "Yeniden dene",
+  "@pairRetryAction": {
+    "description": "Düğme: eşleşmeyi baştan dene."
+  },
+  "pairAbortTitle": "Olmadı.",
+  "@pairAbortTitle": {
+    "description": "Başlık: eşleşme kod sorulamadan ya da onaylanamadan bitti."
+  },
+  "pairAbortBody": "Saatte M’ye bas, saatteki kodu onaylama.",
+  "@pairAbortBody": {
+    "description": "Kod gösterilemeyen her hatada."
+  },
+  "pairWhyWindow": "Saatte pencere 2 dakika içinde açılmadı.",
+  "pairWhyPress": "A’ya 1 dakika içinde basılmadı.",
+  "pairWhyRejected": "Saat denemeyi kabul etmedi ya da cevabı tutmadı.",
+  "pairWhyConnection": "Saatle bağlantı kurulamadı ya da koptu.",
+  "pairWhyStore": "Eşleşme bu cihaza kaydedilemedi, ama saat kaydetmiş olabilir. Saatteki kayıtları silmek istersen 00 yüzünde A’ya uzun bas, {chip} sorulunca A ile onayla; saat bütün cihazları unutur.",
+  "@pairWhyStore": {
+    "placeholders": {
+      "chip": {
+        "type": "String",
+        "description": "Saatin kendi ekranında yazan metin; ters renkli etiket olarak çizilir. Çevrilmez, yeri değişebilir."
+      }
+    }
+  },
+  "pairMaybeOldKernel": "Saatte eski yazılım olabilir",
+  "@pairMaybeOldKernel": {
+    "description": "İkincil bağlantı: saat hiç cevap vermediyse."
+  },
+  "pairOldTitle": "Eski\nyazılım.",
+  "@pairOldTitle": {
+    "description": "Başlık: saatteki BLE91 yazılımı yeni eşleşmeyi bilmiyor."
+  },
+  "pairOldBody": "Saatteki yazılım bu uygulamadan eski, yeni eşleşmeyi bilmiyor. Saatte L ile A’yı birlikte 5 saniye basılı tut; ekranda {chip} yazınca yazılımı buradan yükle.",
+  "@pairOldBody": {
+    "placeholders": {
+      "chip": {
+        "type": "String",
+        "description": "Saatin kendi ekranında yazan metin; ters renkli etiket olarak çizilir. Çevrilmez, yeri değişebilir."
+      }
+    }
+  },
+  "pairOldAction": "bOOt yazdı",
+  "@pairOldAction": {
+    "description": "Düğme. bOOt saatin ekranındaki yazıdır, değişmez."
+  },
+  "pairPairedTitle": "Eşleşti.",
+  "@pairPairedTitle": {
+    "description": "Başlık: eşleşme bitti, bağlantı yeniden kuruluyor."
+  },
+  "pairPairedBody": "Saat bu cihazı tanıdı. Bağlantı yeniden kuruluyor; birkaç saniye sürebilir.",
+  "pairUnknownTitle": "Yeniden\neşleştir.",
+  "@pairUnknownTitle": {
+    "description": "Başlık: saat bu cihazı tanımıyor."
+  },
+  "pairUnknownBody": "Saat sıfırlanmış ya da bu cihazı unutmuş. Yeniden eşleştir.",
+  "pairAuthFailBody": "Saat bu cihazın anahtarını doğrulamadı: iki taraftaki kayıtlar uyuşmuyor. Yeniden eşleştir.",
+  "@pairAuthFailBody": {
+    "description": "Oturum el sıkışmasında anahtar tutmadı."
+  },
+  "pairAgainAction": "Eşleştir",
+  "@pairAgainAction": {
+    "description": "Düğme: eşleşme ekranını açar."
+  },
+  "otherWatchTitle": "Başka\nsaat.",
+  "@otherWatchTitle": {
+    "description": "Başlık: bulunan BLE91 saati eşleşilen saat değil."
+  },
+  "otherWatchBody": "Bulunan BLE91 saati bu cihazın eşleştiği saat değil. Kendi saatini yakına getir. Bu saati kullanmak için önce Ayarlar’da saati unut.",
+  "bleFaultPeerRemoved": "Bu cihaz saatle eski bir Bluetooth eşleşmesini hatırlıyor, saat ise silmiş (kod {code}). Cihazın Bluetooth ayarlarında saati unut, sonra yeniden dene.",
+  "@bleFaultPeerRemoved": {
+    "description": "macOS CBError 14; yalnız Ollee yazılımlı saatte (ilk kurulum) gösterilir.",
+    "placeholders": {
+      "code": {
+        "type": "int",
+        "description": "İşletim sisteminin Bluetooth hata kodu (macOS: CBError, Android: GATT durumu)."
+      }
+    }
+  },
+  "bleFaultTimeout": "Saat zamanında cevap vermedi (kod {code}). Saati yakına getir.",
+  "@bleFaultTimeout": {
+    "placeholders": {
+      "code": {
+        "type": "int",
+        "description": "İşletim sisteminin Bluetooth hata kodu (macOS: CBError, Android: GATT durumu)."
+      }
+    }
+  },
+  "bleFaultAuth": "Bluetooth şifrelemesi kurulamadı (kod {code}). Cihaz saatin eski eşleşmesini hatırlıyor olabilir; Bluetooth ayarlarında saati unut.",
+  "@bleFaultAuth": {
+    "placeholders": {
+      "code": {
+        "type": "int",
+        "description": "İşletim sisteminin Bluetooth hata kodu (macOS: CBError, Android: GATT durumu)."
+      }
+    },
+    "description": "Şifreleme ya da kimlik doğrulama hatası; yalnız Ollee yazılımlı saatte (ilk kurulum) gösterilir."
+  },
+  "bleFaultRefused": "Bluetooth bağlantıyı reddetti (kod {code}). Bluetooth’u kapatıp aç, sonra yeniden dene.",
+  "@bleFaultRefused": {
+    "description": "BLE91 yolunda kimlik doğrulama ya da eski eşleşme hatası (macOS CBError 14/15, Android HCI 5/6). İşletim sisteminin Bluetooth ayarlarında unut öğüdü verilmez.",
+    "placeholders": {
+      "code": {
+        "type": "int",
+        "description": "İşletim sisteminin Bluetooth hata kodu (macOS: CBError, Android: HCI bağlantı sebebi)."
+      }
+    }
+  },
+  "bleFaultOther": "Bluetooth bağlantıyı kurmadı (kod {code}).",
+  "@bleFaultOther": {
+    "placeholders": {
+      "code": {
+        "type": "int",
+        "description": "İşletim sisteminin Bluetooth hata kodu (macOS: CBError, Android: GATT durumu)."
+      }
+    }
+  },
+  "pairSyncTitle": "Son\nadım",
+  "@pairSyncTitle": {
+    "description": "Başlık; sonunda kare imleç, nokta yok."
+  },
+  "pairSyncBody": "Saat ayarlanıyor, pil okunuyor.",
+  "pairDoneTitle": "Bağlandı.",
+  "@pairDoneTitle": {
+    "description": "Başlık: ilk bağlama bitti."
+  },
+  "pairDoneBody": "Saat ayarlandı. Pil {percent}, yaklaşık {days} gün gider.",
+  "@pairDoneBody": {
+    "description": "percent dile göre biçimlenmiş gelir.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "pairDoneBodyNoBattery": "Saat ayarlandı.",
+  "@pairDoneBodyNoBattery": {
+    "description": "Pil okunamadıysa."
+  },
+  "pairLostBody": "Saatin camına parmağınla 3 kez tıklat. {chip} yazınca yeniden ara.",
+  "@pairLostBody": {
+    "placeholders": {
+      "chip": {
+        "type": "String",
+        "description": "Saatin kendi ekranında yazan metin; ters renkli etiket olarak çizilir. Çevrilmez, yeri değişebilir."
+      }
+    }
+  },
+  "pairLostMaybeBusy": "Başka cihaza bağlı olabilir",
+  "@pairLostMaybeBusy": {
+    "description": "İkincil bağlantı."
+  },
+  "pairBusyTitle": "Saat\nmeşgul.",
+  "@pairBusyTitle": {
+    "description": "Başlık."
+  },
+  "pairBusyBody": "Saat aynı anda tek cihaza bağlanır. Öbür cihazda Bluetooth’u kapat.",
+  "pairNoWindowTitle": "Önce\n00.",
+  "@pairNoWindowTitle": {
+    "description": "Başlık. 00 değişmez."
+  },
+  "pairNoWindowBody": "Sol alt tuş her basışta ekranı değiştirir. {chip} gelince dur, sol üst tuşu basılı tut.",
+  "@pairNoWindowBody": {
+    "placeholders": {
+      "chip": {
+        "type": "String",
+        "description": "Saatin kendi ekranında yazan metin; ters renkli etiket olarak çizilir. Çevrilmez, yeri değişebilir."
+      }
+    }
+  },
+  "pairNoWindowBoot": "Ekranda bOOt yazıyor",
+  "@pairNoWindowBoot": {
+    "description": "İkincil bağlantı. bOOt değişmez."
+  },
+  "pairBootBody": "Saat yazılım bekliyor. Bağlamadan, buradan yükleyebilirsin.",
+  "pairStockTitle": "Ollee\nyazılımı.",
+  "pairStockBody": "Bu saatte Ollee'nin kendi yazılımı var. BLE91'in yazılımı kurulabilir. Önce saatin kartına bakılır; şimdilik saatte bir şey değişmez.",
+  "pairStockAction": "Kartı denetle",
+  "pairStockCheckTitle": "Bakılıyor.",
+  "pairStockCheckBody": "Saatin kart sürümü okunuyor. Saati telefonun yanında tut.",
+  "pairStockConfirmTitle": "Silinsin\nmi?",
+  "pairStockConfirmBody": "Kart {board}: BLE91 kurulabilir. Saatteki Ollee yazılımı ve bütün ayarlar silinir. Ollee'ye geri dönmek için telefondaki Ollee uygulaması ya da bilgisayarda hazırlanan dönüş dosyası gerekir.",
+  "@pairStockConfirmBody": {
+    "description": "board: kart sürümü, ör. 01.05.00.",
+    "placeholders": {
+      "board": {
+        "type": "String"
+      }
+    }
+  },
+  "pairStockConfirmAction": "Sil ve kur",
+  "pairStockWrongTitle": "Bu kart\nolmaz.",
+  "pairStockWrongBody": "Kartın sürümü {board}. BLE91 yalnız {supported} kartında denendi. Saate hiçbir şey yüklenmedi.",
+  "@pairStockWrongBody": {
+    "description": "board: saatin kartı; supported: denenmiş kart.",
+    "placeholders": {
+      "board": {
+        "type": "String"
+      },
+      "supported": {
+        "type": "String"
+      }
+    }
+  },
+  "pairStockInstallTitle": "Kuruluyor.",
+  "pairStockInstallBody": "Yüklenen: {percent}. Saati telefonun yanında tut, uygulamayı kapatma.",
+  "@pairStockInstallBody": {
+    "description": "percent dile göre biçimlenmiş gelir.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "pairStockFailTitle": "Olmadı.",
+  "pairStockFailBody": "Saat değişmedi. Başka bir telefona bağlı olmadığına bak, sonra yeniden dene.",
+  "a11yStepNow": "Adım {step}/4: {name}",
+  "@a11yStepNow": {
+    "description": "Ekran okuyucu: adım göstergesi.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yStepFind": "saati ara",
+  "@a11yStepFind": {
+    "description": "Adım adı."
+  },
+  "a11yStepPrepare": "saati hazırla",
+  "@a11yStepPrepare": {
+    "description": "Adım adı."
+  },
+  "a11yStepCode": "kodu gir",
+  "@a11yStepCode": {
+    "description": "Adım adı."
+  },
+  "a11yStepSet": "saati ayarla",
+  "@a11yStepSet": {
+    "description": "Adım adı."
+  },
+  "a11yStepsAllDone": "Dört adım da tamam.",
+  "a11yStepsDone": "4 adımdan {done} tamam.",
+  "@a11yStepsDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      }
+    }
+  },
+  "a11yStepsNone": "Henüz başlanmadı.",
+  "homeConnectedTitle": "Bağlı.",
+  "@homeConnectedTitle": {
+    "description": "Ana ekran başlığı: saat bağlı."
+  },
+  "rowTimeSync": "Saat ayarı",
+  "@rowTimeSync": {
+    "description": "Satır adı."
+  },
+  "rowBattery": "Pil",
+  "@rowBattery": {
+    "description": "Satır adı."
+  },
+  "rowLostScreen": "Kayıp ekranı",
+  "@rowLostScreen": {
+    "description": "Satır adı, yüz adı ve geri bağlantısı (saatin WA yüzü)."
+  },
+  "valueNoNumber": "numara yok",
+  "@valueNoNumber": {
+    "description": "Satır değeri."
+  },
+  "valueNumberSaved": "numara kayıtlı",
+  "@valueNumberSaved": {
+    "description": "Satır değeri."
+  },
+  "homeAddNumberAction": "Kayıp ekranına numara yaz",
+  "@homeAddNumberAction": {
+    "description": "Düğme; en çok 26 harf."
+  },
+  "actionInstallVersion": "{version} sürümünü yükle",
+  "@actionInstallVersion": {
+    "description": "Düğme. Sürüm numarasına ek getirilmez (ek sayıya göre değişir).",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLowTitle": "Pil\naz.",
+  "@homeLowTitle": {
+    "description": "Başlık."
+  },
+  "homeLowBody": "{days, plural, =0{Bir günden az kaldı.} other{Yaklaşık {days} gün kaldı.}} Saate CR2016 pil takılır.",
+  "@homeLowBody": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSearchBody": "Saat yakındaysa birkaç saniyede bağlanır.",
+  "homeOffTitle": "Bağlı\ndeğil.",
+  "@homeOffTitle": {
+    "description": "Başlık: saat bağlı değil (uzakta ya da Bluetooth'u kapalı)."
+  },
+  "rowLastConnection": "Son bağlantı",
+  "@rowLastConnection": {
+    "description": "Satır adı."
+  },
+  "rowBatteryLastRead": "Son okunan pil",
+  "@rowBatteryLastRead": {
+    "description": "Satır adı: saat bağlı değilken."
+  },
+  "rowNotConnecting": "Bağlanmıyor mu?",
+  "@rowNotConnecting": {
+    "description": "Satır adı; yardım ekranına götürür."
+  },
+  "homeHelpBody": "Saat yanındaysa camına 3 kez tıklat. {chip} yazınca yeniden ara. 5 tıklatma Bluetooth’u kapatır.",
+  "@homeHelpBody": {
+    "placeholders": {
+      "chip": {
+        "type": "String",
+        "description": "Saatin kendi ekranında yazan metin; ters renkli etiket olarak çizilir. Çevrilmez, yeri değişebilir."
+      }
+    }
+  },
+  "homeBtOffBody": "Telefonunda Bluetooth kapalı. Açınca saat kendiliğinden bağlanır.",
+  "@homeBtOffBody": {
+    "description": "Başlıktaki 'Bluetooth' sözünü tamamlar."
+  },
+  "homeBootBody": "Saat yazılım bekliyor. Son sürüm telefonda hazır.",
+  "syncTitle": "Ayarlı.",
+  "@syncTitle": {
+    "description": "Başlık: saat telefonun saatine ayarlı."
+  },
+  "syncBody": "Saat her bağlantıda telefonun saatine ayarlanır. Son ayar {when}.",
+  "@syncBody": {
+    "description": "when: valueToday ya da valueYesterday.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "syncAction": "Şimdi ayarla",
+  "@syncAction": {
+    "description": "Düğme."
+  },
+  "batteryBody": "Tahmindir. Kalan gün, son 4 günün ortalama harcamasından hesaplanır; ilk pil bitince saat hesabını düzeltir.",
+  "@batteryBody": {
+    "description": "Başlık kalan gün sayısıdır (valueDays)."
+  },
+  "rowCharge": "Doluluk",
+  "@rowCharge": {
+    "description": "Satır adı."
+  },
+  "rowVoltage": "Gerilim",
+  "@rowVoltage": {
+    "description": "Satır adı."
+  },
+  "rowAverageDraw": "Ortalama tüketim",
+  "@rowAverageDraw": {
+    "description": "Satır adı."
+  },
+  "upToDateTitle": "Saat güncel.",
+  "@upToDateTitle": {
+    "description": "Başlık: yazılım güncel."
+  },
+  "rowLastCheck": "Son kontrol",
+  "@rowLastCheck": {
+    "description": "Satır adı."
+  },
+  "actionCheckAgain": "Yeniden kontrol et",
+  "@actionCheckAgain": {
+    "description": "Düğme."
+  },
+  "aboutWatchOkTitle": "Sağlam.",
+  "@aboutWatchOkTitle": {
+    "description": "Başlık: çökme yok, bütün parçalar çalışıyor."
+  },
+  "aboutWatchBadTitle": "Arızalı.",
+  "@aboutWatchBadTitle": {
+    "description": "Başlık: çökme var ya da bir parça çalışmıyor."
+  },
+  "rowBoard": "Kart sürümü",
+  "@rowBoard": {
+    "description": "Satır adı."
+  },
+  "rowCrystal": "Kristal",
+  "@rowCrystal": {
+    "description": "Satır adı (saat kristali)."
+  },
+  "rowCrashes": "Çökme",
+  "@rowCrashes": {
+    "description": "Satır adı."
+  },
+  "rowStorage": "Bellek",
+  "@rowStorage": {
+    "description": "Satır adı."
+  },
+  "valueBytesUsed": "{bytes} bayt dolu",
+  "@valueBytesUsed": {
+    "description": "Satır değeri.",
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      }
+    }
+  },
+  "rowKnock": "Cama tıklatma",
+  "@rowKnock": {
+    "description": "Satır adı."
+  },
+  "updateReadyTitle": "{version}\nhazır.",
+  "@updateReadyTitle": {
+    "description": "Başlık.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateReadyBody": "Yüklerken saat 2 dakika kullanılamaz; ayarların kalır.",
+  "@updateReadyBody": {
+    "description": "Yeni sürümün yüklenmesinden önceki uyarı. Sürüm notu ayrı bir paragraftır, bu cümleye eklenmez."
+  },
+  "updateRunTitle": "Yükleniyor",
+  "@updateRunTitle": {
+    "description": "Başlık; sonunda kare imleç, nokta yok. En çok 10 harf."
+  },
+  "updateRunBody": "Saati telefonun yanında tut. Bitene kadar saatte {chip} yazar.",
+  "@updateRunBody": {
+    "placeholders": {
+      "chip": {
+        "type": "String",
+        "description": "Saatin kendi ekranında yazan metin; ters renkli etiket olarak çizilir. Çevrilmez, yeri değişebilir."
+      }
+    }
+  },
+  "updateDoneTitle": "Yüklendi.",
+  "@updateDoneTitle": {
+    "description": "Başlık."
+  },
+  "updateDoneBody": "Saat {version} ile açıldı. Ayarların yerinde.",
+  "@updateDoneBody": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateFailTitle": "Yarıda\nkaldı.",
+  "@updateFailTitle": {
+    "description": "Başlık."
+  },
+  "updateFailBody": "Saat bozulmadı; {chip} ekranında bekliyor. Telefonun yanına getir, yazılım baştan yüklenir.",
+  "@updateFailBody": {
+    "placeholders": {
+      "chip": {
+        "type": "String",
+        "description": "Saatin kendi ekranında yazan metin; ters renkli etiket olarak çizilir. Çevrilmez, yeri değişebilir."
+      }
+    }
+  },
+  "actionInstallAgain": "Yeniden yükle",
+  "@actionInstallAgain": {
+    "description": "Düğme."
+  },
+  "facesBody": "Saatte sol alt tuşa kısa basınca bu sırayla gezilir.",
+  "faceClock": "Saat",
+  "@faceClock": {
+    "description": "Yüz adı (saat yüzü)."
+  },
+  "faceAlarm": "Alarm",
+  "@faceAlarm": {
+    "description": "Yüz adı, satır adı ve geri bağlantısı."
+  },
+  "faceCountdown": "Geri sayım",
+  "@faceCountdown": {
+    "description": "Yüz adı."
+  },
+  "faceSleep": "Ekran uykusu",
+  "faceInfo": "Info",
+  "@faceInfo": {
+    "description": "00 modunun listedeki adı (kullanıcı kararı 24 Aralık 2026: her dilde Info). faceSleep modun içindeki ayarın adı olarak kalır."
+  },
+  "@faceSleep": {
+    "description": "Yüz adı ve satır adı."
+  },
+  "format24": "24 saat",
+  "@format24": {
+    "description": "Seçenek ve başlık."
+  },
+  "format12": "12 saat",
+  "@format12": {
+    "description": "Seçenek ve başlık."
+  },
+  "rowFormat": "Biçim",
+  "@rowFormat": {
+    "description": "Satır adı."
+  },
+  "langTurkish": "Türkçe",
+  "@langTurkish": {
+    "description": "Seçenek."
+  },
+  "langEnglish": "İngilizce",
+  "@langEnglish": {
+    "description": "Seçenek."
+  },
+  "langGerman": "Almanca",
+  "@langGerman": {
+    "description": "Seçenek: saatteki gün adlarının dili Almanca (SO MO dI …). Saat yazılımı 0.2.0-dev6 ve üstündeyse görünür."
+  },
+  "alarmOffTitle": "Kapalı.",
+  "@alarmOffTitle": {
+    "description": "Başlık: alarm kapalı."
+  },
+  "rowAlarmWithTime": "Alarm, {time}",
+  "@rowAlarmWithTime": {
+    "description": "Satır adı: alarm kapalıyken saatini de gösterir.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "rowChime": "Saat başı sinyali",
+  "@rowChime": {
+    "description": "Satır adı."
+  },
+  "actionChangeAlarmTime": "Alarm saatini değiştir",
+  "@actionChangeAlarmTime": {
+    "description": "Düğme."
+  },
+  "a11yAlarmTime": "Alarm saati",
+  "@a11yAlarmTime": {
+    "description": "Ekran okuyucu: düzenleyicinin adı."
+  },
+  "a11yCountdownTime": "Geri sayım süresi",
+  "@a11yCountdownTime": {
+    "description": "Ekran okuyucu: düzenleyicinin adı."
+  },
+  "unitHour": "Saat",
+  "@unitHour": {
+    "description": "Artır-azalt satırının adı. Saat = 60 dakika."
+  },
+  "unitMinute": "Dakika",
+  "@unitMinute": {
+    "description": "Artır-azalt satırının adı."
+  },
+  "unitSecond": "Saniye",
+  "@unitSecond": {
+    "description": "Artır-azalt satırının adı."
+  },
+  "countdownBody": "Geri sayımın süresi. Kronometrenin ayarı yok.",
+  "sleepOff": "Kapalı",
+  "@sleepOff": {
+    "description": "Seçenek."
+  },
+  "sleepNight": "Gece",
+  "@sleepNight": {
+    "description": "Seçenek: 23–7 arası."
+  },
+  "sleepAlways": "Hep",
+  "@sleepAlways": {
+    "description": "Seçenek."
+  },
+  "sleepOffTitle": "Kapalı.",
+  "@sleepOffTitle": {
+    "description": "Başlık."
+  },
+  "sleepNightTitle": "Gece.",
+  "@sleepNightTitle": {
+    "description": "Başlık."
+  },
+  "sleepAlwaysTitle": "Hep.",
+  "@sleepAlwaysTitle": {
+    "description": "Başlık."
+  },
+  "valueSleepOff": "kapalı",
+  "@valueSleepOff": {
+    "description": "Satır değeri."
+  },
+  "valueSleepNight": "gece",
+  "@valueSleepNight": {
+    "description": "Satır değeri."
+  },
+  "valueSleepAlways": "hep",
+  "@valueSleepAlways": {
+    "description": "Satır değeri."
+  },
+  "sleepOffBody": "Ekran hiç kapanmaz.",
+  "sleepNightBody": "23:00 ile 07:00 arasında, tuşa basılmayınca ekran kapanır.",
+  "sleepAlwaysBody": "Tuşa basılmayınca ekran gece gündüz kapanır.",
+  "rowSleepDelay": "Süre (sn)",
+  "@rowSleepDelay": {
+    "description": "Satır adı."
+  },
+  "writeFailedInline": "Yazılamadı. Saat cevap vermedi.",
+  "@writeFailedInline": {
+    "description": "Seçim satırının altında tek cümle."
+  },
+  "lostNoneTitle": "Numara\nyok.",
+  "@lostNoneTitle": {
+    "description": "Başlık."
+  },
+  "lostBody": "Açıkken: saat {after} boyunca telefonuna ya da bilgisayarına bağlanamazsa kayıp ekranı kendiliğinden açılır ve bu numarayı gösterir. Yeniden bağlanınca kapanır. Saatin Bluetooth'unu kapattığın süre sayılmaz; saat yeniden başlarsa (pil değişimi, güncelleme) {after} baştan sayılır.",
+  "actionAddNumber": "Numara yaz",
+  "@actionAddNumber": {
+    "description": "Düğme."
+  },
+  "lostSavedTitle": "Kayıtlı.",
+  "@lostSavedTitle": {
+    "description": "Başlık: numara kayıtlı."
+  },
+  "rowNumber": "Numara",
+  "@rowNumber": {
+    "description": "Satır adı."
+  },
+  "actionChangeNumber": "Numarayı değiştir",
+  "@actionChangeNumber": {
+    "description": "Düğme."
+  },
+  "numberTitle": "Numara?",
+  "@numberTitle": {
+    "description": "Başlık: numara girilir."
+  },
+  "numberHint": "Yalnız rakam, + ve boşluk.",
+  "a11yLostNumber": "Kayıp ekranı numarası",
+  "@a11yLostNumber": {
+    "description": "Ekran okuyucu: yazı alanının adı."
+  },
+  "offBody": "Saat bağlı değil. Son okuma {when}.",
+  "@offBody": {
+    "description": "when: valueToday ya da valueYesterday.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "writeFailTitle": "Olmadı.",
+  "@writeFailTitle": {
+    "description": "Başlık: ayar yazılamadı."
+  },
+  "writeFailBody": "Saat cevap vermedi. Ayar değişmedi.",
+  "oldFwTitle": "Yazılım\neski.",
+  "@oldFwTitle": {
+    "description": "Başlık."
+  },
+  "oldFwBody": "Saatteki yazılım bu ayarı telefondan almıyor. Saatte tuşlarla değiştir ya da yazılımı güncelle.",
+  "actionUpdateSoftware": "Yazılımı güncelle",
+  "@actionUpdateSoftware": {
+    "description": "Düğme."
+  },
+  "rowBackground": "Arka planda bağlı kal",
+  "@rowBackground": {
+    "description": "Satır adı; en çok 22 harf."
+  },
+  "rowUpdateCheck": "Güncelleme kontrolü",
+  "@rowUpdateCheck": {
+    "description": "Satır adı."
+  },
+  "rowNotifications": "Bildirimler",
+  "@rowNotifications": {
+    "description": "Satır adı ve geri bağlantısı."
+  },
+  "valueCountOn": "{count} açık",
+  "@valueCountOn": {
+    "description": "Satır değeri: açık bildirim sayısı.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rowAboutApp": "Uygulama hakkında",
+  "rowDeveloper": "Geliştirici",
+  "@rowDeveloper": {
+    "description": "Uygulama hakkında: geliştirici satırı; değer kişi adı (Emek Ulaş), çevrilmez."
+  },
+  "rowWebsite": "Web sitesi",
+  "@rowWebsite": {
+    "description": "Uygulama hakkında: web sitesi satırı (remaker.ch/ble91). Kullanıcı kararı: altyapıda hazır, şimdilik gizli (ayarlar.dart'ta yorum satırı)."
+  },
+  "rowGithub": "GitHub",
+  "@rowGithub": {
+    "description": "Uygulama hakkında: GitHub satırı (github.com/reporemaker). Şimdilik gizli, rowWebsite gibi."
+  },
+  "@rowAboutApp": {
+    "description": "Satır adı."
+  },
+  "actionForgetWatch": "Saati unut",
+  "@actionForgetWatch": {
+    "description": "Saati unutma: Ayarlar'da satır, onay ekranında altı çizili bağlantı."
+  },
+  "notifCountTitle": "{count} açık.",
+  "@notifCountTitle": {
+    "description": "Başlık.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifNoneTitle": "Kapalı.",
+  "@notifNoneTitle": {
+    "description": "Başlık: hiçbir bildirim açık değil."
+  },
+  "notifLow": "Pil az",
+  "@notifLow": {
+    "description": "Satır adı."
+  },
+  "notifNew": "Yeni yazılım",
+  "@notifNew": {
+    "description": "Satır adı."
+  },
+  "notifLost": "Saat kayıp",
+  "@notifLost": {
+    "description": "Satır adı."
+  },
+  "valueCheckOff": "güncelleme kontrolü kapalı",
+  "@valueCheckOff": {
+    "description": "Satır değeri: güncelleme kontrolü kapalıyken."
+  },
+  "aboutAppTitle": "BLE91.",
+  "@aboutAppTitle": {
+    "description": "Başlık: resmi uygulama değil."
+  },
+  "aboutAppBody": "BLE91, F-91W'nin içindeki Ollee Watch One kartı için yazılmış saat yazılımı ve uygulamasıdır. Çekirdek, açık kaynak ollee-mip (MIT) üzerine kuruldu. Hesap, sunucu ve izleme yok. Yeni sürüm için günde bir kez GitHub'a bakar; Ayarlar, Bağlantı'da kapatılır. Teşekkürler: kart için Gregor Simeonov'a (Ollee), çekirdeğin temeli için ollee-mip'e (Gyle Bugaoan).",
+  "rowFirmwareLicence": "Saat yazılımının lisansı",
+  "@rowFirmwareLicence": {
+    "description": "Satır adı."
+  },
+  "rowLinkLog": "Bağlantı günlüğü",
+  "rowLicences": "Açık kaynak lisansları",
+  "@rowLicences": {
+    "description": "Ayarlar > Uygulama hakkında: açık kaynak lisans sayfasını açan satır"
+  },
+  "@rowLinkLog": {
+    "description": "Satır adı: Uygulama hakkında sayfasında bağlantı günlüğünü açar."
+  },
+  "linkLogTitle": "Günlük.",
+  "@linkLogTitle": {
+    "description": "Başlık: bağlantı günlüğü sayfası."
+  },
+  "linkLogBody": "Saatle bağlantının olayları bu cihazda bir dosyaya yazılır. Bir sorun olursa dosyayı gönder. Kod ve anahtar yazılmaz.",
+  "@linkLogBody": {
+    "description": "Bağlantı günlüğü sayfasının açıklaması. Günlük satırları uygulamada gösterilmez; dosya gönderilir."
+  },
+  "linkLogEmpty": "Henüz kayıt yok.",
+  "@linkLogEmpty": {
+    "description": "Bağlantı günlüğü boşken."
+  },
+  "actionShare": "Paylaş",
+  "@actionShare": {
+    "description": "Düğme (Android): bağlantı günlüğünü paylaşır."
+  },
+  "actionShowInFinder": "Finder’da göster",
+  "@actionShowInFinder": {
+    "description": "Satır (macOS): günlük dosyasını Finder'da seçili gösterir."
+  },
+  "forgetTitle": "Saati\nunut?",
+  "@forgetTitle": {
+    "description": "Başlık."
+  },
+  "forgetBody": "Bu cihaz saati unutur, saat de bu cihazın kaydını siler. Saatteki ayarlar kalır; yeniden bağlamak için eşleşme baştan yapılır.",
+  "@forgetBody": {
+    "description": "Saati unut onayı: önce saatteki kayıt silinir, sonra bu cihazdaki."
+  },
+  "forgetNoteTitle": "Saat\nbiliyor.",
+  "@forgetNoteTitle": {
+    "description": "Başlık: saate ulaşılamadı, saat bu cihazın kaydını tutuyor."
+  },
+  "forgetNoteBody": "Saate ulaşılamadı: saat bu cihazın kaydını tutmaya devam ediyor. Silmek istersen saatte 00 yüzünde A’ya uzun bas, {chip} sorulunca A ile onayla; saat bütün cihazları unutur. Devam edince bu cihaz saati unutur.",
+  "@forgetNoteBody": {
+    "placeholders": {
+      "chip": {
+        "type": "String",
+        "description": "Saatin kendi ekranında yazan metin; ters renkli etiket olarak çizilir. Çevrilmez, yeri değişebilir."
+      }
+    }
+  },
+  "forgetBusy": "Siliniyor",
+  "@forgetBusy": {
+    "description": "Düğme yazısı: saat ve cihaz kaydı siliniyor."
+  },
+  "a11yBackEdit": "düzenleme",
+  "restoreRow": "Resmi Ollee yazılımına dön",
+  "restoreTitle": "Resmi yazılıma dönülsün mü?",
+  "restoreBody": "Saat Ollee'nin kendi yazılımına döner. BLE91, modlar ve saatteki bütün ayarlar silinir; bu uygulama saate bir daha bağlanamaz. BLE91'e geri dönmek için saati bu uygulamayla yeniden kurabilirsin.",
+  "restoreNeedFile": "Bunun için bilgisayarda hazırlanan dönüş dosyası gerekir. Dosyayı telefona aktarıp seç; uygulama saklar, saat güncellense de geçerli kalır.",
+  "restoreFileRow": "Dönüş dosyası",
+  "restoreReady": "Hazır",
+  "restoreMissing": "Seç",
+  "restoreAction": "Resmi yazılıma dön",
+  "restoreDoneTitle": "Saat resmi yazılımda",
+  "restoreDoneBody": "Ollee'nin yazılımı yüklendi. Devam edince bu uygulama saati unutur; saati Ollee'nin uygulamasıyla kullanabilirsin.",
+  "restoreFileBad": "Bu bir dönüş dosyası değil ya da bu saatin kartı için değil.",
+  "restoreOlleeRow": "Ollee uygulamasından al",
+  "restoreOlleeBusy": "Okunuyor",
+  "restoreNeedOllee": "Bunun için Ollee'nin yazılımı gerekir. Telefonda Ollee uygulaması varsa oradan alınır; yoksa Play Store'dan kur ya da bilgisayarda hazırlanan dönüş dosyasını seç. Uygulama bir kopyasını saklar.",
+  "restoreOlleeNoApp": "Telefonda Ollee uygulaması yok. Play Store'dan kur, sonra yeniden dene.",
+  "restoreOlleeNoMatch": "Ollee uygulamasındaki yazılım, BLE91'in bu sürümünün tanıdığı yazılım değil. BLE91'i güncelle ya da dönüş dosyasını seç.",
+  "restoreOlleeFail": "Ollee uygulaması okunamadı. Yeniden dene ya da dönüş dosyasını seç.",
+  "rowWatchSoftware": "Saat yazılımı",
+  "rowInApp": "Telefonda hazır",
+  "rowAppVersion": "Uygulama sürümü",
+  "rowVersions": "Sürümler",
+  "rowUpdateAvailable": "Güncelleme var",
+  "valueWatchUpdate": "saat {version}",
+  "@valueWatchUpdate": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateAvailableTitle": "Güncelleme var.",
+  "valueUpdateAvailable": "güncelleme var",
+  "a11yBack": "Geri: {target}",
+  "@a11yBack": {
+    "description": "Ekran okuyucu: geri bağlantısı. target: dönülecek ekranın adı.",
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "valueDateTime": "{date}, {time}",
+  "@valueDateTime": {
+    "description": "Bugünden ve dünden eski okuma zamanı. date ve time o dilin biçiminde verilir.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "menuMain": "Ana menü",
+  "@menuMain": {
+    "description": "Yüzler sekmesindeki üçlü seçim: saatin ana menüsü (sol alt tuşa kısa basış)."
+  },
+  "menuSecond": "İkinci menü",
+  "@menuSecond": {
+    "description": "Yüzler sekmesindeki üçlü seçim: saatin ikinci menüsü (sol alt tuşu basılı tutunca açılır)."
+  },
+  "a11yMenus": "Saatin menüleri",
+  "@a11yMenus": {
+    "description": "Ekran okuyucu: Ana menü / İkinci menü / Modlar seçiminin adı."
+  },
+  "menu2EmptyBody": "İkinci menü boş.",
+  "@menu2EmptyBody": {
+    "description": "İkinci menüde hiç mod yokken. Ekleme yolu listenin altındaki menuAddHint cümlesinde."
+  },
+  "menu2Body": "Saatte sol alt tuşu basılı tutunca açılır.",
+  "@menu2Body": {
+    "description": "İkinci menüde mod varken listenin üstündeki cümle."
+  },
+  "commonBack": "Geri",
+  "@commonBack": {
+    "description": "Geri düğmesinin yazısı. Her sayfada aynıdır; dönülecek ekranın adı ekran okuyucuya a11yBack ile söylenir."
+  },
+  "rowTheme": "Tema",
+  "@rowTheme": {
+    "description": "Ayarlar: uygulamanın renk teması satırı."
+  },
+  "themeLight": "Açık",
+  "@themeLight": {
+    "description": "Tema seçeneği: açık zemin."
+  },
+  "themeDark": "Koyu",
+  "@themeDark": {
+    "description": "Tema seçeneği: koyu zemin (renkler ters döner)."
+  },
+  "rowLanguage": "Uygulama dili",
+  "@rowLanguage": {
+    "description": "Ayarlar: uygulamanın dili satırı; dil listesini açar. Değeri seçili dilin kendi adı (Deutsch, English, Türkçe) ya da \"Telefonun dili\". Saat yüzündeki gün adı dili ayrı bir ayardır; onunla birleştirilmez."
+  },
+  "langSystem": "Telefonun dili",
+  "@langSystem": {
+    "description": "Dil listesi: telefonun dilini izleyen seçenek. Sağında o anki telefon dilinin kendi adı durur. Ayarlar satırında da değer olarak görünür."
+  },
+  "langSystemTitle": "Telefonla\naynı.",
+  "@langSystemTitle": {
+    "description": "Dil ekranı başlığı: telefonun dili seçiliyken (iki satır). Bir dil seçiliyse başlık o dilin kendi adıdır (\"Deutsch.\")."
+  },
+  "languageBody": "Saatin dili de bu dil olur, gün adları dahil. Türkçe, İngilizce ve Almanca dışındaki dillerde İngilizce kullanılır.",
+  "@languageBody": {
+    "description": "Dil ekranı: uygulamanın dili saatteki gün adlarını değiştirmez."
+  },
+  "rowConnection": "Bağlantı",
+  "@rowConnection": {
+    "description": "Ayarlar: bağlantı ayarlarına giden satır."
+  },
+  "valueBackgroundOn": "arka planda",
+  "@valueBackgroundOn": {
+    "description": "Bağlantı satırının değeri: arka planda bağlı kalma açık."
+  },
+  "valueBackgroundOff": "yalnız açıkken",
+  "@valueBackgroundOff": {
+    "description": "Bağlantı satırının değeri: arka planda bağlı kalma kapalı."
+  },
+  "connBgTitle": "Hep\nbağlı.",
+  "@connBgTitle": {
+    "description": "Bağlantı ekranı başlığı: uygulama kapalıyken de bağlı kalır (iki satır)."
+  },
+  "connFgTitle": "Açıkken\nbağlı.",
+  "@connFgTitle": {
+    "description": "Bağlantı ekranı başlığı: yalnız uygulama açıkken bağlanır (iki satır)."
+  },
+  "connBgBody": "Uygulama kapalıyken de saate bağlanır ve saati ayarlar.",
+  "@connBgBody": {
+    "description": "Arka planda bağlı kalma açıkken."
+  },
+  "connFgBody": "Saat yalnız uygulama açıkken bağlanır.",
+  "@connFgBody": {
+    "description": "Arka planda bağlı kalma kapalıyken."
+  },
+  "menuModes": "Modlar",
+  "@menuModes": {
+    "description": "Yüzler sekmesindeki üçlü seçimin üçüncü parçası: saatteki bütün modların listesi."
+  },
+  "a11yMenuFill": "{max} yerden {used} tanesi dolu",
+  "@a11yMenuFill": {
+    "description": "Ekran okuyucu: menü sayfasındaki doluluk (ekranda 4/5 yazar). used: dolu yer, max: en çok yer.",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "valueFixed": "sabit",
+  "@valueFixed": {
+    "description": "Ana menünün sonundaki SET satırının değeri: yeri değişmez, kaldırılamaz."
+  },
+  "menuPlusOne": "+1",
+  "@menuPlusOne": {
+    "description": "Kayıp ekranı satırının işareti: ana menünün 5 yerine sayılmaz, fazladan bir satır."
+  },
+  "a11yOutsideSlots": "menü yerlerinden sayılmaz",
+  "@a11yOutsideSlots": {
+    "description": "Ekran okuyucu: SET ve kayıp ekranı satırına eklenir."
+  },
+  "valueNotInstalled": "yüklü değil",
+  "@valueNotInstalled": {
+    "description": "Modlar listesinde durum: mod saatte yok."
+  },
+  "modesBody": "Saatteki ve saate eklenebilecek bütün modlar. Birine dokun, yerini seç.",
+  "@modesBody": {
+    "description": "Modlar listesinin üstündeki cümle. Her moda dokununca modun sayfası açılır; yeri orada seçilir."
+  },
+  "modNotInstalledTitle": "Saatte\nyok.",
+  "@modNotInstalledTitle": {
+    "description": "Saatte olmayan modun sayfasının başlığı (Modlar'dan açılır)."
+  },
+  "modInstallBody": "Bir menü seç: mod saate eklenir ve o menünün sonuna girer.",
+  "@modInstallBody": {
+    "description": "Saatte olmayan modun sayfası: Yer seçiminde Ana ya da İkinci seçilince mod saate eklenir (yükleme ve yerleştirme tek işlem) ve menünün sonuna girer."
+  },
+  "modBothFull": "İki menü de dolu. Önce bir modu menüden çıkar.",
+  "@modBothFull": {
+    "description": "Saatte olmayan ya da kapalı modun sayfasında, Yer seçiminin altında: iki menüde de yer yok, Ana ve İkinci basılmaz."
+  },
+  "menuFullNamed": "{menu} dolu ({used}/{max}). Önce bir modu menüden çıkar.",
+  "@menuFullNamed": {
+    "description": "Modun sayfasında, Yer seçiminin altında: o menü dolu, parçası baştan basılmaz. menu: Ana menü ya da İkinci menü; used/max: dolu yer ve en çok yer.",
+    "placeholders": {
+      "menu": {
+        "type": "String"
+      },
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "menuFill": "{menu} {used}/{max}",
+  "@menuFill": {
+    "description": "Ana ve ikinci menü sayfasının ilk paragrafı: menünün doluluğu (Saat ve 00 sayılır; SET ve kayıp ekranı sayılmaz). Ekran okuyucuya a11yMenuFill ile okunur. menu: Ana menü ya da İkinci menü; used: dolu yer, max: en çok yer.",
+    "placeholders": {
+      "menu": {
+        "type": "String"
+      },
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "menuAddHint": "Mod eklemek için Modlar’a git.",
+  "@menuAddHint": {
+    "description": "Menü sayfasında, listenin altında; yalnız menüde yer varken. Düz cümle, dokunulmaz."
+  },
+  "addedToMain": "Ana menüye eklendi.",
+  "@addedToMain": {
+    "description": "Mod eklendikten sonra açılan sayfanın (ayar sayfası ya da modun sayfası) üstündeki kısa onay satırı."
+  },
+  "addedToSecond": "İkinci menüye eklendi.",
+  "@addedToSecond": {
+    "description": "Mod eklendikten sonra açılan sayfanın (ayar sayfası ya da modun sayfası) üstündeki kısa onay satırı."
+  },
+  "statusAdding": "Ekleniyor",
+  "@statusAdding": {
+    "description": "Mod eklenirken (gerekirse saate yüklenir, sonra menüye girer) modun sayfasının altındaki bekleme durumu."
+  },
+  "addPlaceFailBody": "Mod saatte ama menüye girmedi; şimdilik kapalı. Yeniden denersen yalnız menüye eklenir.",
+  "@addPlaceFailBody": {
+    "description": "\"Olmadı\" sayfası: mod saate yüklendi ama menüye yazılamadı (kapalı kaldı). Yeniden denemede yükleme atlanır."
+  },
+  "mod00MoveBody": "Saat bunu eski yerleşimden ikinci menüde tutuyor. Sonraki yazmada ana menüye geçer.",
+  "@mod00MoveBody": {
+    "description": "Ekran uykusu (00) eski yerleşimde ikinci menüdeyse modun sayfasında."
+  },
+  "lostOffTitle": "Kapalı.",
+  "@lostOffTitle": {
+    "description": "Kayıp ekranı sayfasının başlığı: kayıp ekranı kapalı."
+  },
+  "lostOffBody": "Kapalıyken saat kayıp ekranını hiç açmaz.",
+  "@lostOffBody": {
+    "description": "Kayıp ekranı kapalıyken açıklama."
+  },
+  "lostNeedNumberBody": "Numara girilene kadar kayıp ekranı açık olsa bile devreye girmez.",
+  "@lostNeedNumberBody": {
+    "description": "Kayıp ekranında numara yokken."
+  },
+  "lostAlwaysOnBody": "Bu saat yazılımında kayıp ekranı hep açık; kapatmak için saatin yazılımını güncelle.",
+  "@lostAlwaysOnBody": {
+    "description": "Eski çekirdekte (anahtarı bilmeyen) kayıp ekranı sayfasında."
+  },
+  "lostAfter36h": "36 saat",
+  "@lostAfter36h": {
+    "description": "Kayıp ekranı süresi, lostBody ve modLostBody içinde: çekirdek 0.2.0-dev19 ve sonrası (ya da sürüm bilinmiyorsa)."
+  },
+  "lostAfter5d": "5 gün",
+  "@lostAfter5d": {
+    "description": "Kayıp ekranı süresi, lostBody ve modLostBody içinde: çekirdek 0.2.0-dev18 ve öncesi."
+  },
+  "valueLostReading": "okunuyor",
+  "@valueLostReading": {
+    "description": "Ana menüdeki kayıp ekranı satırının değeri: açık mı kapalı mı saatten henüz okunmadı (saat bağlı)."
+  },
+  "valueLostUnknown": "bilinmiyor",
+  "@valueLostUnknown": {
+    "description": "Kayıp ekranının açık mı kapalı mı olduğu bilinmiyor (saat hiç okunmadı, şimdi bağlı değil)."
+  },
+  "lostOnFailBody": "Numara saate yazıldı ama kayıp ekranı açılamadı; kapalı olabilir. Kayıp ekranı sayfasında Açık’a bas.",
+  "@lostOnFailBody": {
+    "description": "\"Olmadı\" sayfası: numara ilk kez yazıldı ama kayıp ekranını açma komutunu saat onaylamadı."
+  },
+  "totpOffFailBody": "2FA kodları saatte kapalı ya da durmuş, bu yüzden hesap eklenmedi. Kapalıysa 2FA kodlarının sayfasında Yeri’nden bir menü seç; durmuşsa aynı sayfada yeniden başlat. Sonra yeniden dene.",
+  "@totpOffFailBody": {
+    "description": "\"Olmadı\" sayfası: 2F hesabı eklenemedi çünkü 2F modu hiçbir menüde değil ya da saat onu durdurmuş. Çözümü söyler."
+  },
+  "menuMode": "Mod",
+  "@menuMode": {
+    "description": "Adı bilinmeyen bir modun satır adı (taslakta yer tutucu). Mod: saatin menülerinde duran ekran."
+  },
+  "a11yMoveUp": "Yukarı taşı: {label}",
+  "@a11yMoveUp": {
+    "description": "Ekran okuyucu: sıralamada yukarı ok.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yMoveDown": "Aşağı taşı: {label}",
+  "@a11yMoveDown": {
+    "description": "Ekran okuyucu: sıralamada aşağı ok.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yPosition": "{label}, {position}. sıra",
+  "@a11yPosition": {
+    "description": "Ekran okuyucu: sıralamada satır taşınınca yeni yeri.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "menuEditHint": "Sırayı değiştirmek için satırın başındaki çizgileri basılı tutup sürükle.",
+  "@menuEditHint": {
+    "description": "Ana ve ikinci menü listesinin paragrafının sonu (en az iki sıralanabilir satır varsa): satırın başındaki üç çizgili tutamaçla sıralama."
+  },
+  "actionRemoveFromMenu": "Menüden kaldır",
+  "@actionRemoveFromMenu": {
+    "description": "Modun kendi sayfasındaki satır: modu menüden çıkarır (kapalı). Mod, Modlar listesinden yeniden eklenir."
+  },
+  "a11yRemoveFromMenu": "Menüden kaldır: {label}",
+  "@a11yRemoveFromMenu": {
+    "description": "Ekran okuyucu: menü satırının sonundaki çarpı düğmesi ve satırın 'menüden kaldır' eylemi.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yDragHandle": "Sürükleyerek taşı: {label}",
+  "@a11yDragHandle": {
+    "description": "Ekran okuyucu: menü satırının başındaki sürükleme tutamacı (üç çizgi).",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yRemovedFromMenu": "Menüden kaldırıldı: {label}",
+  "@a11yRemovedFromMenu": {
+    "description": "Ekran okuyucu duyurusu: mod menüden çıkarıldı ve saat onayladı.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yRowValue": "{label}: {value}",
+  "@a11yRowValue": {
+    "description": "Ekran okuyucu: bir satırın yeni değeri (örnek: Uygulama dili: Türkçe).",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "valueInMain": "ana menü",
+  "@valueInMain": {
+    "description": "Modlar listesinde satır değeri: mod ana menüde."
+  },
+  "valueInSecond": "ikinci menü",
+  "@valueInSecond": {
+    "description": "Modlar listesinde satır değeri: mod ikinci menüde."
+  },
+  "valueWhenLost": "kayıpken",
+  "@valueWhenLost": {
+    "description": "Modlar listesinde satır değeri: ekran yalnız saat kayıpken görünür."
+  },
+  "modMainTitle": "Ana\nmenüde.",
+  "@modMainTitle": {
+    "description": "Modun yeri ekranının başlığı: mod ana menüde (iki satır)."
+  },
+  "modSecondTitle": "İkinci\nmenüde.",
+  "@modSecondTitle": {
+    "description": "Modun yeri ekranının başlığı: mod ikinci menüde (iki satır)."
+  },
+  "modOffTitle": "Kapalı.",
+  "@modOffTitle": {
+    "description": "Modun yeri ekranının başlığı: mod hiçbir menüde değil."
+  },
+  "modOffBody": "Saatte yüklü ve ayarları kayıtlı, ama hiçbir menüde değil; çalışmaz ve menüde yer tutmaz. Bir menüye eklediğinde kaldığı yerden çalışır.",
+  "@modOffBody": {
+    "description": "Kapalı modülün sayfası: saatte yüklü, menüde değil."
+  },
+  "modOffAlarmBody": "Ayarları saatte kayıtlı, ama hiçbir menüde değil; alarmlar ve saat başı çan çalmaz, saatteki simgeleri de söner. Alarm saatleri kayıtlı kalır; bir menüye eklediğinde yine çalarlar. Menüde yer tutmaz.",
+  "@modOffAlarmBody": {
+    "description": "Kapalı AL'nin sayfası (çekirdek dev18 ve üstü: kapalı AL susar)."
+  },
+  "modOffAlarmOldBody": "Ayarları saatte kayıtlı ve hiçbir menüde değil, ama alarmlar ve saat başı çan çalmaya devam eder. Menüde yer tutmaz.",
+  "@modOffAlarmOldBody": {
+    "description": "Kapalı AL'nin sayfası, eski çekirdek (dev17 ve öncesi): menüde olmasa da alarm çalar."
+  },
+  "modOffCountdownBody": "Ayarları saatte kayıtlı, ama hiçbir menüde değil; kronometre ve geri sayım duraklar, sıfırlanmaz. ST bir menüye dönünce kaldıkları yerden sürerler. Kapalıyken uygulamadan da başlatılamazlar. Menüde yer tutmaz.",
+  "@modOffCountdownBody": {
+    "description": "Kapalı ST'nin sayfası (çekirdek dev18 ve üstü: kapalı ST'de kronometre ve geri sayım durur)."
+  },
+  "modOffCountdownOldBody": "Ayarları saatte kayıtlı ve hiçbir menüde değil, ama kronometre ve geri sayım işlemeye devam eder. Menüde yer tutmaz.",
+  "@modOffCountdownOldBody": {
+    "description": "Kapalı ST'nin sayfası, eski çekirdek (dev17 ve öncesi): menüde olmasa da geri sayım işler."
+  },
+  "modOffFindBody": "Kapalıyken geride kaldı uyarısı çalışmaz.",
+  "@modOffFindBody": {
+    "description": "Kapalı PL'nin sayfasında ek not."
+  },
+  "runStOffInline": "Geri sayım yüzü kapalı: kronometre ve geri sayım başlatılamaz. Önce onu bir menüye ekle.",
+  "@runStOffInline": {
+    "description": "Kumanda satırının altında: saat 'ERR X' dedi, çünkü ST hiçbir menüde değil (dev18'de kapalı ST'de kronometre ve geri sayım duraklar)."
+  },
+  "valueStopped": "durdu",
+  "@valueStopped": {
+    "description": "Modlar listesinde ve menü satırında değer: modül çöktü ya da bozuk, saat onu durdurdu ('Kapalı' değil)."
+  },
+  "modStoppedTitle": "Durdu.",
+  "@modStoppedTitle": {
+    "description": "Durmuş modülün sayfasının başlığı."
+  },
+  "modStoppedBody": "Mod saatte çöktü ya da bozuldu; saat onu durdurdu, çalışmıyor. Yeniden başlatabilir ya da saatten kaldırabilirsin.",
+  "@modStoppedBody": {
+    "description": "Durmuş modülün açıklaması (çekirdek durumu 2 çöktü ya da 3 bozuk)."
+  },
+  "modStoppedMenuBody": "Menüdeki yeri duruyor ve yere sayılıyor; menüde silik görünür.",
+  "@modStoppedMenuBody": {
+    "description": "Durmuş modül menüdeyse ek cümle."
+  },
+  "actionRestart": "Yeniden başlat",
+  "@actionRestart": {
+    "description": "Durmuş modülü yeniden açar (çökmüşse açılır, bozuksa yeniden yüklenir)."
+  },
+  "modFaultUid": "Bu mod saatte zaten kurulu; liste yenilendi, yeniden deneyebilirsin.",
+  "@modFaultUid": {
+    "description": "Yükleme olmadı: saat 'ERR Y UID' dedi (modül başka bir yuvada zaten kurulu)."
+  },
+  "modFaultStore": "Saatin deposu bu modu alamadı (yer kalmamış ya da depo okunamıyor); başka bir modu saatten kaldırıp yeniden dene.",
+  "@modFaultStore": {
+    "description": "Yükleme olmadı: saat 'ERR Y STORE' dedi (deposunda yer yok ya da depo okunamıyor)."
+  },
+  "modFaultNoSlot": "Saatte yeni bir mod için yer kalmadı; bir modu saatten kaldırıp yeniden dene.",
+  "@modFaultNoSlot": {
+    "description": "Yükleme olmadı: saatin 16 modül yuvası dolu."
+  },
+  "modFaultUnverified": "Saattekinin bu mod olduğu doğrulanamadı; güvenlik için anahtar gönderilmedi ve hiçbir şey silinmedi.",
+  "@modFaultUnverified": {
+    "description": "Saatteki modülün kimliği doğrulanamadı (aynı mod iki yuvada ya da uid'siz kayıt): gizli veri (2F/HA anahtarı) gönderilmedi, silme yapılmadı."
+  },
+  "modLostTitle": "Kayıpken.",
+  "@modLostTitle": {
+    "description": "Modun yeri ekranının başlığı: kayıp ekranı."
+  },
+  "modClockBody": "Saat yüzü ana menünün ilk ekranıdır; yeri değişmez.",
+  "@modClockBody": {
+    "description": "Saat yüzünün yeri neden değiştirilemez."
+  },
+  "modKeepBody": "Ana menüde sabit: kapatılamaz, ikinci menüye gidemez; telefon saatle buradan eşleşir.",
+  "@modKeepBody": {
+    "description": "00 ekranı neden kapatılamaz."
+  },
+  "modLostBody": "Menüde durmaz; açıksa ve saat {after} boyunca telefonuna ya da bilgisayarına bağlanamazsa kendiliğinden görünür.",
+  "@modLostBody": {
+    "description": "Kayıp ekranı neden menüde değil. after: lostAfter36h ya da lostAfter5d.",
+    "placeholders": {
+      "after": {
+        "type": "String",
+        "example": "36 saat"
+      }
+    }
+  },
+  "rowPlace": "Yeri",
+  "@rowPlace": {
+    "description": "Modun yeri satırı: Ana menü | İkinci menü | Kapalı."
+  },
+  "rowModeSettings": "Mod ayarları",
+  "@rowModeSettings": {
+    "description": "Modun kendi ayar sayfasına giden satır."
+  },
+  "actionRemoveFromWatch": "Saatten kaldır",
+  "@actionRemoveFromWatch": {
+    "description": "Sonradan eklenmiş bir modu saatten silme: satır ve onay ekranındaki bağlantı."
+  },
+  "removeModeTitle": "Modu\nkaldır?",
+  "@removeModeTitle": {
+    "description": "Mod silme onayının başlığı (iki satır)."
+  },
+  "removeModeBody": "Mod saatten silinir. Modlar bölümünden yeniden yükleyebilirsin.",
+  "@removeModeBody": {
+    "description": "Mod silme onayı."
+  },
+  "@facesBody": {
+    "description": "Ana menü listesinin üstündeki cümle: saatte bu sırayla gezilir."
+  },
+  "actionPickFile": "Dosyadan yükle",
+  "@actionPickFile": {
+    "description": "Yazılım ekranında ikincil bağlantı: telefona kaydedilmiş yazılım dosyalarını seçtirir."
+  },
+  "updateRejectedBody": "Saat bu yazılımı kabul etmedi. Saattekiler değişmedi.",
+  "@updateRejectedBody": {
+    "description": "Saat güncelleme biletini reddetti (imza, kart sürümü ya da eski sürüm)."
+  },
+  "updateFileBadBody": "Bu dosyalar BLE91 yazılımı değil ya da bu saate uymuyor.",
+  "@updateFileBadBody": {
+    "description": "Seçilen dosyalar telefondaki kontrolden geçmedi; saate hiçbir şey gönderilmedi."
+  },
+  "modeFind": "Telefon - laptop",
+  "@modeFind": {
+    "description": "İkinci menü modu PL: saatten telefonu çaldırır."
+  },
+  "mode2fa": "2FA kodları",
+  "@mode2fa": {
+    "description": "İkinci menü modu 2F: iki adımlı giriş kodlarını saat kendisi hesaplar."
+  },
+  "modeHttp": "Telefondan istek",
+  "@modeHttp": {
+    "description": "İkinci menü modu Ht: saatte basılan tuş telefona gider, telefon bir web isteği yapar."
+  },
+  "modeHa": "Home Assistant",
+  "@modeHa": {
+    "description": "İkinci menü modu HA: ürün adıdır, çevrilmez."
+  },
+  "modeBall": "Karar topu",
+  "@modeBall": {
+    "description": "İkinci menü modu 8: A'ya basınca saat rastgele bir cevap gösterir."
+  },
+  "findTitle": "Telefonu\nbul.",
+  "@findTitle": {
+    "description": "PL modunun sayfası. İki satır."
+  },
+  "findBody": "Saatte {chip} yüzünde A'ya bas: telefon, arama gelince çalan zil sesiyle hemen çalar; sessizdeyken de duyulur. Yeniden basınca susar.",
+  "@findBody": {
+    "description": "chip: saat ekranındaki yazı (PL), ters parça olarak çizilir. A saatin tuşudur.",
+    "placeholders": {
+      "chip": {
+        "type": "String"
+      }
+    }
+  },
+  "rowLeftBehind": "Geride kaldı uyarısı",
+  "@rowLeftBehind": {
+    "description": "Telefondan uzaklaşınca saatin ötmesi."
+  },
+  "rowLeftBehindAfter": "Uyarı (dk)",
+  "@rowLeftBehindAfter": {
+    "description": "Bağlantı kaç dakika koparsa saat öter. Seçenekler sayıdır."
+  },
+  "findLeftBody": "Bağlantı {minutes} dakika koparsa saat iki kez öter.",
+  "@findLeftBody": {
+    "description": "Geride kaldı uyarısı açıkken.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ringTitle": "Çalıyor.",
+  "@ringTitle": {
+    "description": "Saat telefonu çaldırdığında uygulamanın açtığı ekran."
+  },
+  "ringBody": "Saat telefonu arıyor. Bulunca sustur.",
+  "actionStopRing": "Sustur",
+  "@actionStopRing": {
+    "description": "Çalan telefonu susturur."
+  },
+  "totpNoneTitle": "Hesap\nyok.",
+  "@totpNoneTitle": {
+    "description": "2FA sayfası, hiç hesap yokken."
+  },
+  "totpCountTitle": "{count} hesap.",
+  "@totpCountTitle": {
+    "description": "2FA sayfası: saatteki hesap sayısı.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "totpBody": "Kodu saat kendisi hesaplar, telefon gerekmez. Anahtar saate yazılır, telefonda kalmaz.",
+  "totpKeysBody": "Saatte {chip} yüzünde hesabın adı görünür. A sonraki hesaba geçer, L kodu gösterir, yine L adlara döner; kod açıkken A bir şey yapmaz. Kod yüzden çıkınca kapanır; M her zaman sonraki moda geçer.",
+  "@totpKeysBody": {
+    "description": "2FA sayfası: saatteki tuşlar. chip: saat ekranındaki yazı (2F), ters parça olarak çizilir. A, L, M saatin tuşlarıdır.",
+    "placeholders": {
+      "chip": {
+        "type": "String"
+      }
+    }
+  },
+  "actionAddAccount": "Hesap ekle",
+  "totpKeyTitle": "Anahtar?",
+  "@totpKeyTitle": {
+    "description": "Hesap ekleme, 1. adım."
+  },
+  "totpKeyHint": "Sitenin 2FA ayarında verdiği anahtarı yapıştır.",
+  "a11yTotpKey": "2FA anahtarı",
+  "@a11yTotpKey": {
+    "description": "Ekran okuyucu: anahtar alanının adı."
+  },
+  "totpLabelTitle": "Saatteki\nad?",
+  "@totpLabelTitle": {
+    "description": "Hesap ekleme, 2. adım: saatin ana satırında görünecek ad."
+  },
+  "totpLabelHint": "Saatte hesabın adı olarak görünür: en çok 6 harf, rakam ya da tire.",
+  "a11yTotpLabel": "Saatteki ad",
+  "@a11yTotpLabel": {
+    "description": "Ekran okuyucu: 2FA hesabının saatteki adının alanı."
+  },
+  "a11yTotpPreview": "Saatte: {name}",
+  "@a11yTotpPreview": {
+    "description": "Ekran okuyucu: adın saatteki önizlemesi. name: yazılan ad.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "totpNameOdd": "Saatte farklı görünebilir: {letters}. 1. ve 3. hanede üst ve alt çizgi birlikte yanar.",
+  "@totpNameOdd": {
+    "description": "Ad önizlemesinin altında, engellemeyen not. letters: o hanede başka harfe benzeyen karakterler, virgülle.",
+    "placeholders": {
+      "letters": {
+        "type": "String"
+      }
+    }
+  },
+  "totpAccountBody": "Kod 30 saniyede bir değişir. Saat saatini telefondan aldığı için kod doğru kalır.",
+  "rowWatchName": "Saatteki ad",
+  "@rowWatchName": {
+    "description": "2FA hesabı: saatin ana satırında görünen ad (en çok 6 karakter)."
+  },
+  "rowAdded": "Eklendi",
+  "@rowAdded": {
+    "description": "Hesabın eklendiği gün."
+  },
+  "actionDeleteFromWatch": "Saatten sil",
+  "actionRenameOnWatch": "Saatteki adı değiştir",
+  "@actionRenameOnWatch": {
+    "description": "2FA hesabı: yalnız saatteki adı değiştirir; anahtar istenmez."
+  },
+  "totpRenameTitle": "Yeni ad?",
+  "@totpRenameTitle": {
+    "description": "2FA hesabının saatteki adını değiştirme ekranı."
+  },
+  "totpRenameHint": "Yalnız saatte görünen ad değişir; anahtar saatte kalır. En çok 6 harf, rakam ya da tire.",
+  "totpDeleteTitle": "Hesabı\nsil?",
+  "totpDeleteBody": "Anahtar saatten silinir; telefonda kopyası yok. Yeniden eklemek için siteden yeni anahtar gerekir.",
+  "httpNoneTitle": "Boş.",
+  "@httpNoneTitle": {
+    "description": "Telefondan istek sayfası, hiçbir tuşa istek bağlı değilken."
+  },
+  "httpCountTitle": "{count} istek.",
+  "@httpCountTitle": {
+    "description": "Kaç tuşa istek bağlı.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "httpBody": "Saatte {chip} yüzünde basılan tuş telefona gider; telefon isteği yapar, sonucu saate yazar. Telefon bağlı olmalı.",
+  "@httpBody": {
+    "description": "chip: saat ekranındaki yazı (Ht).",
+    "placeholders": {
+      "chip": {
+        "type": "String"
+      }
+    }
+  },
+  "keyA": "A",
+  "@keyA": {
+    "description": "Saatin A tuşu, kısa basış. Tuş adı çevrilmez."
+  },
+  "keyALong": "A uzun",
+  "@keyALong": {
+    "description": "Saatin A tuşu, uzun basış."
+  },
+  "keyL": "L",
+  "@keyL": {
+    "description": "Saatin L tuşu, kısa basış. Tuş adı çevrilmez."
+  },
+  "keyLLong": "L uzun",
+  "@keyLLong": {
+    "description": "Saatin L tuşu, uzun basış."
+  },
+  "valueEmpty": "boş",
+  "@valueEmpty": {
+    "description": "Tuşa istek bağlı değil."
+  },
+  "httpEditTitle": "İstek?",
+  "httpEditHint": "Adresi yaz. Saat sonucun ilk 6 harfini gösterir.",
+  "a11yHttpUrl": "İstek adresi",
+  "@a11yHttpUrl": {
+    "description": "Ekran okuyucu: adres alanının adı."
+  },
+  "rowMethod": "Yöntem",
+  "@rowMethod": {
+    "description": "HTTP yöntemi; seçenekler (GET, POST) çevrilmez."
+  },
+  "rowOnWatch": "Saatte",
+  "@rowOnWatch": {
+    "description": "Saatte ne görünür."
+  },
+  "httpShowCode": "Kod",
+  "@httpShowCode": {
+    "description": "Saatte yanıtın durum kodu görünür (200 gibi)."
+  },
+  "httpShowReply": "Yanıt",
+  "@httpShowReply": {
+    "description": "Saatte yanıtın kendisi görünür."
+  },
+  "actionSave": "Kaydet",
+  "@actionSave": {
+    "description": "Telefonda saklanır, saate yazılmaz."
+  },
+  "actionClearButton": "Tuşu boşalt",
+  "@actionClearButton": {
+    "description": "Tuşa bağlı isteği siler; telefonda saklandığı için onay istemez."
+  },
+  "haReadyTitle": "Hazır.",
+  "@haReadyTitle": {
+    "description": "Home Assistant sayfası, anahtar saatteyken."
+  },
+  "haNoKeyTitle": "Anahtar\nyok.",
+  "haBody": "Saat Home Assistant'a telefonsuz yayın yapar: A ve L'de tek, çift ve uzun basış. Home Assistant'ta BTHome cihazı olarak eklenir.",
+  "@haBody": {
+    "description": "BTHome bir ürün adıdır, çevrilmez."
+  },
+  "rowDevice": "Cihaz",
+  "rowKey": "Anahtar",
+  "actionMakeKey": "Anahtar üret",
+  "@actionMakeKey": {
+    "description": "Yeni şifreleme anahtarı üretir ve saate yazar."
+  },
+  "haKeyTitle": "Anahtar.",
+  "haKeyBody": "Home Assistant cihazı eklerken bu anahtarı sorar. Kimseyle paylaşma.",
+  "actionCopy": "Kopyala",
+  "a11yCopied": "Kopyalandı.",
+  "@a11yCopied": {
+    "description": "Ekran okuyucu duyurusu."
+  },
+  "actionNewKey": "Yeni anahtar üret",
+  "haNewTitle": "Yeni\nanahtar?",
+  "haNewBody": "Eski anahtar çalışmaz olur; Home Assistant'ta yenisini girmen gerekir.",
+  "ballTitle": "Sor.",
+  "@ballTitle": {
+    "description": "Karar topu sayfası."
+  },
+  "ballBody": "Soruyu içinden sor, saatte {chip} yüzünde A'ya bas. Saat beş cevaptan birini gösterir.",
+  "@ballBody": {
+    "description": "chip: saat ekranındaki yazı (8).",
+    "placeholders": {
+      "chip": {
+        "type": "String"
+      }
+    }
+  },
+  "ballYes": "evet",
+  "@ballYes": {
+    "description": "Saatteki YES cevabının anlamı."
+  },
+  "ballNo": "hayır",
+  "@ballNo": {
+    "description": "Saatteki nO cevabının anlamı."
+  },
+  "ballHalf": "yarı yarıya",
+  "@ballHalf": {
+    "description": "Saatteki 50-50 cevabının anlamı."
+  },
+  "ballSure": "kesin",
+  "@ballSure": {
+    "description": "Saatteki SurE cevabının anlamı."
+  },
+  "ballSoon": "yakında",
+  "@ballSoon": {
+    "description": "Saatteki SOOn cevabının anlamı."
+  },
+  "rowScreenTexts": "Ekran yazıları",
+  "@rowScreenTexts": {
+    "description": "Mod sayfasındaki satır: modun saatte yazdığı yazıları açar."
+  },
+  "textsTitle": "Ekran\nyazıları",
+  "@textsTitle": {
+    "description": "Yazı listesi ekranının başlığı (iki satır)."
+  },
+  "valueTexts": "{count} yazı",
+  "@valueTexts": {
+    "description": "Satır değeri: moddaki yazı sayısı.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "valueTextsChanged": "{count} değişti",
+  "@valueTextsChanged": {
+    "description": "Satır değeri: düzeltilmiş yazı sayısı.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "textChanged": "değişti",
+  "@textChanged": {
+    "description": "Listede düzeltilmiş yazının yanındaki küçük not."
+  },
+  "groupDaysTr": "Türkçe gün adları",
+  "@groupDaysTr": {
+    "description": "Liste grubu: saat yüzünün Türkçe gün adları."
+  },
+  "groupDaysEn": "İngilizce gün adları",
+  "@groupDaysEn": {
+    "description": "Liste grubu: saat yüzünün İngilizce gün adları."
+  },
+  "groupDaysDe": "Almanca gün adları",
+  "@groupDaysDe": {
+    "description": "Yazı listesi grubu: saat yüzünün Almanca gün adları."
+  },
+  "groupTopLeft": "Sol üst",
+  "@groupTopLeft": {
+    "description": "Liste grubu: ekranın sol üstündeki iki hane."
+  },
+  "groupMainLine": "Ana satır",
+  "@groupMainLine": {
+    "description": "Liste grubu: ekranın altı haneli ana satırı."
+  },
+  "groupBluetooth": "Bluetooth",
+  "@groupBluetooth": {
+    "description": "Liste grubu: eşleşme ve Bluetooth açma/kapama ekranları (hangi yüzde olursa olsun)."
+  },
+  "txtModeName": "Mod adı",
+  "@txtModeName": {
+    "description": "Yazı: modun sol üstteki adı."
+  },
+  "txtStopwatch": "Kronometre",
+  "@txtStopwatch": {
+    "description": "Yazı: kronometrenin sol üstteki adı (ST)."
+  },
+  "txtSleepOff": "Uyku kapalı",
+  "@txtSleepOff": {
+    "description": "Yazı: ekran uykusu kapalıyken (nOSLEP)."
+  },
+  "txtSleepNight": "Gece uykusu",
+  "@txtSleepNight": {
+    "description": "Yazı: ekran gece uyurken (23-7)."
+  },
+  "txtSleepAlways": "Hep uyku",
+  "@txtSleepAlways": {
+    "description": "Yazı: ekran hep uyurken (ALL)."
+  },
+  "txtDaysMark": "Kalan gün işareti",
+  "@txtDaysMark": {
+    "description": "Yazı: pil sayfasında kalan günün önündeki d."
+  },
+  "txtDaysUnknown": "Kalan gün bilinmiyor",
+  "@txtDaysUnknown": {
+    "description": "Yazı: kalan gün hesaplanamadığında çıkan çizgiler."
+  },
+  "txtSeconds": "Saniye",
+  "@txtSeconds": {
+    "description": "Yazı: uyku süresinin yanındaki SEC."
+  },
+  "txtMark": "İşaret",
+  "@txtMark": {
+    "description": "Yazı: Bluetooth ekranlarının sol üstündeki bL."
+  },
+  "txtPairOpen": "Eşleşme açık",
+  "@txtPairOpen": {
+    "description": "Yazı: eşleşme penceresi açıkken (OPEn)."
+  },
+  "txtBtOn": "Açıldı",
+  "@txtBtOn": {
+    "description": "Yazı: Bluetooth açıldığında (On)."
+  },
+  "txtBtOff": "Kapandı",
+  "@txtBtOff": {
+    "description": "Yazı: Bluetooth kapandığında (OFF)."
+  },
+  "txtPairFail": "Eşleşme olmadı",
+  "@txtPairFail": {
+    "description": "Yazı: eşleşme olmadığında (Err)."
+  },
+  "txtLost": "Kayıp",
+  "@txtLost": {
+    "description": "Yazı: kayıp ekranının ilk sayfası (LOSt)."
+  },
+  "txtMessage": "Mesaj",
+  "@txtMessage": {
+    "description": "Yazı: kayıp ekranının ikinci sayfası (CHAt)."
+  },
+  "txtPhoneLinked": "Telefon bağlı",
+  "@txtPhoneLinked": {
+    "description": "Yazı: telefon bağlıyken (PHOnE)."
+  },
+  "txtNoPhone": "Telefon yok",
+  "@txtNoPhone": {
+    "description": "Yazı: telefon bağlı değilken (----)."
+  },
+  "txtRinging": "Çalıyor",
+  "@txtRinging": {
+    "description": "Yazı: telefon çalarken (rInG)."
+  },
+  "txtBluetoothOff": "Bluetooth kapalı",
+  "@txtBluetoothOff": {
+    "description": "Yazı: saatte Bluetooth kapalıyken (nO bL)."
+  },
+  "txtAlertOn": "Uyarı açık",
+  "@txtAlertOn": {
+    "description": "Yazı: geride kaldı uyarısı açıldığında (L On)."
+  },
+  "txtAlertOff": "Uyarı kapalı",
+  "@txtAlertOff": {
+    "description": "Yazı: geride kaldı uyarısı kapandığında (L OFF)."
+  },
+  "txtNoAccounts": "Hesap yok",
+  "@txtNoAccounts": {
+    "description": "Yazı: saatte 2FA hesabı yokken (nOnE)."
+  },
+  "txtTimeNotSet": "Saat ayarlı değil",
+  "@txtTimeNotSet": {
+    "description": "Yazı: saat ayarlanmamışken kod yerine çıkan çizgiler."
+  },
+  "txtWaiting": "Bekliyor",
+  "@txtWaiting": {
+    "description": "Yazı: tuşa basılmasını bekleyen yüz."
+  },
+  "txtSent": "Gönderildi",
+  "@txtSent": {
+    "description": "Yazı: istek gönderildiğinde."
+  },
+  "txtNoReply": "Cevap yok",
+  "@txtNoReply": {
+    "description": "Yazı: isteğe cevap gelmediğinde (Err)."
+  },
+  "txtNoKey": "Anahtar yok",
+  "@txtNoKey": {
+    "description": "Yazı: Home Assistant anahtarı yokken (nO KEY)."
+  },
+  "txtReady": "Hazır",
+  "@txtReady": {
+    "description": "Yazı: Home Assistant hazırken (rEAdY)."
+  },
+  "txtNotSent": "Gönderilemedi",
+  "@txtNotSent": {
+    "description": "Yazı: Home Assistant'a gönderilemediğinde (Err)."
+  },
+  "txtYes": "Evet",
+  "@txtYes": {
+    "description": "Yazı: karar topunun cevabı (YES)."
+  },
+  "txtNo": "Hayır",
+  "@txtNo": {
+    "description": "Yazı: karar topunun cevabı (nO)."
+  },
+  "txtHalf": "Yarı yarıya",
+  "@txtHalf": {
+    "description": "Yazı: karar topunun cevabı (50-50)."
+  },
+  "txtSure": "Kesin",
+  "@txtSure": {
+    "description": "Yazı: karar topunun cevabı (SurE)."
+  },
+  "txtSoon": "Yakında",
+  "@txtSoon": {
+    "description": "Yazı: karar topunun cevabı (SOOn)."
+  },
+  "placeTopLeft": "Sol üstteki iki hane",
+  "@placeTopLeft": {
+    "description": "Düzenleyici: yazının saatteki yeri."
+  },
+  "placeMainLine": "Ana satırın altı hanesi",
+  "@placeMainLine": {
+    "description": "Düzenleyici: yazının saatteki yeri."
+  },
+  "placeMainOne": "Ana satırın {digit}. hanesi",
+  "@placeMainOne": {
+    "description": "Düzenleyici: yazının saatteki yeri, tek hane.",
+    "placeholders": {
+      "digit": {
+        "type": "int"
+      }
+    }
+  },
+  "placeMainTwo": "Ana satırın {first}. ve {second}. hanesi",
+  "@placeMainTwo": {
+    "description": "Düzenleyici: yazının saatteki yeri, iki hane.",
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
+  "editTextHint": "Bir çizgiye dokun: yanar ya da söner.",
+  "@editTextHint": {
+    "description": "Düzenleyicinin ipucu."
+  },
+  "tieMiddle": "Ortadaki dikey çizgi iki parça görünür, tek teldir.",
+  "@tieMiddle": {
+    "description": "Düzenleyici: ilk hanenin birlikte yanan çizgisi."
+  },
+  "tieSecond": "İkinci hanede sağdaki iki dikey çizgi tek teldir, soldaki ikisi de: ikişer ikişer yanarlar.",
+  "@tieSecond": {
+    "description": "Düzenleyici: ikinci hanenin birlikte yanan çizgileri."
+  },
+  "tieTopBottomOne": "{digit}. hanede üst ve alt çizgi tek teldir: biri yanarsa öteki de yanar.",
+  "@tieTopBottomOne": {
+    "description": "Düzenleyici: ana satırın 1. ya da 3. hanesi.",
+    "placeholders": {
+      "digit": {
+        "type": "int"
+      }
+    }
+  },
+  "tieTopBottomTwo": "{first}. ve {second}. hanede üst ve alt çizgi tek teldir: biri yanarsa öteki de yanar.",
+  "@tieTopBottomTwo": {
+    "description": "Düzenleyici: ana satırın 1. ve 3. hanesi.",
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
+  "rowStartFromLetters": "Harfle başla",
+  "@rowStartFromLetters": {
+    "description": "Düzenleyici: yazılan harflerin çizgileriyle başlar."
+  },
+  "actionReset": "Geri al",
+  "@actionReset": {
+    "description": "Düzenleyici: çizgileri varsayılana döndürür."
+  },
+  "actionShowOnWatch": "Saatte göster",
+  "@actionShowOnWatch": {
+    "description": "Düzenleyici: çizgileri 10 saniye saatte gösterir, kaydetmez."
+  },
+  "statusShowingOnWatch": "Saatte görünüyor",
+  "@statusShowingOnWatch": {
+    "description": "Düzenleyici: çizgiler saatte görünürken bağlantının yazısı."
+  },
+  "readCustom": "özel",
+  "@readCustom": {
+    "description": "Düzenleyici: hanenin çizgileri hiçbir harfe karşılık gelmiyor."
+  },
+  "readBlank": "boş",
+  "@readBlank": {
+    "description": "Düzenleyici: hanenin bütün çizgileri sönük."
+  },
+  "a11yPrevText": "Önceki yazı",
+  "@a11yPrevText": {
+    "description": "Ekran okuyucu: düzenleyicide önceki yazıya geçer."
+  },
+  "a11yNextText": "Sonraki yazı",
+  "@a11yNextText": {
+    "description": "Ekran okuyucu: düzenleyicide sonraki yazıya geçer."
+  },
+  "a11yTextPlace": "Saatte yeri: {place}",
+  "@a11yTextPlace": {
+    "description": "Ekran okuyucu: düzenleyicinin sağ üstündeki küçük ekran.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yDigit": "{digit}. hane",
+  "@a11yDigit": {
+    "description": "Ekran okuyucu: hane seçme parçası.",
+    "placeholders": {
+      "digit": {
+        "type": "int"
+      }
+    }
+  },
+  "a11yWire": "{digit}. hane, {wire}",
+  "@a11yWire": {
+    "description": "Ekran okuyucu: dokunulabilir çizgi.",
+    "placeholders": {
+      "digit": {
+        "type": "int"
+      },
+      "wire": {
+        "type": "String"
+      }
+    }
+  },
+  "segTop": "üst",
+  "@segTop": {
+    "description": "Çizgi adı (a)."
+  },
+  "segUpperRight": "sağ üst",
+  "@segUpperRight": {
+    "description": "Çizgi adı (b)."
+  },
+  "segLowerRight": "sağ alt",
+  "@segLowerRight": {
+    "description": "Çizgi adı (c)."
+  },
+  "segBottom": "alt",
+  "@segBottom": {
+    "description": "Çizgi adı (d)."
+  },
+  "segLowerLeft": "sol alt",
+  "@segLowerLeft": {
+    "description": "Çizgi adı (e)."
+  },
+  "segUpperLeft": "sol üst",
+  "@segUpperLeft": {
+    "description": "Çizgi adı (f)."
+  },
+  "segMiddle": "orta",
+  "@segMiddle": {
+    "description": "Çizgi adı (g)."
+  },
+  "segMiddleVertical": "orta dikey",
+  "@segMiddleVertical": {
+    "description": "Çizgi adı (h, yalnız ilk hane)."
+  },
+  "segDot": "nokta",
+  "@segDot": {
+    "description": "Çizgi adı: hanenin noktası."
+  },
+  "segRightPair": "sağdaki iki dikey",
+  "@segRightPair": {
+    "description": "Çizgi adı: ikinci hanenin sağdaki tek teli."
+  },
+  "segLeftPair": "soldaki iki dikey",
+  "@segLeftPair": {
+    "description": "Çizgi adı: ikinci hanenin soldaki tek teli."
+  },
+  "segTopBottom": "üst ve alt",
+  "@segTopBottom": {
+    "description": "Çizgi adı: aynı teldeki üst ve alt çizgi."
+  },
+  "segTopBottomMiddle": "üst, alt ve orta",
+  "@segTopBottomMiddle": {
+    "description": "Çizgi adı: aynı teldeki üç çizgi (sağ üstteki tarihin ilk hanesi)."
+  },
+  "textsNoneFree": "Saatte yer kalmadı: en çok 32 yazı düzeltilebilir.",
+  "@textsNoneFree": {
+    "description": "Düzenleyici: saatteki 32 kaydın hepsi dolu."
+  },
+  "rowMacLock": "Mac kilidi",
+  "@rowMacLock": {
+    "description": "Ayarlar (yalnız Mac): Mac kilidi ekranını açar."
+  },
+  "macLockTitle": "Mac'i\nkilitle.",
+  "@macLockTitle": {
+    "description": "Mac kilidi ekranı başlığı (iki satır)."
+  },
+  "macLockBody": "Saat bu Mac'e bağlıyken çalışır, pencere kapalıyken de. Yalnız kilitler; açmak için parolan gerekir.",
+  "@macLockBody": {
+    "description": "Mac kilidi ekranı açıklaması."
+  },
+  "macLockAwayBody": "Saatle bağlantı koptuğu an kilitlenir, Mac'i kullanıyor olsan bile. Sinyal gücüne bakmaz.",
+  "@macLockAwayBody": {
+    "description": "Bağlantı kopunca kilit açıkken: ne zaman kilitlendiği."
+  },
+  "rowMacLockFind": "Saatten kilitle",
+  "@rowMacLockFind": {
+    "description": "Satır: saatte PL yüzünde A Mac'i kilitler (telefonu bul yerine)."
+  },
+  "rowMacLockAway": "Bağlantı kopunca kilitle",
+  "@rowMacLockAway": {
+    "description": "Satır: saatle bağlantı kopunca Mac kilitlenir."
+  },
+  "actionLockNow": "Şimdi kilitle",
+  "@actionLockNow": {
+    "description": "Düğme: Mac'i hemen kilitler (deneme)."
+  },
+  "findBodyMac": "Saatte {chip} yüzünde A'ya bas: Mac hemen kilitlenir.",
+  "@findBodyMac": {
+    "description": "PL sayfası (Mac, saatten kilit açık): A Mac'i kilitler.",
+    "placeholders": {
+      "chip": {
+        "type": "String"
+      }
+    }
+  },
+  "findBodyMacOff": "Saatten kilitle kapalı: saatte {chip} yüzünde A'ya basınca Mac bir şey yapmaz. Açmak için Ayarlar > Mac kilidi.",
+  "@findBodyMacOff": {
+    "description": "PL sayfası, Mac, Saatten kilitle kapalıyken: saatteki A Mac'te hiçbir şey yapmaz.",
+    "placeholders": {
+      "chip": {
+        "type": "String"
+      }
+    }
+  },
+  "alarmDaily": "her gün",
+  "@alarmDaily": {
+    "description": "Alarmın günleri: hepsi. Satırda küçük yazı."
+  },
+  "alarmWeekdays": "hafta içi",
+  "@alarmWeekdays": {
+    "description": "Alarmın günleri: pazartesi–cuma."
+  },
+  "alarmWeekend": "hafta sonu",
+  "@alarmWeekend": {
+    "description": "Alarmın günleri: cumartesi ve pazar."
+  },
+  "alarmOnce": "tek sefer",
+  "@alarmOnce": {
+    "description": "Alarmın hiç günü yok: bir kez çalar, sonra kapanır."
+  },
+  "alarmsBody": "{chip} işaretli alarm saatin tuşlarıyla da kurulur.",
+  "@alarmsBody": {
+    "description": "Alarm listesi. chip: saatteki yüzün yazısı (AL), ters parça olarak çizilir.",
+    "placeholders": {
+      "chip": {
+        "type": "String"
+      }
+    }
+  },
+  "alarmNext": "Sıradaki alarm: {day}.",
+  "@alarmNext": {
+    "description": "Alarm listesinde, başlıktaki saatin altında. day: günün tam adı.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "alarmEditBody": "Hiç gün seçmezsen bir kez çalar.",
+  "@alarmEditBody": {
+    "description": "Alarm düzenleyici."
+  },
+  "alarmSnoozeBody": "Çalarken sol üst tuş 5 dakika erteler, öbür tuşlar kapatır.",
+  "@alarmSnoozeBody": {
+    "description": "Alarm düzenleyici, erteleme açıkken."
+  },
+  "rowDays": "Günler",
+  "@rowDays": {
+    "description": "Alarm düzenleyici: gün seçimi."
+  },
+  "rowTune": "Ritim",
+  "@rowTune": {
+    "description": "Alarmın bip ritmi."
+  },
+  "tuneClassic": "Klasik",
+  "@tuneClassic": {
+    "description": "Ritim: Casio gibi dört hızlı bip."
+  },
+  "tuneSlow": "Yavaş",
+  "@tuneSlow": {
+    "description": "Ritim: saniyede bir bip."
+  },
+  "tuneFast": "Hızlı",
+  "@tuneFast": {
+    "description": "Ritim: aralıksız hızlı bip."
+  },
+  "tuneRising": "Artan",
+  "@tuneRising": {
+    "description": "Ritim: yavaş başlar, hızlanır."
+  },
+  "rowSnooze": "Erteleme",
+  "@rowSnooze": {
+    "description": "Alarm düzenleyici: ertelenebilir mi."
+  },
+  "actionPlayOnWatch": "Saatte çal",
+  "@actionPlayOnWatch": {
+    "description": "Seçili ritmi saatte 2 sn çalar."
+  },
+  "actionAddAlarm": "Alarm ekle",
+  "@actionAddAlarm": {
+    "description": "Düğme."
+  },
+  "actionDeleteAlarm": "Alarmı sil",
+  "@actionDeleteAlarm": {
+    "description": "Satır."
+  },
+  "a11yAlarmOnOff": "Alarm {time}",
+  "@a11yAlarmOnOff": {
+    "description": "Ekran okuyucu: alarmın aç/kapa parçalarının adı.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "optAuto": "Otomatik",
+  "@optAuto": {
+    "description": "Saat her bağlantıda bu cihazın saatine ayarlanır."
+  },
+  "optManual": "Elle",
+  "@optManual": {
+    "description": "Saat kendiliğinden ayarlanmaz."
+  },
+  "actionSetTime": "Saati elle ayarla",
+  "@actionSetTime": {
+    "description": "Satır."
+  },
+  "timeManualTitle": "Elle.",
+  "@timeManualTitle": {
+    "description": "Saat ayarı sayfası, otomatik ayar kapalı."
+  },
+  "timeManualBody": "Bağlantıda saat değiştirilmez. Gerçek saatten farklı kurarsan 2FA kodları geçersiz olur.",
+  "@timeManualBody": {
+    "description": "Otomatik ayar kapalıyken."
+  },
+  "timeSetBody": "{date}. Yazınca otomatik ayar kapanır.",
+  "@timeSetBody": {
+    "description": "Elle saat ayarı sayfası. date: seçilen tarih.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "unitDay": "Gün",
+  "@unitDay": {
+    "description": "Artır-azalt satırı."
+  },
+  "unitMonth": "Ay",
+  "@unitMonth": {
+    "description": "Artır-azalt satırı."
+  },
+  "unitYear": "Yıl",
+  "@unitYear": {
+    "description": "Artır-azalt satırı."
+  },
+  "rowStopwatch": "Kronometre",
+  "@rowStopwatch": {
+    "description": "Satır: saatteki kronometre."
+  },
+  "rowPresets": "Hazır (dk)",
+  "@rowPresets": {
+    "description": "Geri sayım için hazır süreler."
+  },
+  "runStart": "Başlat",
+  "@runStart": {
+    "description": "Kronometre ve geri sayım düğmesi."
+  },
+  "runPause": "Duraklat",
+  "@runPause": {
+    "description": "Çalışan geri sayımın düğmesi."
+  },
+  "runStop": "Durdur",
+  "@runStop": {
+    "description": "Çalışan kronometrenin düğmesi."
+  },
+  "runReset": "Sıfırla",
+  "@runReset": {
+    "description": "Kronometre ve geri sayım düğmesi."
+  },
+  "menuOffBody": "Saat bağlı değil (son okuma {when}); sıralamak ve kaldırmak için yakına getir.",
+  "@menuOffBody": {
+    "description": "Saat bağlı değilken Ana menü ve İkinci menü görünümünde tek cümle (ekleme orada yok). when: valueToday ya da valueYesterday.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "modesOffBody": "Saat bağlı değil (son okuma {when}); mod yüklemek ya da yerini değiştirmek için yakına getir.",
+  "@modesOffBody": {
+    "description": "Saat bağlı değilken Modlar görünümünde tek cümle. when: valueToday ya da valueYesterday.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "@lostBody": {
+    "description": "Kayıp ekranı sayfası: ne zaman devreye girdiği. after: bağlantısız geçmesi gereken süre (lostAfter36h ya da lostAfter5d; saatin sürümüne göre).",
+    "placeholders": {
+      "after": {
+        "type": "String",
+        "example": "36 saat"
+      }
+    }
+  },
+  "ownerAdd": "Sahiplik ekle",
+  "@ownerAdd": {
+    "description": "Açılış ekranında, sahip kartı boşken kartın yerindeki küçük bağlantı; sahiplik ekranını açar."
+  },
+  "ownerEmptyTitle": "Sahibi?",
+  "@ownerEmptyTitle": {
+    "description": "Başlık: sahiplik ekranı, saatte kart yokken."
+  },
+  "ownerFoundTitle": "Sahibi\nvar.",
+  "@ownerFoundTitle": {
+    "description": "Başlık: saati bulan kişinin ekranı (eşleşmemiş uygulama, saatte sahip kartı var)."
+  },
+  "ownerFieldName": "Ad soyad",
+  "@ownerFieldName": {
+    "description": "Sahiplik ekranında alan adı (isteğe bağlı)."
+  },
+  "ownerFieldMail": "E-posta",
+  "@ownerFieldMail": {
+    "description": "Sahiplik ekranında alan adı (isteğe bağlı)."
+  },
+  "ownerFieldPhone": "Telefon",
+  "@ownerFieldPhone": {
+    "description": "Sahiplik ekranında alan adı (isteğe bağlı)."
+  },
+  "ownerBody": "Saatini kaybedersen bulan kişi sana ulaşabilsin diye. Yazdıkların saatte saklanır; BLE91 uygulamasıyla saate bağlanan herkes görür. Yalnız göstermek istediklerini yaz.",
+  "@ownerBody": {
+    "description": "Sahiplik ekranının açıklaması (her zaman)."
+  },
+  "ownerClearBody": "Silmek için alanı boşalt ve saate yaz.",
+  "@ownerClearBody": {
+    "description": "Sahiplik ekranı, yalnız saatte kart varken ikinci paragraf."
+  },
+  "ownerFoundBody": "Bulduysan haber ver.",
+  "@ownerFoundBody": {
+    "description": "Saati bulan kişinin ekranındaki tek gövde (kartın altında; e-posta ve telefon düz yazı)."
+  },
+  "ownerMineAction": "Bu saat benim",
+  "@ownerMineAction": {
+    "description": "Bağlantı: saati bulan kişinin ekranında; sahibi yeni cihazdan bağlanıyorsa eşleşmeye devam eder."
+  },
+  "ownerBadChar": "Saat bu alandaki bir karakteri kabul etmez (| ya da görünmez bir denetim veya yön karakteri); onu sil.",
+  "@ownerBadChar": {
+    "description": "Sahiplik ekranında, alanın altında hata: alanda saatin reddettiği bir karakter var."
+  },
+  "ownerFaultInvalid": "Saat bir alanı kabul etmedi: geçersiz bir karakter var ya da çok uzun. Yazılmayan alanlar değişmedi.",
+  "@ownerFaultInvalid": {
+    "description": "Olmadı sayfası: saat sahip kartı alanına ERR OW dedi."
+  },
+  "ownerFaultStore": "Saatte yer yok; kart yazılamadı. Yazılmayan alanlar değişmedi.",
+  "@ownerFaultStore": {
+    "description": "Olmadı sayfası: saat sahip kartına ERR OW STORE dedi."
+  },
+  "a11yOwnerCard": "Sahiplik, {lines}. Düzenle",
+  "@a11yOwnerCard": {
+    "description": "Ekran okuyucu: açılış ekranındaki sahip kartı (dokununca sahiplik ekranı). lines: dolu satırlar, virgülle.",
+    "placeholders": {
+      "lines": {
+        "type": "String",
+        "example": "Emek Suna, emek@example.org"
+      }
+    }
+  },
+  "a11yOwnerCardOff": "Sahiplik, {lines}",
+  "@a11yOwnerCardOff": {
+    "description": "Ekran okuyucu: saat bağlı değilken açılış ekranındaki sahip kartı (salt okunur). lines: dolu satırlar, virgülle.",
+    "placeholders": {
+      "lines": {
+        "type": "String",
+        "example": "Emek Suna, emek@example.org"
+      }
+    }
+  },
+  "a11yOwnerFound": "Saatin sahibi",
+  "@a11yOwnerFound": {
+    "description": "Ekran okuyucu: saati bulan kişinin ekranındaki kartın grubu."
+  },
+  "importRow": "Dosyadan mod ekle",
+  "@importRow": {
+    "description": "Modlar listesinin en altındaki satır (saat bağlıyken): başka yazarın mod dosyasını (.romod) seçtirir."
+  },
+  "foreignModeFallback": "Mod {slot}",
+  "@foreignModeFallback": {
+    "description": "Dosyadan eklenen modun adı saatten okunamadığında (saat yazılımı dev19). Önüne uygulama \"*\" koyar. slot: saatteki yeri.",
+    "placeholders": {
+      "slot": {
+        "type": "int"
+      }
+    }
+  },
+  "modStarLegend": "* Başka yazarın modu.",
+  "@modStarLegend": {
+    "description": "Modlar listesinin altındaki tek açıklama; yalnız listede başka yazarın (uygulamayla gelen ya da dosyadan eklenen, \"*\" işaretli) modu varsa. Ekran okuyucu okumaz."
+  },
+  "a11yForeignMode": "Dosyadan eklenen mod: {name}",
+  "@a11yForeignMode": {
+    "description": "Ekran okuyucu: dosyadan eklenen modun adı (ekranda \"*dE\"). name: saatteki adı.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "valueNoAuthor": "--",
+  "@valueNoAuthor": {
+    "description": "Yazar satırının değeri: yazarın adı bilinmiyor (Faz 4: ad gösterilmez)."
+  },
+  "authorKnown": "Bu yazarın modunu daha önce kurdun.",
+  "@authorKnown": {
+    "description": "Denetim sayfası: bu yazarın modu bu cihazdan daha önce kuruldu."
+  },
+  "authorNew": "Yeni yazar. Parmak izini yazarın yayımladığıyla karşılaştır.",
+  "@authorNew": {
+    "description": "Denetim sayfası: yazar bu cihazda ilk kez görülüyor."
+  },
+  "authorChanged": "Dikkat: bu modun yazarı değişmiş.",
+  "@authorChanged": {
+    "description": "Denetim sayfası: saatteki ya da daha önce kurulan aynı modun yazarı başka."
+  },
+  "authorNameChanged": "Bu yazarın adı değişmiş: {oldName} yerine {newName}.",
+  "@authorNameChanged": {
+    "description": "Denetim sayfası (bilgi): yazarın anahtarı tanıdık ama dosyadaki yazar adı hafızadakinden farklı. oldName: hafızadaki ad, newName: dosyadaki ad (yazarın kendi yazdığı, çevrilmez).",
+    "placeholders": {
+      "oldName": {
+        "type": "String"
+      },
+      "newName": {
+        "type": "String"
+      }
+    }
+  },
+  "authorNameTaken": "Dikkat: {name} adıyla daha önce başka bir parmak izi kurdun.",
+  "@authorNameTaken": {
+    "description": "Denetim sayfası (uyarı): yazarın anahtarı yeni ama adı (ya da benzeri) hafızada başka bir anahtarla. name: hafızadaki ad (yazarın kendi yazdığı, çevrilmez).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importReservedName": "Bu dosya BLE91 adını kullanıyor; kurulmaz.",
+  "@importReservedName": {
+    "description": "Kabul edilmez sayfası: başka yazarın dosyasında yazar adı BLE91 ya da ona benzer; kurulum başlamaz."
+  },
+  "importUpdateNote": "Saattekinin yeni sürümü; ayarları korunur.",
+  "@importUpdateNote": {
+    "description": "Denetim sayfası: dosya saatteki modun yeni sürümü."
+  },
+  "importWatchFpLabel": "Saatte göreceğin parmak izi",
+  "@importWatchFpLabel": {
+    "description": "Denetim sayfası: altında saatin göstereceği 12 karakterlik parmak izi."
+  },
+  "importFullFpLabel": "Tam parmak izi",
+  "@importFullFpLabel": {
+    "description": "Denetim sayfası: altında 64 onaltılık haneli tam parmak izi."
+  },
+  "rowSize": "Boyutu",
+  "@rowSize": {
+    "description": "Denetim sayfasında satır adı: modun boyutu."
+  },
+  "valueKilobytes": "{value} KB",
+  "@valueKilobytes": {
+    "description": "Boyut değeri. value: kilobayt, dile göre biçimlenmiş sayı.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "importRejectTitle": "Kabul\nedilmez.",
+  "@importRejectTitle": {
+    "description": "Başlık: dosya kurulamaz (bozuk, uyumsuz ya da saatteki bir modla çakışıyor)."
+  },
+  "importBadFile": "Bu bir mod dosyası değil.",
+  "@importBadFile": {
+    "description": "Neden: seçilen dosya mod dosyası değil."
+  },
+  "importBadDamaged": "Dosya bozuk ya da değiştirilmiş.",
+  "@importBadDamaged": {
+    "description": "Neden: dosyanın imzası, özeti ya da başlığı tutmuyor."
+  },
+  "importBadSize": "Dosya bozuk ya da saate sığmayacak kadar büyük.",
+  "@importBadSize": {
+    "description": "Neden: dosyanın boyutu tutmuyor ya da saate sığmaz."
+  },
+  "importBadApi": "Bu mod, saatteki yazılım sürümüyle uyumlu değil.",
+  "@importBadApi": {
+    "description": "Neden: mod saatin yazılım sürümü için yazılmamış."
+  },
+  "importBadKey": "Dosyanın yazar bilgisi geçersiz.",
+  "@importBadKey": {
+    "description": "Neden: dosyadaki yazar anahtarı geçersiz."
+  },
+  "importBadUid": "Bu dosya BLE91’in kendi modlarından birinin kimlik numarasını kullanıyor; güvenlik için kurulmaz.",
+  "@importBadUid": {
+    "description": "Neden: dosyanın mod numarası BLE91’in kendi modlarına ayrılmış."
+  },
+  "importSameIdOther": "Saatte aynı numarayı kullanan başka bir mod var. Önce onu kaldır.",
+  "@importSameIdOther": {
+    "description": "Neden: saatte aynı numarayı kullanan başka yazarın modu var."
+  },
+  "importListBroken": "Saatteki mod listesi bozuk görünüyor; güvenlik için kurulmaz. Bağlantıyı yenileyip yeniden dene.",
+  "@importListBroken": {
+    "description": "Neden: saatteki mod listesi tutarsız; güvenlik için kurulmaz."
+  },
+  "importSameVersion": "Saatte bu sürüm zaten kurulu.",
+  "@importSameVersion": {
+    "description": "Neden: saatte bu sürüm zaten kurulu."
+  },
+  "importOldFw": "Önce saat yazılımını güncelle.",
+  "@importOldFw": {
+    "description": "Saat yazılımı dosyadan mod eklemeyi bilmiyor (dev18 öncesi). Dosya seçici açılmadan gösterilir."
+  },
+  "importRefused": "Saat bu modu kabul etmedi. Saattekiler değişmedi.",
+  "@importRefused": {
+    "description": "Neden: saat modu başka bir nedenle reddetti."
+  },
+  "actionPickOtherFile": "Başka dosya seç",
+  "@actionPickOtherFile": {
+    "description": "Kurulamayan dosyadan sonra düğme: dosya seçiciyi yeniden açar."
+  },
+  "importWaitTitle": "Saatte\nonayla.",
+  "@importWaitTitle": {
+    "description": "Başlık: saat parmak izini gösteriyor, kullanıcının saatte onaylaması bekleniyor."
+  },
+  "importWaitBody": "Saatte parmak izini karşılaştır. Aynıysa A’ya bas, değilse L’ye bas.",
+  "@importWaitBody": {
+    "description": "Onay beklerken: A kurar, L vazgeçer. Saatin tuş adları (A, L) çevrilmez."
+  },
+  "valueSecondsLeft": "{seconds} sn",
+  "@valueSecondsLeft": {
+    "description": "Onay beklerken kalan süre (kısa). seconds: saniye.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "a11yTimeLeft": "Kalan süre: {seconds} saniye",
+  "@a11yTimeLeft": {
+    "description": "Ekran okuyucu: onay için kalan süre. seconds: saniye.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "importNotInstalledTitle": "Kurulmadı.",
+  "@importNotInstalledTitle": {
+    "description": "Başlık: mod kurulmadı (saatte L, süre doldu ya da saat reddetti)."
+  },
+  "importCancelled": "Saatte L’ye bastın ya da süre doldu. Saattekiler değişmedi.",
+  "@importCancelled": {
+    "description": "Saatte L’ye basıldı ya da 30 saniye doldu."
+  },
+  "importBusyTitle": "Saat\nmeşgul.",
+  "@importBusyTitle": {
+    "description": "Başlık: saat şu an yeni mod kabul etmiyor."
+  },
+  "importBusy": "Saatte L'ye bastığın için saat 1 dakika yeni mod kabul etmez. Bir dakika sonra yeniden dene.",
+  "@importBusy": {
+    "description": "Saat meşgul, kalan süre bilinmiyor (eski saat): L ile iptalden sonra 1 dakika."
+  },
+  "importBusySeconds": "Saatte L'ye bastığın için saat 1 dakika yeni mod kabul etmez. Yaklaşık {seconds} sn sonra yeniden dene.",
+  "@importBusySeconds": {
+    "description": "Saat meşgul: L ile iptalden sonra kalan süre. seconds: saniye (1-60).",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "importBusyWaiting": "Saatte başka bir mod onay bekliyor ya da kuruluyor. O bitince yeniden dene.",
+  "@importBusyWaiting": {
+    "description": "Saat meşgul: saatte ya da bu uygulamada başka bir kurulum sürüyor."
+  },
+  "importLostTitle": "Bağlantı\nkoptu.",
+  "@importLostTitle": {
+    "description": "Başlık: kurulum sırasında bağlantı koptu."
+  },
+  "importLostBody": "Saatte A’ya basarsan mod yine kurulur. Basmazsan kurulmaz. Sonucu Modlar’da gör.",
+  "@importLostBody": {
+    "description": "Bağlantı koptuktan sonra: saatte A’ya basılırsa kurulum yine olur."
+  },
+  "importLostEarlyBody": "Mod kurulmadı. Yeniden bağlanınca tekrar dene.",
+  "@importLostEarlyBody": {
+    "description": "Bağlantı, saat onay ekranını göstermeden koptu (dosya giderken): mod kurulmadı."
+  },
+  "importUpdated": "Yeni sürüm kuruldu.",
+  "@importUpdated": {
+    "description": "Güncelleme bitince modun sayfasının üstündeki onay satırı."
+  },
+  "importUnplaced": "Mod kuruldu ama menüye girmedi; şimdilik kapalı. Yeri’nden bir menü seç.",
+  "@importUnplaced": {
+    "description": "Mod kuruldu ama seçilen menüye konamadı; kapalı."
+  },
+  "foreignBody": "Uygulamada ayarı yok.",
+  "@foreignBody": {
+    "description": "Dosyadan eklenen modun sayfası: uygulamada ayar sayfası yok."
+  },
+  "rowFingerprint": "Parmak izi",
+  "@rowFingerprint": {
+    "description": "Dosyadan eklenen modun sayfasında satır adı: yazarın parmak izi (12 karakter)."
+  },
+  "foreignNoInfo19": "Adı ve parmak izi, saat yazılımı güncellenince görünür.",
+  "@foreignNoInfo19": {
+    "description": "Dosyadan eklenen modun sayfası, saat yazılımı dev19: ad ve parmak izi saatten okunamıyor."
+  },
+  "removeForeignBody": "Mod saatten silinir. Yeniden kurmak için dosyası gerekir.",
+  "@removeForeignBody": {
+    "description": "Dosyadan eklenen modu saatten kaldırma onayı: dosya telefonda saklanmaz."
+  },
+  "importOlder": "Saatte bu modun daha yeni bir sürümü kurulu.",
+  "@importOlder": {
+    "description": "Neden: saatte bu modun daha yeni bir sürümü var (dosya eski)."
+  },
+  "modSummaryClock": "Gün, tarih ve saati saniyesiyle gösterir. Telefona bağlandığında saat kendiliğinden düzelir.",
+  "@modSummaryClock": {
+    "description": "Modlar'da modun sayfası, başlığın hemen altında: Saat (saat yüzü) modunun kısa özeti (ne işe yarar), 1-2 cümle, en çok ~140 karakter."
+  },
+  "modSummaryAlarm": "Uygulamadan altı alarma kadar kurarsın; günleri, ritmi ve ertelemesi ayrı. Saat başı çan da buradan açılır.",
+  "@modSummaryAlarm": {
+    "description": "Modlar'da modun sayfası, başlığın hemen altında: AL (alarm) modunun kısa özeti (ne işe yarar), 1-2 cümle, en çok ~140 karakter."
+  },
+  "modSummaryCountdown": "Kronometreyle süre ve tur tutarsın. Geri sayım, süre bitince öter ve ışığı yakar. İkisi başka yüzdeyken de sürer.",
+  "@modSummaryCountdown": {
+    "description": "Modlar'da modun sayfası, başlığın hemen altında: ST (geri sayım ve kronometre) modunun kısa özeti (ne işe yarar), 1-2 cümle, en çok ~140 karakter."
+  },
+  "modSummarySleep": "Pilin kaç gün kaldığını ve gerilimini gösterir. Pil tasarrufu için ekran uykusu buradan ayarlanır. L'ye uzun basınca yeni telefon ya da bilgisayar eşleşmeye açılır (bL OPEn).",
+  "@modSummarySleep": {
+    "description": "Modlar'da modun sayfası, başlığın hemen altında: 00 (ekran uykusu) modunun kısa özeti (ne işe yarar), 1-2 cümle, en çok ~200 karakter."
+  },
+  "modSummaryLost": "Saat 36 saat telefonuna ya da bilgisayarına bağlanamazsa yazdığın numarayı gösterir; bulan kişi seni arayabilir.",
+  "@modSummaryLost": {
+    "description": "Modlar'da modun sayfası, başlığın hemen altında: WA (kayıp ekranı) modunun kısa özeti (ne işe yarar), 1-2 cümle, en çok ~140 karakter."
+  },
+  "modSummaryFind": "A'ya basınca telefonun çalar, Mac'te ise Mac kilitlenir. Telefonu geride bırakırsan saat öter; bu uyarıyı L uzun açar.",
+  "@modSummaryFind": {
+    "description": "Modlar'da modun sayfası, başlığın hemen altında: PL (telefon - laptop) modunun kısa özeti (ne işe yarar), 1-2 cümle, en çok ~140 karakter."
+  },
+  "modSummary2fa": "2FA kodlarını saat kendisi üretir ve gösterir, en çok 6 hesap. Gizli anahtar yalnız saatte durur; telefon gerekmez.",
+  "@modSummary2fa": {
+    "description": "Modlar'da modun sayfası, başlığın hemen altında: 2F (2FA kodları) modunun kısa özeti (ne işe yarar), 1-2 cümle, en çok ~140 karakter."
+  },
+  "modSummaryHttp": "Bir tuşa basınca bağlı telefon ya da Mac bir web adresine istek gönderir, örneğin ışık yakar. Cevap saatte görünür.",
+  "@modSummaryHttp": {
+    "description": "Modlar'da modun sayfası, başlığın hemen altında: Ht (telefondan istek) modunun kısa özeti (ne işe yarar), 1-2 cümle, en çok ~140 karakter."
+  },
+  "modSummaryHa": "Saatin tuşları ışıkları ve cihazları doğrudan Bluetooth'la yönetir; şifreli sinyali Home Assistant ya da bir alıcı alır. Telefon gerekmez.",
+  "@modSummaryHa": {
+    "description": "Modlar'da modun sayfası, başlığın hemen altında: HA (Home Assistant) modunun kısa özeti (ne işe yarar), 1-2 cümle, en çok ~140 karakter."
+  },
+  "modSummaryBall": "Soruyu içinden sor, A'ya bas: saat beş cevaptan birini rastgele gösterir. Karar veremediğin anlar için bir oyun.",
+  "@modSummaryBall": {
+    "description": "Modlar'da modun sayfası, başlığın hemen altında: 8 (karar topu) modunun kısa özeti (ne işe yarar), 1-2 cümle, en çok ~140 karakter."
+  },
+  "modNoAbout": "Yazar bu mod için açıklama eklememiş.",
+  "@modNoAbout": {
+    "description": "Başka yazarın modunun sayfasında ve denetim sayfasında, başlığın altında: yazar manifestte açıklama (about) yazmamış."
+  },
+  "rowAuthorName": "Yazar adı",
+  "@rowAuthorName": {
+    "description": "Başka yazarın modunun sayfasında ve denetim sayfasında satır adı: yazarın kendi yazdığı adı (bilinmiyorsa değer \"--\")."
+  },
+  "rowGithubName": "GitHub adı",
+  "@rowGithubName": {
+    "description": "Başka yazarın modunun sayfasında ve denetim sayfasında satır adı: yazarın GitHub adı (düz yazı, bağlantı değil)."
+  },
+  "rowModVersion": "Sürüm",
+  "@rowModVersion": {
+    "description": "Başka yazarın modunun sayfasında ve denetim sayfasında satır adı: modun yazarın yazdığı sürümü."
+  },
+  "authorNameNote": "Ad yazarın kendi yazdığıdır; doğrulanmaz. Güvenilir olan parmak izidir.",
+  "@authorNameNote": {
+    "description": "Denetim sayfası, satırların altında: yazar adı doğrulanmaz, güvenilen parmak izidir."
+  },
+  "authorGithubNote": "Tam parmak izini yazarın GitHub sayfasındakiyle karşılaştır.",
+  "@authorGithubNote": {
+    "description": "Denetim sayfası, satırların altında (yalnız GitHub adı varsa): tam parmak izini yazarın GitHub sayfasındakiyle karşılaştır. Uygulama ağa çıkmaz."
+  },
+  "authorNameChangedTaken": "Dikkat: bu yazar adını {oldName} yerine {newName} yapmış. Bu adla daha önce başka bir parmak izi kurdun.",
+  "@authorNameChangedTaken": {
+    "description": "Denetim sayfası (uyarı): yazarın anahtarı tanıdık, dosyadaki yazar adı hafızadakinden farklı ve bu yeni ad (ya da benzeri) hafızada başka bir anahtarla. oldName: bu anahtarın hafızadaki adı, newName: dosyadaki ad (yazarın kendi yazdığı, çevrilmez).",
+    "placeholders": {
+      "oldName": {
+        "type": "String"
+      },
+      "newName": {
+        "type": "String"
+      }
+    }
+  },
+  "importManifestIgnored": "Dosyadaki mod bilgisi okunamadı, yok sayıldı. Mod yine de kurulabilir.",
+  "@importManifestIgnored": {
+    "description": "Denetim sayfası: dosyadaki mod bilgisi (manifest) geçersiz; yok sayılır, ad saatteki kısaltmaya döner, kurulum serbest."
+  },
+  "rowSource": "Geldiği yer",
+  "@rowSource": {
+    "description": "Başka yazarın modunun sayfasında satır adı: mod nereden geldi (dosya ya da BLE91 güncellemesi)."
+  },
+  "valueSourceFile": "Dosya",
+  "@valueSourceFile": {
+    "description": "Geldiği yer satırının değeri: mod kullanıcının seçtiği dosyadan eklendi."
+  },
+  "valueSourceBundled": "BLE91 güncellemesi",
+  "@valueSourceBundled": {
+    "description": "Geldiği yer satırının değeri: mod BLE91 uygulama güncellemesiyle, yazarın kendi imzasıyla geldi."
+  },
+  "rowNewerVersion": "Yeni sürümü var",
+  "@rowNewerVersion": {
+    "description": "Uygulamayla gelen modun sayfasında satır: uygulama güncellemesi saattekinden yeni bir sürüm getirdi; değer sürüm, dokununca yüklenir ve saatte onaylanır."
+  },
+  "modKeysTitle": "Saatte ne yapar",
+  "@modKeysTitle": {
+    "description": "Başka yazarın modunun sayfasında grup başlığı: altında yazarın yazdığı tuş satırları (A, L, A uzun, L uzun)."
+  },
+  "a11yBundledMode": "Uygulamayla gelen mod: {name}",
+  "@a11yBundledMode": {
+    "description": "Ekran okuyucu: uygulamayla gelen (paket) modun adı (ekranda \"*Garaj\"). name: modun adı (yazarın kendi yazdığı, çevrilmez).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "foreignSettingsRow": "Ayarları",
+  "@foreignSettingsRow": {
+    "description": "Başka yazarın modunun sayfasında Yer satırının hemen altındaki satır: ayar sayfasını açar. Görev 8.7b'den beri uygulamada yok (ayarlar modun ilk sayfasında); taslağın i8mod ekranı için duruyor."
+  },
+  "foreignSettingsTitle": "Ayarlar.",
+  "@foreignSettingsTitle": {
+    "description": "Başka yazarın modunun ayar sayfasının başlığı. Görev 8.7b'den beri uygulamada yok (ilk sayfanın başlığı modun adı); taslağın i8ayar ekranları için duruyor."
+  },
+  "foreignSettingsNote": "Bu ayarlar saatte açık durur ve yalnız bu moda gider.",
+  "@foreignSettingsNote": {
+    "description": "Ayar sayfasında satırların altındaki sabit cümle: değerler saatte şifresiz saklanır ve yalnız bu modun okuyabildiği yerdedir."
+  },
+  "foreignSettingsBusy": "Saat şu an yazmıyor; birazdan yeniden denenecek.",
+  "@foreignSettingsBusy": {
+    "description": "Ayar sayfasında üstteki paragraf: saat yazmayı şimdilik reddetti (ERR YS BUSY); değişiklik uygulamada bekler, sonra bir kez daha denenir. Satırlar durur."
+  },
+  "foreignSettingsFull": "Saatte bu modun yeri dolu; ayar yazılamadı.",
+  "@foreignSettingsFull": {
+    "description": "Ayar sayfasında üstteki paragraf: saatte bu modun ayar yeri dolu (ERR YS FULL); değişiklik yazılmadı, satırlar saatteki değere döner."
+  },
+  "foreignSettingsOld": "Ayarlar için önce saat yazılımını güncelle.",
+  "@foreignSettingsOld": {
+    "description": "Ayarı olan modun ilk sayfası, saat yazılımı 0.2.0-dev21'den eskiyken: üstte yalnız bu cümle; ayar satırları ve not yok, Yeri ve Mod hakkında kalır."
+  },
+  "modAboutRow": "Mod hakkında",
+  "@modAboutRow": {
+    "description": "Ayarı olan, saatte kurulu başka yazar modunun ilk sayfasında (Yeri, ayarlar, not) en alttaki satır: modun sayfasını açar (açıklama, yazar, parmak izi, tuşlar, Saatten kaldır)."
+  },
+  "importSendTitle": "Saate\ngönderiliyor",
+  "@importSendTitle": {
+    "description": "Dosyadan mod eklerken ya da paket modu kurarken, mod saate gönderilirken sayfanın başlığı (ilerleme çubuğuyla). Saatte onay beklenirken importWaitTitle. Saat yazılımı güncellemesinin başlığı updateRunTitle, ayrı."
+  },
+  "importSendBody": "Henüz kurulmadı; saatte onaylayınca kurulur.",
+  "@importSendBody": {
+    "description": "importSendTitle'ın altındaki paragraf (yalnız eski saat, çekirdek dev21 ve öncesi: önce gönderim, sonra onay): mod saate gönderiliyor ama henüz kurulmadı; saatte A ile onaylanınca kurulur."
+  },
+  "importSendBodyApproved": "Saatte onayladın. Gönderim bitince mod kurulur.",
+  "@importSendBodyApproved": {
+    "description": "importSendTitle'ın altındaki paragraf (çekirdek dev22 ve sonrası: önce saatte onay, sonra gönderim): kullanıcı saatte A'ya bastı, veri şimdi gidiyor; gönderim bitince mod kurulur."
+  },
+  "importLostSentBody": "Gönderim bitmişti; mod kurulmuş olabilir. Sonucu Modlar’da gör.",
+  "@importLostSentBody": {
+    "description": "importLostTitle'ın altındaki paragraf (çekirdek dev22): saatte A'ya basılmıştı ve veri bitmişti, sonra bağlantı koptu ya da saatin cevabı gelmedi; saat modu kurmuş olabilir."
+  },
+  "rowWatchLight": "Saatin ışığı",
+  "@rowWatchLight": {
+    "description": "Ayarlar listesinde satır (dil satırının altında): saatin L ışığının süresi ve rengi; dokununca Saatin ışığı sayfası açılır. Çekirdek dev22 ve sonrası."
+  },
+  "lightTitle": "Işık.",
+  "@lightTitle": {
+    "description": "Saatin ışığı sayfasının başlığı."
+  },
+  "lightBody": "L’ye basınca saatin ışığı bu sürede ve bu renkte yanar. Sürekli yanması için M basılıyken L’ye bas; aynı hareket söndürür.",
+  "@lightBody": {
+    "description": "Saatin ışığı sayfasının paragrafı: L’ye basınca ışık seçilen sürede ve renkte yanar (geri sayım bitişi ve modların ışığı da bu rengi kullanır). Saatin tuş adı (L) çevrilmez."
+  },
+  "rowLightDuration": "Süre",
+  "@rowLightDuration": {
+    "description": "Saatin ışığı sayfasında süre seçimi (1, 2, 3, 5 sn; değerler valueSecondsLeft ile)."
+  },
+  "rowLightColor": "Renk",
+  "@rowLightColor": {
+    "description": "Saatin ışığı sayfasında renk grubunun başlığı; altında yedi renk satırı (color*)."
+  },
+  "valueLight": "{seconds} sn, {color}",
+  "@valueLight": {
+    "description": "Ayarlar listesindeki Saatin ışığı satırının değeri: süre ve renk. seconds: saniye (1, 2, 3, 5); color: renk adı (colorGreen … colorWhite).",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      },
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "lightOld": "Işık ayarı için önce saat yazılımını güncelle.",
+  "@lightOld": {
+    "description": "Saat yazılımı dev22'den eskiyse Saatin ışığı sayfasındaki tek cümle: ışık ayarı için önce saat yazılımı güncellenmeli."
+  },
+  "colorGreen": "Yeşil",
+  "@colorGreen": {
+    "description": "Saatin ışığı rengi: yeşil (sıra 0)."
+  },
+  "colorBlue": "Mavi",
+  "@colorBlue": {
+    "description": "Saatin ışığı rengi: mavi (sıra 1)."
+  },
+  "colorRed": "Kırmızı",
+  "@colorRed": {
+    "description": "Saatin ışığı rengi: kırmızı (sıra 2)."
+  },
+  "colorYellow": "Sarı",
+  "@colorYellow": {
+    "description": "Saatin ışığı rengi: sarı (sıra 3; kırmızı ve yeşil birlikte)."
+  },
+  "colorCyan": "Turkuaz",
+  "@colorCyan": {
+    "description": "Saatin ışığı rengi: turkuaz (sıra 4; yeşil ve mavi birlikte)."
+  },
+  "colorPurple": "Mor",
+  "@colorPurple": {
+    "description": "Saatin ışığı rengi: mor (sıra 5; kırmızı ve mavi birlikte)."
+  },
+  "colorWhite": "Beyaz",
+  "@colorWhite": {
+    "description": "Saatin ışığı rengi: beyaz (sıra 6; üç renk birlikte). Varsayılan: bugünkü saatin L ışığı."
+  },
+  "valueAppUpdate": "uygulama {version}",
+  "@valueAppUpdate": {
+    "description": "Satır değeri: uygulamanın yeni sürümü.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "actionUpdateApp": "Uygulamayı güncelle",
+  "@actionUpdateApp": {
+    "description": "Düğme: uygulamanın yeni sürümü sayfasını açar."
+  },
+  "statusChecking": "Kontrol ediliyor",
+  "@statusChecking": {
+    "description": "Düğme, beklerken: GitHub'daki son yayına bakılıyor."
+  },
+  "appCheckFail": "Yeni sürüm bilgisi alınamadı. İnternet bağlantına bak.",
+  "@appCheckFail": {
+    "description": "Sürümler sayfasında tek cümle: yayın bilgisi okunamadı."
+  },
+  "appUpdateBody": "Yeni uygulama GitHub'dan iner ({size} MB) ve kurulmadan önce doğrulanır. Yeni saat yazılımı varsa onun içindedir.",
+  "@appUpdateBody": {
+    "description": "Android: yeni sürüm sayfası.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdateMacBody": "Yeni sürümü indirme sayfasından indir, uygulamadan çık ve eskisinin yerine koy. Ayarların korunur.",
+  "@appUpdateMacBody": {
+    "description": "Mac: yeni sürüm sayfası."
+  },
+  "appUpdateIosBody": "iPhone sürümü bilgisayardan kurulur. Kaynak kodu bilgisayarda güncelle ve uygulamayı yeniden kur.",
+  "@appUpdateIosBody": {
+    "description": "iPhone: yeni sürüm sayfası; düğme yok."
+  },
+  "actionDownload": "İndir",
+  "@actionDownload": {
+    "description": "Düğme."
+  },
+  "actionOpenDownloads": "İndirme sayfasını aç",
+  "@actionOpenDownloads": {
+    "description": "Düğme (Mac): yayın sayfasını tarayıcıda açar."
+  },
+  "appDownTitle": "İndiriliyor",
+  "@appDownTitle": {
+    "description": "Başlık: yeni uygulama iniyor."
+  },
+  "appDownBody": "Bitene kadar uygulama açık kalsın.",
+  "@appDownBody": {
+    "description": "İndirme sayfası."
+  },
+  "appInstTitle": "İndirildi.",
+  "@appInstTitle": {
+    "description": "Başlık: yeni uygulama indi ve doğrulandı."
+  },
+  "appInstBody": "Android onayını ister. İlk seferde BLE91'in uygulama kurmasına izin vermen gerekir. Kurulumda uygulama kapanır. Kendiliğinden açılmazsa sen aç. Ayarların korunur.",
+  "@appInstBody": {
+    "description": "Android'in kurulum onayından önce."
+  },
+  "actionInstallApp": "Uygulamayı kur",
+  "@actionInstallApp": {
+    "description": "Düğme: Android'in kurulum onayını açar."
+  },
+  "appFailNet": "İndirme bitmedi. İnternet bağlantına bak ve yeniden dene.",
+  "@appFailNet": {
+    "description": "Uygulama güncellemesi: indirme bitmedi."
+  },
+  "appFailFile": "İndirilen dosya doğrulanamadı ve silindi. Hiçbir şey kurulmadı.",
+  "@appFailFile": {
+    "description": "Uygulama güncellemesi: dosya doğrulanamadı."
+  },
+  "appFailSpace": "Telefonda yeterli yer yok. Yer aç ve yeniden dene.",
+  "@appFailSpace": {
+    "description": "Uygulama güncellemesi: telefonda yer yok."
+  },
+  "appFailInstall": "Android bu dosyayı kurmadı. Uygulaman değişmedi.",
+  "@appFailInstall": {
+    "description": "Uygulama güncellemesi: Android kurmadı."
+  }
+}

@@ -1,0 +1,8 @@
+# Metinlerin tek kaynağı: lib/l10n/app_tr.arb (şablon) ve öbür diller.
+arb-dir: lib/l10n
+template-arb-file: app_tr.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false
+# Bir dilde eksik kalan anahtarlar bu dosyaya yazılır; boş olmalıdır.
+untranslated-messages-file: build/l10n-eksik.json

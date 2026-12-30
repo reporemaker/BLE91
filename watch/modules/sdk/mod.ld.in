@@ -1,0 +1,24 @@
+/* Modül bağlayıcı betiği şablonu: build.py @…@ yerlerini kimliğe göre doldurur. Başlık core/modapi.h ModHeader. */
+ENTRY(mod_main)
+MEMORY
+{
+  FLASH (rx) : ORIGIN = @SLOT@, LENGTH = 16K
+  RAM  (rwx) : ORIGIN = @RAM@, LENGTH = 1K
+}
+SECTIONS
+{
+  .header :
+  {
+    LONG(0x314D4F52)
+    BYTE(@ID@) BYTE(1) BYTE(@FLAGS@) BYTE(0)
+    LONG(0)                                   /* boyut: build.py yazar */
+    LONG(mod_main | 1)
+    LONG(LOADADDR(.data)) LONG(ADDR(.data)) LONG(SIZEOF(.data))
+    LONG(ADDR(.bss)) LONG(SIZEOF(.bss))
+    BYTE(@N0@) BYTE(@N1@) BYTE(0) BYTE(0)
+  } > FLASH
+  .text : { KEEP(*(.text.mod_main)) *(.text*) *(.rodata*) . = ALIGN(4); } > FLASH
+  .data : { . = ALIGN(4); *(.data*) . = ALIGN(4); } > RAM AT > FLASH
+  .bss (NOLOAD) : { . = ALIGN(4); *(.bss*) *(COMMON) . = ALIGN(4); } > RAM
+  /DISCARD/ : { *(.ARM.exidx*) *(.comment) *(.got*) }
+}

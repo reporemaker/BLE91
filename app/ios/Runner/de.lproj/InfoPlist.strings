@@ -1,0 +1,4 @@
+/* iOS-Berechtigungsabfragen (Deutsch) */
+"NSBluetoothAlwaysUsageDescription" = "BLE91 nutzt Bluetooth, um deine Uhr zu finden und sich mit ihr zu verbinden.";
+"NSBluetoothPeripheralUsageDescription" = "BLE91 nutzt Bluetooth, um deine Uhr zu finden und sich mit ihr zu verbinden.";
+"NSLocalNetworkUsageDescription" = "Die Tasten deiner Uhr können Anfragen an Geräte in deinem lokalen Netzwerk senden (z. B. Home Assistant).";

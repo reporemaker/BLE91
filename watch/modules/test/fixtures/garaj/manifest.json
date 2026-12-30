@@ -1,0 +1,30 @@
+{
+  "manifest": 1,
+  "uid": "0x47415241",
+  "label": "GA",
+  "slot": 9,
+  "flags": 0,
+  "name": {"en": "Garage", "tr": "Garaj", "de": "Garage"},
+  "author": "Ornek Yazar",
+  "github": "ornek-yazar",
+  "version": "1.0.0",
+  "about": {
+    "en": "Counts garage door openings. A opens or closes the door, L shows the counter.",
+    "tr": "Garaj kapısının açılışlarını sayar. A kapıyı açar ya da kapatır, L sayacı gösterir.",
+    "de": "Zählt, wie oft das Garagentor geöffnet wird. A öffnet oder schließt, L zeigt den Zähler."
+  },
+  "keys": [
+    {"key": "A", "text": {"en": "Open or close", "tr": "Aç ya da kapat", "de": "Öffnen/schließen"}},
+    {"key": "L", "text": {"en": "Door or counter", "tr": "Kapı ya da sayaç", "de": "Tor oder Zähler"}},
+    {"key": "A_LONG", "text": {"en": "Reset counter", "tr": "Sayacı sıfırla", "de": "Zähler auf null"}}
+  ],
+  "min_kernel": "0.9.0",
+  "settings": [
+    {"id": 1, "type": "bool", "label": {"en": "Beep on open", "tr": "Açılınca bip", "de": "Piepton"}, "default": true},
+    {"id": 2, "type": "int", "label": {"en": "Auto close", "tr": "Otomatik kapanma", "de": "Auto schließen"},
+     "min": 0, "max": 600, "step": 30, "unit": {"en": "s", "tr": "sn", "de": "s"}, "default": 120},
+    {"id": 3, "type": "choice", "label": {"en": "Display", "tr": "Ekran", "de": "Anzeige"},
+     "options": [{"en": "Door", "tr": "Kapı", "de": "Tor"}, {"en": "Counter", "tr": "Sayaç", "de": "Zähler"}],
+     "default": 0}
+  ]
+}

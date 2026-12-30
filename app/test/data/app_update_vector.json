@@ -1,0 +1,4 @@
+{
+ "public": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+ "raw": "{\n \"payload\": \"{\\\"format\\\":1,\\\"version\\\":\\\"1.2.3\\\",\\\"android\\\":{\\\"file\\\":\\\"BLE91-1.2.3.apk\\\",\\\"size\\\":1028,\\\"sha256\\\":\\\"55cf14b0da2830b4a0c792188f89ecb6d7331b8260a9af1b6fc5a65abf78adcc\\\"},\\\"mac\\\":true}\",\n \"signature\": \"7164c845b849e984849ad5213b05171cc6552527f3b951f734482933ce88dbb912b374d5c615c094f6fa801eded38d88a75557b959d8c718aaf8ab754c7d1d04\"\n}\n"
+}

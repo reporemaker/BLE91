@@ -1,0 +1,28 @@
+/* API 2 modül bağlayıcı betiği şablonu (konum bağımsız görüntü): build.py @…@ yerlerini doldurur.
+   Kurulum görüntüsü FLASH 0 / RAM 0x10000000'a bağlanır; başlıktaki adresler ORIGIN'e göre ofsettir (core/modapi.h ModHeader2).
+   Eşdeğerlik testi aynı şablonu gerçek yuva adresleriyle de kullanır; başlık ofsetleri yine ofset kalır. */
+ENTRY(mod_main)
+MEMORY
+{
+  FLASH (rx) : ORIGIN = @SLOT@, LENGTH = 16K
+  RAM  (rwx) : ORIGIN = @RAM@, LENGTH = 1K
+}
+SECTIONS
+{
+  .header :
+  {
+    LONG(0x314D4F52)
+    BYTE(@ID@) BYTE(2) BYTE(@FLAGS@) BYTE(0)
+    LONG(0)                                   /* boyut: build.py yazar */
+    LONG((mod_main - ORIGIN(FLASH)) | 1)
+    LONG(LOADADDR(.data) - ORIGIN(FLASH)) LONG(ADDR(.data) - ORIGIN(RAM)) LONG(SIZEOF(.data))
+    LONG(ADDR(.bss) - ORIGIN(RAM)) LONG(SIZEOF(.bss))
+    BYTE(@N0@) BYTE(@N1@) BYTE(0) BYTE(0)
+    LONG(0)                                   /* reloc_off: build.py yazar */
+    LONG(@UID@)
+  } > FLASH
+  .text : { KEEP(*(.text.mod_main)) *(.text*) *(.rodata*) . = ALIGN(4); } > FLASH
+  .data : { . = ALIGN(4); *(.data*) . = ALIGN(4); } > RAM AT > FLASH
+  .bss (NOLOAD) : { . = ALIGN(4); *(.bss*) *(COMMON) . = ALIGN(4); } > RAM
+  /DISCARD/ : { *(.ARM.exidx*) *(.comment) *(.got*) }
+}

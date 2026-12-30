@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLE91: saatteki yazılar</title>
+<style>
+  @font-face { font-family: "Overpass"; font-weight: 100 900; font-display: swap; src: url("fonts/overpass-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Overpass"; font-weight: 100 900; font-display: swap; src: url("fonts/overpass-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  :root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --desk: #e6e7ea; --desk-ink: #15171c; --desk-line: #cfd2d8; --zoom: 0.8;
+    --lcd: #c4cdb5; --ghost: #a7b297; --ink: #141a15; }
+  @media (prefers-color-scheme: dark) { :root { --desk: #0c0d10; --desk-ink: #eceef2; --desk-line: #2a2d34; } }
+  * { box-sizing: border-box; }
+  html { -webkit-tap-highlight-color: transparent; }
+  body { margin: 0 0 60px; background: var(--desk); color: var(--desk-ink); font: 400 17px/1.4 "Overpass", "Helvetica Neue", Arial, sans-serif; }
+  button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  ::selection { background: var(--desk-ink); color: var(--desk); }
+
+  /* ── pano: yalnız bu taslakta görünür, uygulamada yok */
+  header { max-width: 1500px; margin: 0 auto; padding: 24px 24px 0; }
+  header h1 { margin: 0 0 6px; font-size: 22px; font-weight: 800; }
+  header p { margin: 0 0 6px; max-width: 76ch; }
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 12px; }
+  .ctl span { display: inline-flex; align-items: center; gap: 5px; }
+  .ctl button { min-height: 36px; padding: 2px 12px 0; border: 1.5px solid var(--desk-ink); border-radius: 3px; background: none; font-size: 15px; font-weight: 700; }
+  .ctl button[aria-pressed="true"] { background: var(--desk-ink); color: var(--desk); }
+  .group { max-width: 1500px; margin: 0 auto; padding: 30px 24px 0; }
+  .group > h2 { margin: 0 0 4px; font-size: 19px; font-weight: 800; }
+  .group > p { margin: 0 0 14px; max-width: 76ch; }
+
+  /* camın parça haritası */
+  .glass { display: flex; flex-wrap: wrap; gap: 22px 34px; align-items: flex-start; }
+  .glassbox { flex: 1 1 620px; max-width: 860px; }
+  .glassbox svg { display: block; width: 100%; height: auto; border-radius: 14px; background: var(--lcd); }
+  #info { min-height: 56px; margin: 10px 0 0; font-size: 16px; font-variant-numeric: tabular-nums; }
+  #info b { font-weight: 800; }
+  table { flex: 1 1 420px; max-width: 620px; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 10px 6px 0; border-bottom: 1.5px solid var(--desk-line); text-align: left; vertical-align: top; }
+  th { font-weight: 800; border-bottom-color: var(--desk-ink); }
+  td.n { font-weight: 800; text-align: right; padding-right: 14px; }
+  tbody tr { cursor: default; } tbody tr.hl td { background: color-mix(in srgb, var(--desk-ink) 9%, transparent); }
+  .map .sh { fill: var(--ghost); } .map .el.on .sh, .map .el.hl .sh { fill: var(--ink); }
+  .map .el { outline: none; cursor: default; } .map .el:focus-visible .sh { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 3 2; }
+  .map .num { fill: var(--ink); font: 700 14px "Overpass", sans-serif; text-anchor: middle; }
+  .map .ind { fill: var(--ghost); } .map .ind.hl { fill: var(--ink); }
+  
+  .phones { display: flex; flex-wrap: wrap; gap: 28px 24px; }
+  figure { margin: 0; width: calc(410px * var(--zoom)); display: flex; flex-direction: column; }      /* açıklama uzun olsa da kutu telefon genişliğinde kalır; telefonlar sırada hizalı */
+  figure > figcaption { flex: 1; }
+  figcaption { margin-bottom: 8px; font-size: 15px; font-weight: 600; max-width: calc(410px * var(--zoom)); }
+
+  /* ── telefon: uygulama.html ile aynı kabuk ve aynı renkler */
+  .phone { width: 410px; height: 864px; zoom: var(--zoom); border-radius: 58px; background: #050506; padding: 10px; box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6); }
+  .screen { position: relative; width: 390px; height: 844px; border-radius: 48px; overflow: hidden; display: flex; flex-direction: column;
+    --lcd: #c4cdb5; --ghost: #a7b297; --ink: #141a15; background: var(--lcd); color: var(--ink); }
+  .dark .screen, .dark .glassbox { --lcd: #141a15; --ghost: #2c352d; --ink: #c4cdb5; color-scheme: dark; }
+  .screen ::selection { background: var(--ink); color: var(--lcd); }
+  .island { position: absolute; top: 12px; left: 50%; width: 112px; height: 32px; margin-left: -56px; border-radius: 16px; background: #050506; z-index: 3; }
+  .status { height: 54px; flex: none; display: flex; align-items: flex-end; padding: 0 34px 9px; font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .home { position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: currentColor; opacity: 0.85; }
+  .say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .nav { flex: none; height: 56px; margin-top: 8px; padding: 0 26px; display: flex; justify-content: space-between; align-items: center; }
+  .back { height: 48px; padding: 0 14px 0 0; border: 0; background: none; color: var(--ink); font-size: 19px; font-weight: 800; letter-spacing: -0.01em;
+    display: inline-flex; align-items: center; gap: 13px; }
+  .back .key { width: 44px; height: 44px; border-radius: 3px; background: var(--ink); display: grid; place-items: center; }
+  .back .key::before { content: ''; width: 12px; height: 12px; margin-left: 6px; border-left: 3.5px solid var(--lcd); border-bottom: 3.5px solid var(--lcd); transform: rotate(45deg); }
+  .back:disabled { cursor: default; } .back:disabled .key { background: var(--ghost); } .back:disabled .key::before { border-color: var(--ink); }
+  .back .lbl { position: relative; top: 2px; }
+  .back:active:not(:disabled) .key { background: var(--lcd); outline: 3px solid var(--ink); outline-offset: -3px; } .back:active:not(:disabled) .key::before { border-color: var(--ink); }
+  .back:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .inv { background: var(--ink); color: var(--lcd); font-weight: 800; letter-spacing: 0.04em; padding: 1px 6px 0; border-radius: 3px; white-space: nowrap; }
+  /* yerin haritası: camın bütün haneleri, düzenlenen haneler yanık */
+  .where { display: block; width: 96px; height: auto; }
+  .where .sh { fill: var(--ghost); } .where .el.on .sh { fill: var(--ink); }
+
+  .head { margin-top: auto; padding: 0 22px; }
+  .head h2 { margin: 0; font-size: 64px; font-weight: 900; line-height: 0.86; letter-spacing: -0.05em; white-space: nowrap; }
+  .head h2 span { display: block; }
+  .low { flex: none; min-height: 225px; margin-top: 20px; display: flex; flex-direction: column; }
+  .low.list { height: 470px; }
+  .low::before { content: ''; flex: none; height: 3px; margin: 0 26px; background: var(--ink); }
+  .body { flex: 1; min-height: 0; margin: 0 20px; padding: 16px 6px 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
+  .body p { margin: 0 0 14px; font-size: 19px; line-height: 1.35; text-wrap: pretty; }
+  .body h3 { margin: 22px 0 0; padding-bottom: 6px; border-bottom: 3px solid var(--ink); font-size: 16px; font-weight: 800; }
+  .body h3:first-child { margin-top: 4px; }
+
+  .r { width: 100%; min-height: 52px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0 2px; border: 0;
+    border-bottom: 1.5px solid var(--ink); background: none; color: inherit; text-align: left; font-size: 19px; }
+  .r > b { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  button.r .l { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+  button.r:active { background: var(--ink); color: var(--lcd); box-shadow: -6px 0 0 var(--ink), 6px 0 0 var(--ink); }
+  button.r:active .lcd .sh { fill: color-mix(in srgb, var(--lcd) 22%, var(--ink)); } button.r:active .lcd .el.on .sh { fill: var(--lcd); }
+  .r .inv { display: inline-block; min-width: 2.3em; margin-right: 10px; text-align: center; text-decoration: none; }
+  .r .l small { display: block; font-size: 15px; font-weight: 700; text-decoration: none; margin-top: 1px; }
+  .r .mini { flex: none; height: 30px; width: auto; }
+  .seg { display: inline-grid; place-items: center; min-width: 44px; min-height: 34px; padding: 2px 10px 0; border: 0; border-radius: 3px; background: var(--ghost); color: var(--ink); font-size: 16px; font-weight: 800; }
+  .seg[aria-pressed="true"], .seg:active:not(:disabled) { background: var(--ink); color: var(--lcd); }
+  .seg:disabled { cursor: default; color: var(--lcd); }
+  .seg:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .opts { display: flex; gap: 5px; } .opts .seg { min-height: 44px; }
+
+  .foot { flex: none; min-height: 76px; padding: 18px 26px 0; }
+  .cta { width: 100%; min-height: 58px; border: 0; border-radius: 4px; padding: 0 20px; background: var(--ink); color: var(--lcd); text-align: left; font-size: 21px; font-weight: 800; letter-spacing: -0.01em; transition: transform 140ms var(--ease-out); }
+  .cta:active:not(:disabled) { transform: scale(0.97); }
+  .cta:disabled { cursor: default; }
+  .cta:disabled:not(.busy) { background: var(--ghost); color: var(--ink); }
+  .cta:focus-visible { outline-color: var(--ink); }
+  .blink { display: inline-block; width: 0.42em; height: 0.42em; margin-left: 0.3em; background: currentColor; animation: segc 1s steps(1) infinite; }
+  @keyframes segc { 50% { background: transparent; } }
+
+  /* ── düzenleyici */
+  .ehead { flex: none; padding: 6px 26px 0; }
+  .ehead h2 { margin: 0; font-size: 38px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ehead .sub { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 4px; }
+  .ehead p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.3; }
+  .step { display: flex; align-items: center; gap: 5px; flex: none; }
+  .step b { min-width: 3.2ch; text-align: center; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .step .seg { width: 44px; min-height: 44px; padding: 0; }
+  .ar::before { content: ''; width: 10px; height: 10px; border-left: 3px solid currentColor; border-bottom: 3px solid currentColor; transform: translateX(2px) rotate(45deg); }
+  .ar.nx::before { transform: translateX(-2px) rotate(225deg); }
+  .canvas { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; padding: 0 26px; }
+  .canvas svg { display: block; overflow: visible; }
+  .lcd .sh { fill: var(--ghost); } .lcd .el.on .sh { fill: var(--ink); }
+  .lcd .hit { fill: transparent; stroke: transparent; stroke-linejoin: round; }
+  .ed .el { cursor: pointer; outline: none; touch-action: manipulation; }
+  @media (hover: hover) and (pointer: fine) {
+    .ed .el:hover .sh { fill: color-mix(in srgb, var(--ink) 38%, var(--ghost)); }
+    .ed .el.on:hover .sh { fill: color-mix(in srgb, var(--ink) 78%, var(--ghost)); }
+    tbody tr:hover td { background: color-mix(in srgb, var(--desk-ink) 9%, transparent); }
+  }
+  .ed .el:focus-visible .sh { stroke: var(--ink); stroke-width: 2.2; stroke-dasharray: 3 1.8; }
+  /* hanenin altında: bu çizgilerin çekirdekte hangi karaktere denk geldiği */
+  .reads { position: relative; width: 100%; height: 28px; }
+  .reads span { position: absolute; top: 0; transform: translateX(-50%); font-size: 16px; font-weight: 800; white-space: nowrap; }
+  .reads span.x { font-weight: 600; }
+  /* ana satır: küçük satır seçer, büyüteç düzenler */
+  .strip { position: relative; }
+  .picks { position: relative; width: 100%; height: 44px; }
+  .picks .seg { position: absolute; top: 0; transform: translateX(-50%); min-height: 44px; padding: 2px 0 0; font-size: 17px; }
+  .picks .seg.x { font-size: 13px; font-weight: 700; }
+  .lens { margin-top: 6px; }
+  .hint { min-height: 52px; }
+  .ed-low { min-height: 0; margin-top: 10px; } .ed-low .body { padding-top: 12px; } .ed-low .body p { font-size: 17px; margin-bottom: 6px; }
+  .canvas.line { justify-content: flex-start; padding-top: 14px; gap: 4px; }
+  .r .field { width: 150px; height: 44px; padding: 2px 0 0; border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; background: none; color: var(--ink);
+    font: 800 22px/1 "Overpass", sans-serif; letter-spacing: 0.08em; text-align: right; caret-color: var(--ink); }
+  .r .field::placeholder { color: var(--ink); opacity: 0.55; }
+  .r .field:focus-visible { outline: none; border-bottom-width: 3px; }
+  .r .end { display: flex; align-items: center; gap: 10px; }
+  @media (prefers-reduced-motion: reduce) { .blink { animation: none; } .cta { transition: none; } .cta:active { transform: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Saatteki yazılar: segment düzenleyici (taslak)</h1>
+  <p>Her modun sayfasında “Ekran yazıları” satırı var. Her yazı yalnız saatte kapladığı haneleri gösterir, çizgilere tek tek dokunarak yakılır ya da söndürülür. Aynı tele bağlı çizgiler birlikte yanar, çünkü saat onları ayrı yakamaz.</p>
+  <p>Parçaların biçimi ve yeri gerçek camın çiziminden (Sensor Watch'ın F-91W segment haritası), hangi çizginin hangi tele bağlı olduğu çekirdeğin segment haritasından (display.c) gelir; iki kaynak on hanede de aynı bağları veriyor. Hanenin altındaki harf, çekirdeğin o çizgilerle hangi karakteri çizdiğini söyler. Telefonların hepsi çalışır; birinde saate yazılan yazı ötekilerde de görünür.</p>
+  <div class="ctl">
+    <span>Tema <button data-theme="0" aria-pressed="true">Açık</button><button data-theme="1" aria-pressed="false">Koyu</button></span>
+    <span>Boyut <button data-zoom="0.62" aria-pressed="false">Küçük</button><button data-zoom="0.8" aria-pressed="true">Orta</button><button data-zoom="1" aria-pressed="false">Gerçek</button></span>
+  </div>
+</header>
+
+<section class="group">
+  <h2>Camın parçaları</h2>
+  <p>Saatin ekranındaki her parça. Bir parçanın ya da tablodaki bir hanenin üstüne gel: aynı teldeki çizgiler birlikte yanar.</p>
+  <div class="glass">
+    <div class="glassbox"><div id="map"></div><p id="info" aria-live="polite"></p></div>
+    <table id="tbl"><thead><tr><th>Hane</th><th>Yeri</th><th>Çizgi</th><th>Tel</th><th>Bağlı çizgiler</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+
+<section class="group">
+  <h2>Uygulamada</h2>
+  <p>Saat yüzünün sayfası, o yüzün yazı listesi ve iki tür düzenleyici: sol üstte çizgiler doğrudan büyük çizilir; ana satırda altı hane küçük kalır, seçilen hane büyütülüp düzenlenir.</p>
+  <div class="phones" id="phones"></div>
+</section>
+
+<script src="denetim.js"></script>
+<script>
+"use strict";
+/* ================================================================
+   1. Cam: segment haritası (watch/firmware/src/core/display.c MAP, DOT)
+   Hane başına a..h; değer (com << 6) | seg. Aynı değer = aynı tel = birlikte yanar.
+   ================================================================ */
+const P = (c, s) => c << 6 | s, X = null;
+const MAP = [
+  [P(0,30), P(1,30), P(2,30), P(2, 8), P(2, 7), P(0, 7), P(1, 8), P(1, 7)],
+  [P(0,28), P(1,28), P(1,28), P(2,28), P(1,29), P(1,29), P(2,29), X      ],
+  [P(1,24), P(0,24), P(2,24), P(1,24), P(0,17), X,       P(1,24), X      ],
+  [P(0,14), P(1,14), P(2,14), P(2,13), P(2,15), P(0,15), P(1,15), X      ],
+  [P(1,18), P(2,19), P(0,19), P(1,18), P(0,18), P(2,18), P(1,19), X      ],
+  [P(2,20), P(2, 2), P(1, 2), P(0, 2), P(0,20), P(1,21), P(1,20), X      ],
+  [P(0, 5), P(2, 3), P(0, 3), P(0, 5), P(1, 5), P(2, 5), P(1, 3), X      ],
+  [P(2,22), P(2,17), P(0,22), P(0, 4), P(1, 4), P(2, 4), P(1,22), X      ],
+  [P(2,23), P(2,10), P(0,11), P(0,10), P(0,23), P(1,23), P(1,10), X      ],
+  [P(2,11), P(2,12), P(1,13), P(0,13), P(0,12), P(1,11), P(1,12), X      ],
+];
+const DOT = [P(0, 8), P(0, 29)];                 // hane 0 ve hane 1'in noktası (hangisinin hangi haneye ait olduğu doğrulanmadı)
+/* Geometri: gerçek camın parça yolları (Sensor Watch'ın F-91W segment haritası, sensorwatch.net/docs/segmap).
+   Hane başına [harf, yol, kaydırma x, y]; "p" hanenin noktası (hane 0'da sol alttaki J, hane 1'de sol üstteki bayrak).
+   Sensor Watch'ın kendi tel notları (Shared with …) bu dosyadaki MAP ile karşılaştırıldı: on hanede de aynı. */
+const GEO = [[["a","M3170 468l-4 6a3.49 3.49.0 01-2 1h-25a3.1 3.1.0 01-2-1l-5-7s-1-1 1-1h36c2 0 1 2 1 2z",-2593.5,91.0],["b","M3168 474l4-5a1.39 1.39.0 012 0l1 1a3.89 3.89.0 011 3l-1 22c-1 5-5 3-5 3l-3.56-2.19a3.45 3.45.0 01-.9-2L3166 479a7.65 7.65.0 012-5z",-2593.5,91.0],["c","M3165 529.47l3.51 6a1.28 1.28.0 002 .19l1.09-1a4.66 4.66.0 001.28-3.29l1-23.8c-.53-5.75-4.7-3.87-4.7-3.87l-3.75 2.13a4.09 4.09.0 00-1.09 2.23l-.83 15.59A9.28 9.28.0 003165 529.47z",-2593.5,91.0],["d","M3129 537l4-6a3.49 3.49.0 012-1h26a3.1 3.1.0 012 1l5 7s1 1-1 1h-37c-2 0-1-2-1-2z",-2593.5,91.0],["e","M3131.4 529.78l-4 5.63a1.29 1.29.0 01-2 0l-1-1.11a4.58 4.58.0 01-1-3.36l1.12-23.57c1-5.61 5-3.39 5-3.39l3.55 2.43a4.11 4.11.0 01.89 2.29l-.55 15.45A9.15 9.15.0 013131.4 529.78z",-2593.5,91.0],["f","M3134.32 474.27l-3.54-5.33a1.38 1.38.0 00-2-.18l-1.09.91a3.9 3.9.0 00-1.26 2.9l-.87 22c.56 5.07 4.72 3.43 4.72 3.43l3.74-1.86a3.49 3.49.0 001.08-2l.76-14.75A7.63 7.63.0 003134.32 474.27z",-2593.5,91.0],["g","M3143 505l5-1a4.83 4.83.0 014 0l5 1a10.56 10.56.0 006 0l5-2s3-2 0-3l-4-2a13.6 13.6.0 00-7 0l-5 2a4.83 4.83.0 01-4 0l-5-2s-4-1-7 0l-5 2s-3 1 0 3l5 2a13.6 13.6.0 007 0z",-2593.5,91.0],["p","m620.5 628 3-6c.539-.544 1.242-.895 2-1h3c.768.073 1.481.429 2 1l3 7s1 1-1 1h-11c-2 0-1-2-1-2z",-104.0,0.0],["h","M552.5 570 L562.5 570 L561.5 585 L556.5 588 L551.5 585 L552.5 570Z",0,0],["h","M559.5 617 L549.5 617 L550.5 600 L555.5 597 L560.5 600 L559.5 617Z",0,0]],[["a","M3242 469l-4 6a3.49 3.49.0 01-2 1h-21a3.1 3.1.0 01-2-1l-5-7s-1-1 1-1h32c2 0 1 2 1 2z",-2593.5,91.0],["b","M3241 475l4-5a1.39 1.39.0 012 0l1 1a3.89 3.89.0 011 3l-1 21c-1 5-5 3-5 3l-3.56-2.19a3.45 3.45.0 01-.9-2L3239 480a7.65 7.65.0 012-5z",-2593.5,91.0],["c","M3238 530.47l3.51 6a1.28 1.28.0 002 .19l1.09-1a4.66 4.66.0 001.28-3.29l1-23.8c-.53-5.75-4.7-3.87-4.7-3.87l-3.75 2.13a4.09 4.09.0 00-1.09 2.23l-.83 15.59A9.28 9.28.0 003238 530.47z",-2593.5,91.0],["d","M3205 538l4-6a3.49 3.49.0 012-1h22a3.1 3.1.0 012 1l5 7s1 1-1 1h-33c-2 0-1-2-1-2z",-2593.5,91.0],["e","M3207.4 530.78l-4 5.63a1.29 1.29.0 01-2 0l-1-1.11a4.58 4.58.0 01-1-3.36l1.12-23.57c1-5.61 5-3.39 5-3.39l3.55 2.43a4.11 4.11.0 01.89 2.29l-.55 15.45A9.15 9.15.0 013207.4 530.78z",-2593.5,91.0],["f","M3210.32 475.27l-3.54-5.33a1.38 1.38.0 00-2-.18l-1.09.91a3.9 3.9.0 00-1.26 2.9l-.87 21c.56 5.07 4.72 3.43 4.72 3.43l3.74-1.86a3.49 3.49.0 001.08-2l.76-13.75A7.63 7.63.0 003210.32 475.27z",-2593.5,91.0],["g","M3216 497h17a12.13 12.13.0 015 1l4 2c3 1 0 3 0 3l-5 2a10 10 0 01-4 1h-17a10.34 10.34.0 01-4-1l-5-2c-3-2 0-3 0-3l5-2a10 10 0 014-1z",-2593.5,91.0],["p","M3202 469l-3 6a3.49 3.49.0 01-2 1h-3a3.1 3.1.0 01-2-1l-3-7s-1-1 1-1h11c2 0 1 2 1 2z",-2593.5,91.0]],[["a","M3454.41 467h-31.34c-2.56.0-3.2.53-3.2.53l-1.28.53a1.05 1.05.0 00-.64 1.58l8.32 6.88a4.42 4.42.0 002.56 1.05h17.9c2.56.0 3.2-1.58 3.2-1.58l5.76-7.4C3457 467 3454.41 467 3454.41 467z",-2593.5,91.0],["b","M3449.65 499.37a1.84 1.84.0 001.25 1.6l6.32 3.27a4 4 0 003.21-.47l1.65-1.88a2.11 2.11.0 00.64-1.58l1.28-26.44a2.11 2.11.0 00-.64-1.58l-2.56-2.65a1.56 1.56.0 00-2.56.0l-7 9a2.21 2.21.0 00-.64 1.59l-.92 19.15",-2593.5,91.0],["c","M3461.44 514.05l-2.56 27.49a8.64 8.64.0 01-2.55 4.23l-1.28 1.59c-2.56 2.64-3.84.53-3.84.53l-4.48-8.46a4.37 4.37.0 01-.64-3.7l1.28-21.15a2.28 2.28.0 011.28-2.12l6.4-3.17c3.19-1.58 4.47.53 4.47.53l1.28 2.12A4.48 4.48.0 013461.44 514.05z",-2593.5,91.0],["d","M3442.9 540h-17.27a9.28 9.28.0 00-3.84 1l-8.95 4.23c-2.56 1.06-1.28 2.12-1.28 2.12l3.84 2.11a7.43 7.43.0 002.55.53h29.42c1.92.0 1.28-1.59 1.28-1.59l-3.84-7.4a2.39 2.39.0 00-1.91-1",-2593.5,91.0],["e","M3423.07 514.05l-1.28 22.73c0 1.06-1.28 1.59-1.28 1.59l-9 4.23c-2.56 1.06-2.56-.53-2.56-.53l1.28-28.55a2.74 2.74.0 01.64-2.11l1.28-1.59a3.92 3.92.0 013.2-.53l6.39 3.17a1.85 1.85.0 011.28 1.59",-2593.5,91.0],["g","M3418.59 506.12l7.36-3.44a5.79 5.79.0 013.2-.52l16.94.26a4.28 4.28.0 012.56.53l5.12 3.17c1.92 1.06.0 1.59.0 1.59l-7 3.17h0a10.16 10.16.0 01-3.2.53h-15.34a10.16 10.16.0 01-4.48-1.06l-5.12-2.64C3417.31 506.65 3418.59 506.12 3418.59 506.12z",-2593.5,91.0]],[["a","M3525.41 468h-31.34c-2.56.0-3.2.53-3.2.53l-1.28.53a1.05 1.05.0 00-.64 1.58l8.32 6.88a4.42 4.42.0 002.56 1.05h17.9c2.56.0 3.2-1.58 3.2-1.58l5.76-7.4C3528 468 3525.41 468 3525.41 468z",-2593.5,91.0],["b","M3520.65 500.37a1.84 1.84.0 001.25 1.6l6.32 3.27a4 4 0 003.21-.47l1.65-1.88a2.11 2.11.0 00.64-1.58l1.28-26.44a2.11 2.11.0 00-.64-1.58l-2.56-2.65a1.56 1.56.0 00-2.56.0l-7 9a2.21 2.21.0 00-.64 1.59l-.92 19.15",-2593.5,91.0],["c","M3532.44 515.05l-2.56 27.49a8.64 8.64.0 01-2.55 4.23l-1.28 1.59c-2.56 2.64-3.84.53-3.84.53l-4.48-8.46a4.37 4.37.0 01-.64-3.7l1.28-21.15a2.28 2.28.0 011.28-2.12l6.4-3.17c3.19-1.58 4.47.53 4.47.53l1.28 2.12A4.48 4.48.0 013532.44 515.05z",-2593.5,91.0],["d","M3513.9 541h-17.27a9.28 9.28.0 00-3.84 1l-8.95 4.23c-2.56 1.06-1.28 2.12-1.28 2.12l3.84 2.11a7.43 7.43.0 002.55.53h29.42c1.92.0 1.28-1.59 1.28-1.59l-3.84-7.4a2.39 2.39.0 00-1.91-1",-2593.5,91.0],["e","M3494.07 515.05l-1.28 22.73c0 1.06-1.28 1.59-1.28 1.59l-9 4.23c-2.56 1.06-2.56-.53-2.56-.53l1.28-28.55a2.74 2.74.0 01.64-2.11l1.28-1.59a3.92 3.92.0 013.2-.53l6.39 3.17a1.85 1.85.0 011.28 1.59",-2593.5,91.0],["f","M3496 499.72a3.89 3.89.0 01-1.92 2.11l-6.4 3.71c-5.11 2.11-5.11-2.65-5.11-2.65l1.92-25.37a9.8 9.8.0 01.64-3.18l1.28-1.58a2 2 0 012.55.0l7 6.34a3.73 3.73.0 011.28 2.65z",-2593.5,91.0],["g","M3489.59 507.12l7.36-3.44a5.79 5.79.0 013.2-.52l16.94.26a4.28 4.28.0 012.56.53l5.12 3.17c1.92 1.06.0 1.59.0 1.59l-7 3.17h0a10.16 10.16.0 01-3.2.53h-15.34a10.16 10.16.0 01-4.48-1.06l-5.12-2.64C3488.31 507.65 3489.59 507.12 3489.59 507.12z",-2593.5,91.0]],[["a","M2979 580h-49c-4 0-5 1-5 1l-2 1a2.19 2.19.0 00-1 3l13 13a6.19 6.19.0 004 2h28c4 0 5-3 5-3l9-14c2-3-2-3-2-3z",-2593.5,91.0],["b","M2971.57 641.22a3.55 3.55.0 001.94 3l9.88 6.19s3 1.06 5-.9L2991 646a4.38 4.38.0 001-3l2-50a4.38 4.38.0 00-1-3l-4-5c-2-3-4 0-4 0l-11 17a4.62 4.62.0 00-1 3l-1.43 36.22",-2593.5,91.0],["c","M2990 669l-4 52a16.85 16.85.0 01-4 8l-2 3c-4 5-6 1-6 1l-7-16a9.79 9.79.0 01-1-7l2-40a4.33 4.33.0 012-4l10-6c5-3 7 1 7 1l2 4a10 10 0 011 4z",-2593.5,91.0],["d","M2961 718h-27a12.68 12.68.0 00-6 2l-14 8c-4 2-2 4-2 4l6 4a10 10 0 004 1h46c3 0 2-3 2-3l-6-14a3.55 3.55.0 00-3-2",-2593.5,91.0],["e","M2930 669l-2 43a3.7 3.7.0 01-2 3l-14 8c-4 2-4-1-4-1l2-54c0-3 1-4 1-4l2-3c2-2 5-1 5-1l10 6a3.55 3.55.0 012 3",-2593.5,91.0],["f","M2933 640a6.93 6.93.0 01-3 4l-10 7c-8 4-8-5-8-5l3-48a21.8 21.8.0 011-6l2-3a2.77 2.77.0 014 0l11 12a7.81 7.81.0 012 5z",-2593.5,91.0],["g","M2923 654l11.5-6.5a7.65 7.65.0 015-1l26.5.5c3 0 4 1 4 1l8 6c3 2 0 3 0 3l-11 6h0a13.38 13.38.0 01-5 1h-24a13.83 13.83.0 01-7-2l-8-5c-2-2 0-3 0-3z",-2593.5,91.0]],[["a","M3092 580h-49c-4 0-5 1-5 1l-2 1a2.19 2.19.0 00-1 3l13 13a6.19 6.19.0 004 2h28c4 0 5-3 5-3l9-14c2-3-2-3-2-3z",-2593.5,91.0],["b","M3084.57 641.22a3.55 3.55.0 001.94 3l9.88 6.19s3 1.06 5-.9L3104 646a4.38 4.38.0 001-3l2-50a4.38 4.38.0 00-1-3l-4-5c-2-3-4 0-4 0l-11 17a4.62 4.62.0 00-1 3l-1.43 36.22",-2593.5,91.0],["c","M3103 669l-4 52a16.85 16.85.0 01-4 8l-2 3c-4 5-6 1-6 1l-7-16a9.79 9.79.0 01-1-7l2-40a4.33 4.33.0 012-4l10-6c5-3 7 1 7 1l2 4a10 10 0 011 4z",-2593.5,91.0],["d","M3074 718h-27a12.68 12.68.0 00-6 2l-14 8c-4 2-2 4-2 4l6 4a10 10 0 004 1h46c3 0 2-3 2-3l-6-14a3.55 3.55.0 00-3-2",-2593.5,91.0],["e","M3043 669l-2 43a3.7 3.7.0 01-2 3l-14 8c-4 2-4-1-4-1l2-54c0-3 1-4 1-4l2-3c2-2 5-1 5-1l10 6a3.55 3.55.0 012 3",-2593.5,91.0],["f","M3046 640a6.93 6.93.0 01-3 4l-10 7c-8 4-8-5-8-5l3-48a21.8 21.8.0 011-6l2-3a2.77 2.77.0 014 0l11 12a7.81 7.81.0 012 5z",-2593.5,91.0],["g","M3036 654l11.5-6.5a7.65 7.65.0 015-1l26.5.5c3 0 4 1 4 1l8 6c3 2 0 3 0 3l-11 6h0a13.38 13.38.0 01-5 1h-24a13.83 13.83.0 01-7-2l-8-5c-2-2 0-3 0-3z",-2593.5,91.0]],[["a","M3239 580h-49c-4 0-5 1-5 1l-2 1a2.19 2.19.0 00-1 3l13 13a6.19 6.19.0 004 2h28c4 0 5-3 5-3l9-14c2-3-2-3-2-3z",-2593.5,91.0],["b","M3231.57 641.22a3.55 3.55.0 001.94 3l9.88 6.19s3 1.06 5-.9L3251 646a4.38 4.38.0 001-3l2-50a4.38 4.38.0 00-1-3l-4-5c-2-3-4 0-4 0l-11 17a4.62 4.62.0 00-1 3l-1.43 36.22",-2593.5,91.0],["c","M3250 669l-4 52a16.85 16.85.0 01-4 8l-2 3c-4 5-6 1-6 1l-7-16a9.79 9.79.0 01-1-7l2-40a4.33 4.33.0 012-4l10-6c5-3 7 1 7 1l2 4a10 10 0 011 4z",-2593.5,91.0],["d","M3221 718h-27a12.68 12.68.0 00-6 2l-14 8c-4 2-2 4-2 4l6 4a10 10 0 004 1h46c3 0 2-3 2-3l-6-14a3.55 3.55.0 00-3-2",-2593.5,91.0],["e","M3190 669l-2 43a3.7 3.7.0 01-2 3l-14 8c-4 2-4-1-4-1l2-54c0-3 1-4 1-4l2-3c2-2 5-1 5-1l10 6a3.55 3.55.0 012 3",-2593.5,91.0],["f","M3193 640a6.93 6.93.0 01-3 4l-10 7c-8 4-8-5-8-5l3-48a21.8 21.8.0 011-6l2-3a2.77 2.77.0 014 0l11 12a7.81 7.81.0 012 5z",-2593.5,91.0],["g","M3183 654l11.5-6.5a7.65 7.65.0 015-1l26.5.5c3 0 4 1 4 1l8 6c3 2 0 3 0 3l-11 6h0a13.38 13.38.0 01-5 1h-24a13.83 13.83.0 01-7-2l-8-5c-2-2 0-3 0-3z",-2593.5,91.0]],[["a","M3352 580h-49c-4 0-5 1-5 1l-2 1a2.19 2.19.0 00-1 3l13 13a6.19 6.19.0 004 2h28c4 0 5-3 5-3l9-14c2-3-2-3-2-3z",-2593.5,91.0],["b","M3344.57 641.22a3.55 3.55.0 001.94 3l9.88 6.19s3 1.06 5-.9L3364 646a4.38 4.38.0 001-3l2-50a4.38 4.38.0 00-1-3l-4-5c-2-3-4 0-4 0l-11 17a4.62 4.62.0 00-1 3l-1.43 36.22",-2593.5,91.0],["c","M3363 669l-4 52a16.85 16.85.0 01-4 8l-2 3c-4 5-6 1-6 1l-7-16a9.79 9.79.0 01-1-7l2-40a4.33 4.33.0 012-4l10-6c5-3 7 1 7 1l2 4a10 10 0 011 4z",-2593.5,91.0],["d","M3334 718h-27a12.68 12.68.0 00-6 2l-14 8c-4 2-2 4-2 4l6 4a10 10 0 004 1h46c3 0 2-3 2-3l-6-14a3.55 3.55.0 00-3-2",-2593.5,91.0],["e","M3303 669l-2 43a3.7 3.7.0 01-2 3l-14 8c-4 2-4-1-4-1l2-54c0-3 1-4 1-4l2-3c2-2 5-1 5-1l10 6a3.55 3.55.0 012 3",-2593.5,91.0],["f","M3306 640a6.93 6.93.0 01-3 4l-10 7c-8 4-8-5-8-5l3-48a21.8 21.8.0 011-6l2-3a2.77 2.77.0 014 0l11 12a7.81 7.81.0 012 5z",-2593.5,91.0],["g","M3296 654l11.5-6.5a7.65 7.65.0 015-1l26.5.5c3 0 4 1 4 1l8 6c3 2 0 3 0 3l-11 6h0a13.38 13.38.0 01-5 1h-24a13.83 13.83.0 01-7-2l-8-5c-2-2 0-3 0-3z",-2593.5,91.0]],[["a","M3446.93 619h-37.46c-3 0-3.82.76-3.82.76l-1.53.77a1.68 1.68.0 00-.76 2.29l9.94 9.94a4.73 4.73.0 003 1.53h21.41a3.82 3.82.0 003.82-2.3l6.88-10.7C3450 619 3446.93 619 3446.93 619z",-2593.5,91.0],["b","M3441.25 665.8a2.72 2.72.0 001.48 2.32l7.56 4.73a4 4 0 003.83-.69l2-2.71a3.38 3.38.0 00.76-2.3l1.53-38.21a3.38 3.38.0 00-.76-2.3l-3.06-3.82c-1.53-2.29-3.06.0-3.06.0l-8.4 13a3.5 3.5.0 00-.77 2.29l-1.09 27.69",-2593.5,91.0],["c","M3455.33 687l-3 39.74a13 13 0 01-3.06 6.12l-1.53 2.29c-3.06 3.82-4.58.76-4.58.76l-5.35-12.23a7.5 7.5.0 01-.77-5.35l1.53-30.57a3.32 3.32.0 011.53-3.06l7.64-4.58c3.82-2.3 5.35.76 5.35.76l1.53 3.06A7.67 7.67.0 013455.33 687z",-2593.5,91.0],["d","M3433.17 724.48h-20.64A9.66 9.66.0 003408 726l-10.7 6.11c-3.06 1.53-1.53 3.06-1.53 3.06l4.58 3.06a7.67 7.67.0 003.06.76h35.16c2.29.0 1.53-2.29 1.53-2.29l-4.59-10.7a2.71 2.71.0 00-2.29-1.53",-2593.5,91.0],["e","M3409.47 687 3408 719.89a2.82 2.82.0 01-1.53 2.29l-10.7 6.12c-3.06 1.53-3.06-.76-3.06-.76l1.53-41.28c0-2.29.76-3.06.76-3.06l1.53-2.29a4 4 0 013.82-.76l7.65 4.58a2.73 2.73.0 011.52 2.3",-2593.5,91.0],["f","M3411.77 664.86a5.34 5.34.0 01-2.3 3.06l-7.64 5.35c-6.11 3.05-6.11-3.82-6.11-3.82l2.29-36.69a16.73 16.73.0 01.76-4.59l1.53-2.29a2.12 2.12.0 013.06.0l8.41 9.17a6 6 0 011.53 3.82z",-2593.5,91.0],["g","M3404.12 675.56l8.79-5a5.9 5.9.0 013.83-.76l20.25.38c2.29.0 3.06.76 3.06.76l6.11 4.59c2.3 1.53.0 2.29.0 2.29l-8.4 4.59h0a10.32 10.32.0 01-3.83.76h-18.34a10.6 10.6.0 01-5.35-1.52l-6.12-3.83C3402.6 676.32 3404.12 675.56 3404.12 675.56z",-2593.5,91.0]],[["a","M3528.54 619h-37.46c-3 0-3.82.76-3.82.76l-1.53.77a1.67 1.67.0 00-.76 2.29l9.93 9.94a4.74 4.74.0 003.06 1.53h21.4a3.81 3.81.0 003.82-2.3l6.88-10.7C3531.59 619 3528.54 619 3528.54 619z",-2593.5,91.0],["b","M3522.85 665.8a2.74 2.74.0 001.49 2.32l7.55 4.73a4 4 0 003.84-.69l2-2.71a3.38 3.38.0 00.76-2.3l1.53-38.21a3.38 3.38.0 00-.76-2.3l-3.06-3.82c-1.53-2.29-3.06.0-3.06.0l-8.41 13a3.52 3.52.0 00-.76 2.29l-1.1 27.69",-2593.5,91.0],["c","M3536.94 687l-3.05 39.74a13 13 0 01-3.06 6.12l-1.53 2.29c-3.06 3.82-4.59.76-4.59.76l-5.35-12.23a7.46 7.46.0 01-.76-5.35l1.53-30.57a3.32 3.32.0 011.53-3.06l7.64-4.58c3.82-2.3 5.35.76 5.35.76l1.53 3.06A7.67 7.67.0 013536.94 687z",-2593.5,91.0],["d","M3514.78 724.48h-20.64a9.72 9.72.0 00-4.59 1.53l-10.7 6.11c-3 1.53-1.53 3.06-1.53 3.06l4.59 3.06a7.67 7.67.0 003.06.76h35.16c2.29.0 1.53-2.29 1.53-2.29l-4.59-10.7a2.71 2.71.0 00-2.29-1.53",-2593.5,91.0],["e","M3491.08 687l-1.53 32.86a2.82 2.82.0 01-1.52 2.29l-10.71 6.12c-3.05 1.53-3.05-.76-3.05-.76l1.53-41.28c0-2.29.76-3.06.76-3.06l1.53-2.29a4 4 0 013.82-.76l7.64 4.58a2.73 2.73.0 011.53 2.3",-2593.5,91.0],["f","M3493.38 664.86a5.34 5.34.0 01-2.3 3.06l-7.64 5.35c-6.12 3.05-6.12-3.82-6.12-3.82l2.3-36.69a16.73 16.73.0 01.76-4.59l1.53-2.29a2.12 2.12.0 013.06.0l8.41 9.17a6 6 0 011.52 3.82z",-2593.5,91.0],["g","M3485.73 675.56l8.79-5a5.87 5.87.0 013.82-.76l20.26.38c2.29.0 3.06.76 3.06.76l6.11 4.59c2.29 1.53.0 2.29.0 2.29l-8.41 4.59h0a10.28 10.28.0 01-3.82.76H3497.2a10.6 10.6.0 01-5.35-1.52l-6.12-3.83C3484.2 676.32 3485.73 675.56 3485.73 675.56z",-2593.5,91.0]]];
+const IND_GEO = {"lap":[["M3297.93 536.73h17.61v5.81h-25v-34.6h7.41z",-2593.5,91.0],["M3329 535.9l-2.34 6.64h-7.58l12.65-34.6h10.72l12.88 34.6h-7.41l-2.45-6.64zm8.21-22.87-6.5 17.94h13.11z",-2593.5,91.0],["M3361.94 507.94h15.22q7.64.06 11.29 2.05t3.64 9.78c0 .45.0.92.0 1.4s-.05 1-.09 1.45a13.26 13.26.0 01-.71 3.53 6.55 6.55.0 01-2.14 3 8.07 8.07.0 01-3.85 1.84 24.44 24.44.0 01-4.41.39 3.83 3.83.0 01-.6.0H3369v11.15h-7.07zm15.34 17.69a13.87 13.87.0 005.72-.75c1.12-.54 1.69-2.19 1.69-5 0-2.56-.39-4.26-1.15-5.09s-2.6-1.24-5.52-1.24h-9v12z",-2593.5,91.0]],"timemode_24H":[["M3018.51 550.54h-17.6V545q0-4.51 1.75-5.8a12.09 12.09.0 014.93-1.89 3.09 3.09.0 01.46-.12l.49-.08a6 6 0 01.82-.12 7.37 7.37.0 00.75-.12 6.8 6.8.0 003.1-1.05c.69-.51 1-1.77 1-3.78s-.33-3.31-1-3.73a7.11 7.11.0 00-3.49-.62 6.73 6.73.0 00-3.71.7c-.63.47-.94 1.82-.94 4v.84h-4.2V532c0-.24.0-.49.0-.74s0-.5.0-.74a13.83 13.83.0 01.46-3 4.3 4.3.0 011.61-2.34 6.36 6.36.0 012.2-1.08 12.5 12.5.0 012.42-.41c.37.0.73.0 1.08.0h1.05a12.24 12.24.0 016.5 1.43c1.5.94 2.25 3.25 2.25 6.91s-.66 5.88-2 6.78a13 13 0 01-5.06 1.91l-2 .34a17.28 17.28.0 00-2.13.51 2.41 2.41.0 00-1.91 1.48 10.28 10.28.0 00-.3 2.74v.69h13.37z",-2593.5,91.0],["M3042.35 540.92h2.73v3.83h-2.73v5.79h-4.2v-5.79h-12.71v-5.56l10.36-15.5h6.55zm-4.27-13.48-9.1 13.48h9.17z",-2593.5,91.0],["M3071.71 550.54h-4.48V539.07h-10.88v11.47h-4.45V523.69h4.45v11h10.88v-11h4.48z",-2593.5,91.0]],"timemode_PM":[["M2922.93 514.49h12.55q6.3.06 9.31 2.14t3 10.18c0 .47.0 1 0 1.46s0 1-.07 1.52a16.64 16.64.0 01-.59 3.67 6.84 6.84.0 01-1.76 3.08 6.22 6.22.0 01-3.17 1.92 16.25 16.25.0 01-3.64.41 2.73 2.73.0 01-.5.0h-9.28v11.62h-5.83zm12.65 18.43a9.35 9.35.0 004.72-.78c.92-.56 1.39-2.28 1.39-5.16.0-2.67-.32-4.44-.94-5.3s-2.15-1.3-4.56-1.3h-7.43v12.54z",-2593.5,91.0],["M2988.83 550.54H2983l.19-30.37-9.87 30.37h-5.41l-10-30.21.28 30.21h-5.87v-36h9.68l8.46 26.76h.19l8.37-26.76h9.87z",-2593.5,91.0]],"alarm":[["M3056 494.06c-3.84.0-4.77-4.95-4.77-4.95V476.42c0-6.45-6.71-6.45-6.71-6.45h-3.19v-4.5h-5V470h-3.2s-6.7.0-6.7 6.45v12.69s-.91 4.95-4.77 4.95v4.61H3036a6.21 6.21.0 00-1.27 3.84c0 3 1.92 5.39 4.28 5.39s4.27-2.42 4.27-5.39a6.31 6.31.0 00-1.23-3.84h14zm-8 .94h-18V476a2.94 2.94.0 013-3h12a2.94 2.94.0 013 3z",-2593.5,91.0]],"signal":[["M2992.68 498.36c1 0 1.75-6.25 1.75-14s-.78-13.95-1.75-13.95h-6c.94.0 1.73 6.25 1.73 13.95s-.79 14-1.73 14h6",-2593.5,91.0],["M2979.8 498.36c.95.0 1.74-6.25 1.74-14s-.79-13.95-1.74-13.95h-7.41c1 0 1.76 6.25 1.76 13.95s-.79 14-1.76 14h7.41",-2593.5,91.0],["M2964.16 498.36c1.48.0 2.67-6.25 2.67-14s-1.19-13.95-2.67-13.95h-7.78c1.48.0 2.67 6.25 2.67 13.95s-1.19 14-2.67 14h7.78",-2593.5,91.0],["M2948 498.36c2.58.0 4.71-6.25 4.71-14s-2.13-13.95-4.71-13.95h-8.33c2.59.0 4.71 6.25 4.71 13.95s-2.12 14-4.71 14H2948",-2593.5,91.0],["M2932.78 498.36c2.61.0 4.71-6.25 4.71-14s-2.1-13.95-4.71-13.95H2923V498.3l9.78.06",-2593.5,91.0]]};
+const COLON = [[535.5, 705.0, 19.0], [531.5, 776.0, 19.0]];
+const LET = 'abcdefgh';
+const BIT = k => k === 'p' ? 256 : 1 << LET.indexOf(k);
+const wireOf = (p, k) => k === 'p' ? DOT[p] : MAP[p][LET.indexOf(k)];
+const r1 = v => Math.round(v * 10) / 10;
+const SVGNS = 'http://www.w3.org/2000/svg';
+const pathEl = ([, d, tx, ty]) => `<path class="sh" d="${d}" transform="translate(${tx} ${ty})"/>`;
+const hitEl = ([, d, tx, ty], w) => `<path class="hit" stroke-width="${w}" d="${d}" transform="translate(${tx} ${ty})"/>`;
+// Her parçanın kutusu tarayıcıda ölçülür (yollar eğri içerir): görünmez bir SVG'ye çizilip getBBox ile.
+const BB = (() => {
+  const m = document.createElementNS(SVGNS, 'svg'); m.setAttribute('style', 'position:absolute;width:0;height:0;visibility:hidden');
+  m.innerHTML = GEO.map(g => g.map(pathEl).join('')).join(''); document.body.append(m);
+  const els = [...m.children]; let k = 0;
+  const out = GEO.map(g => g.map(s => { const b = els[k++].getBBox(); return { x: b.x + s[2], y: b.y + s[3], w: b.width, h: b.height }; }));
+  m.remove(); return out;
+})();
+// Tel: aynı (com, seg) değerine bağlı çizgilerin hepsi. Düzenleyicide bir dokunuş bir teli yakar.
+const WIRES = GEO.map((g, p) => {
+  const by = new Map();
+  g.forEach(seg => {
+    const k = seg[0], w = wireOf(p, k);
+    if (!by.has(w)) by.set(w, { w, letters: '', bits: 0, segs: [] });
+    const e = by.get(w);
+    if (!e.letters.includes(k)) { e.letters += k; e.bits |= BIT(k); }
+    e.segs.push(seg);
+  });
+  return [...by.values()];
+});
+const thin = p => Math.min(...BB[p].filter((_, i) => GEO[p][i][0] !== 'p').map(b => Math.min(b.w, b.h)));   // en ince çizginin kalınlığı (nokta hariç)
+const lines = p => GEO[p].length;
+const phys = (p, m) => WIRES[p].reduce((o, e) => (e.bits & m ? o | e.bits : o), 0);   // bir harfi yakan, telindeki bütün çizgileri yakar
+const NAME = { a: 'üst', b: 'sağ üst', c: 'sağ alt', d: 'alt', e: 'sol alt', f: 'sol üst', g: 'orta', h: 'orta dikey', p: 'nokta' };
+function wireName(p, e) {
+  if (p === 1 && e.letters === 'bc') return 'sağdaki iki dikey';
+  if (p === 1 && e.letters === 'ef') return 'soldaki iki dikey';
+  return [...e.letters].map(k => NAME[k]).join(', ').replace(/, ([^,]*)$/, ' ve $1');
+}
+
+/* ================================================================
+   2. Çekirdeğin yazı tipi ve hane kuralları (display.c FONT, remap, disp_segments, dot)
+   ================================================================ */
+const FONT = [
+  0x00,0x60,0x22,0x63,0x2D,0x00,0x44,0x20, 0x39,0x0F,0xC0,0x70,0x04,0x40,0x40,0x12,
+  0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7D,0x07, 0x7F,0x6F,0x00,0x00,0x58,0x48,0x4C,0x53,
+  0xFF,0x77,0x7F,0x39,0x3F,0x79,0x71,0x3D, 0x76,0x89,0x1E,0x75,0x38,0xB7,0x37,0x3F,
+  0x73,0x67,0xF7,0x6D,0x81,0x3E,0x3E,0xBE, 0x7E,0x6E,0x1B,0x39,0x24,0x0F,0x23,0x08,
+  0x02,0x5F,0x7C,0x58,0x5E,0x7B,0x71,0x6F, 0x74,0x10,0x42,0x75,0x30,0xB7,0x54,0x5C,
+  0x73,0x67,0x50,0x6D,0x78,0x62,0x1C,0xBE, 0x7E,0x6E,0x1B,0x3C,0x36,0x1E,0x01,
+];
+const swap = (c, pairs) => { for (let i = 0; i + 1 < pairs.length; i += 2) if (pairs[i] === c) return pairs[i + 1]; return c; };
+function remap(p, c) {
+  if (p === 4 || p === 6) c = swap(c, '7&AaoOL!MnmnNncCJjvuVuUuWuwu');
+  else if (c === 'u') c = 'v'; else if (c === 'j') c = 'J';
+  if (p > 1) { if (c === 'T') c = 't'; else if (c === 'I') c = 'l'; }
+  if (p === 1) c = swap(c, 'aAoOilnNrRdDvUVUuUbBcCpAPA');
+  else if (c === 'R') c = 'r';
+  return c;
+}
+function glyph(p, ch) {
+  const c = remap(p, ch), u = c.charCodeAt(0);
+  let s = u >= 0x20 && u <= 0x7E ? FONT[u - 0x20] : 0;
+  if (p > 0) s &= 0x7F;
+  if (p === 1 && c === 'T') s |= 0x30;
+  if ((p === 4 || p === 6) && ((s & 1) !== ((s >> 3) & 1))) s &= ~0x09;
+  if (p < 2 && ('BD@'.includes(c) || (p === 1 && 'RT'.includes(c)))) s |= 256;
+  return phys(p, s);
+}
+const draw = (from, str) => [...str].map((c, i) => glyph(from + i, c));
+// Çizgilerden karakter: çekirdek o haneye hangi karakteri yazınca bu çizgileri yakar
+const ORDER = ' 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_=?"\'[]';
+// Yalnız harf o hanede bozulmadan çiziliyorsa: Z hane 1'de 0'a döner, orada "0" okunur.
+const faithful = (p, c) => { if (remap(p, c) !== c) return false; const u = c.charCodeAt(0), f = u >= 0x20 && u <= 0x7E ? FONT[u - 0x20] & (p > 0 ? 0x7F : 0xFF) : 0; return phys(p, f) === f; };
+// Önce o hanede bozulmadan çizilen karakterler (hane 1'de bütün çizgiler "8"dir, "2" değil), sonra ötekiler
+const READ = GEO.map((_, p) => { const m = new Map();
+  for (const pass of [true, false]) for (const c of ORDER) { const g = glyph(p, c); if (!m.has(g) && faithful(p, c) === pass) m.set(g, c); }
+  return m; });
+// Önce yazının kendi karakteri (n'yi M diye okumasın: hane 4'te ikisi aynı çizgiler), yoksa ilk karşılık
+const readOf = (p, m, want) => (want != null && glyph(p, want) === m && faithful(p, want) ? want : READ[p].get(m));
+
+/* ================================================================
+   3. Modların yazıları. Yer: hangi haneler. Varsayılan: bugün çekirdeğin ve modülün yazdığı.
+   ================================================================ */
+const SOL = [0, 1], ANA = [4, 9];
+const it = (g, l, r, d) => ({ g, l, from: r[0], to: r[1], def: d });
+const DTR = [['Pazar','PZ'], ['Pazartesi','PT'], ['Salı','SA'], ['Çarşamba','CA'], ['Perşembe','PE'], ['Cuma','CU'], ['Cumartesi','CT']];
+const DEN = ['SU','MO','TU','WE','TH','FR','SA'];
+const MODES = [
+  { id: 'saat', chip: 'PZ', n: 'Saat', items: [...DTR.map(([l, d]) => it('Türkçe gün adları', l, SOL, d)), ...DTR.map(([l], i) => it('İngilizce gün adları', l, SOL, DEN[i]))] },
+  { id: 'al', chip: 'AL', n: 'Alarm', items: [it('Sol üst', 'Mod adı', SOL, 'AL')] },
+  { id: 'st', chip: 'ST', n: 'Geri sayım', items: [it('Sol üst', 'Kronometre', SOL, 'ST'), it('Sol üst', 'Geri sayım', SOL, 'CN')] },
+  { id: '00', chip: '00', n: 'Ekran uykusu', items: [it('Sol üst', 'Mod adı', SOL, '00'),
+      it('Ana satır', 'Uyku kapalı', ANA, 'nOSLEP'), it('Ana satır', 'Gece uykusu', ANA, '23-7  '), it('Ana satır', 'Hep uyku', ANA, '   ALL'),
+      it('Ana satır', 'Kalan gün işareti', [5, 5], 'd'), it('Ana satır', 'Kalan gün bilinmiyor', [8, 9], '--'), it('Ana satır', 'Saniye', [7, 9], 'SEC'),
+      it('Bluetooth', 'Bluetooth', SOL, 'bL'), it('Bluetooth', 'Eşleşme açık', ANA, '  OPEn'), it('Bluetooth', 'Açıldı', ANA, '    On'),
+      it('Bluetooth', 'Kapandı', ANA, '   OFF'), it('Bluetooth', 'Eşleşme olmadı', ANA, '  Err ')] },
+  { id: 'wa', chip: 'WA', n: 'Kayıp ekranı', items: [it('Sol üst', 'Mod adı', SOL, 'WA'), it('Ana satır', 'Kayıp', ANA, ' LOSt '), it('Ana satır', 'Mesaj', ANA, ' CHAt ')] },
+  { id: 'PL', chip: 'PL', n: 'Telefonu bul', items: [it('Sol üst', 'Mod adı', SOL, 'PL'), it('Ana satır', 'Telefon bağlı', ANA, ' PHOnE'), it('Ana satır', 'Telefon yok', ANA, '  ----'),
+      it('Ana satır', 'Çalıyor', ANA, '  rInG'), it('Ana satır', 'Bluetooth kapalı', ANA, ' nO bL'), it('Ana satır', 'Uyarı açık', ANA, ' L On '), it('Ana satır', 'Uyarı kapalı', ANA, ' L OFF')] },
+  { id: '2F', chip: '2F', n: '2FA kodları', items: [it('Sol üst', 'Mod adı', SOL, '2F'), it('Ana satır', 'Hesap yok', ANA, ' nOnE '), it('Ana satır', 'Saat ayarlı değil', ANA, '  ----')] },
+  { id: 'Ht', chip: 'Ht', n: 'Telefondan istek', items: [it('Sol üst', 'Mod adı', SOL, 'Ht'), it('Ana satır', 'Bekliyor', ANA, ' PrESS'), it('Ana satır', 'Gönderildi', ANA, '  SEnd'),
+      it('Ana satır', 'Cevap yok', ANA, '  Err '), it('Ana satır', 'Bluetooth kapalı', ANA, ' nO bL')] },
+  { id: 'HA', chip: 'HA', n: 'Home Assistant', items: [it('Sol üst', 'Mod adı', SOL, 'HA'), it('Ana satır', 'Anahtar yok', ANA, 'nO KEY'), it('Ana satır', 'Hazır', ANA, ' rEAdY'),
+      it('Ana satır', 'Gönderildi', ANA, '  SEnt'), it('Ana satır', 'Gönderilemedi', ANA, '  Err ')] },
+  { id: '8', chip: '8', n: 'Karar topu', items: [it('Sol üst', 'Mod adı', SOL, '8 '), it('Ana satır', 'Evet', ANA, '   YES'), it('Ana satır', 'Hayır', ANA, '    nO'),
+      it('Ana satır', 'Yarı yarıya', ANA, ' 50-50'), it('Ana satır', 'Kesin', ANA, '  SurE'), it('Ana satır', 'Yakında', ANA, '  SOOn'), it('Ana satır', 'Bekliyor', ANA, '  ----')] },
+];
+const MODE = Object.fromEntries(MODES.map(m => [m.id, m]));
+const range = t => Array.from({ length: t.to - t.from + 1 }, (_, i) => t.from + i);
+const defOf = t => draw(t.from, t.def);
+const SAVED = {};                                   // saate yazılmış yazılar (taslakta bellekte)
+const savedOf = (mid, i) => SAVED[mid + ':' + i] || defOf(MODE[mid].items[i]);
+const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+const changed = (mid, i) => !same(savedOf(mid, i), defOf(MODE[mid].items[i]));
+const nChanged = mid => MODE[mid].items.filter((_, i) => changed(mid, i)).length;
+function placeOf(t) {
+  if (t.from === 0) return 'sol üstteki iki hane';
+  if (t.from === 4 && t.to === 9) return 'ana satırın altı hanesi';
+  if (t.from === t.to) return `ana satırın ${t.from - 3}. hanesi`;
+  return `ana satırın ${t.from - 3}. ve ${t.to - 3}. hanesi`;
+}
+// Bu hanelerde birlikte yanan çizgiler: düzenleyicinin ipucu
+function tiesOf(ps) {
+  const s = [];
+  if (ps.includes(0)) s.push('Ortadaki dikey çizgi iki parça görünür, tek teldir.');
+  if (ps.includes(1)) s.push('İkinci hanede sağdaki iki dikey çizgi tek teldir, soldaki ikisi de: ikişer ikişer yanarlar.');
+  const ad = ps.filter(p => p === 4 || p === 6).map(p => p - 3);
+  if (ad.length) s.push(`${ad.join('. ve ')}. hanede üst ve alt çizgi tek teldir: biri yanarsa öteki de yanar.`);
+  return s.join(' ');
+}
+
+/* ================================================================
+   4. SVG
+   ================================================================ */
+function box(ps, pad) {
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const p of ps) for (const b of BB[p]) { x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.w); y1 = Math.max(y1, b.y + b.h); }
+  return { x: r1(x0 - pad), y: r1(y0 - pad), w: r1(x1 - x0 + 2 * pad), h: r1(y1 - y0 + 2 * pad) };
+}
+const center = p => { const b = box([p], 0); return b.x + b.w / 2; };
+// masks: hane başına yanan çizgiler (bit). edit: dokunulabilir teller; hit: dokunma payı (tuval birimi).
+function digits(ps, masks, { pad = 4, cls = 'lcd', edit = false, hit = 6, style = '', label = '' } = {}) {
+  const b = box(ps, pad);
+  let s = `<svg class="${cls}${edit ? ' ed' : ''}" viewBox="${b.x} ${b.y} ${b.w} ${b.h}" style="${style}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>`;
+  ps.forEach((p, i) => {
+    const m = masks ? masks[i] : 0;
+    for (const e of WIRES[p]) {
+      const on = (m & e.bits) !== 0;
+      const shapes = e.segs.map(pathEl).join('');
+      if (edit) s += `<g class="el${on ? ' on' : ''}" data-p="${p}" data-w="${e.w}" role="switch" tabindex="0" aria-checked="${on}" aria-label="${p - ps[0] + 1}. hane, ${wireName(p, e)}">${shapes}${e.segs.map(x => hitEl(x, hit)).join('')}</g>`;
+      else s += `<g class="el${on ? ' on' : ''}">${shapes}</g>`;
+    }
+  });
+  return s + '</svg>';
+}
+const ALL = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+const whereSvg = t => digits(ALL, ALL.map(p => (p >= t.from && p <= t.to ? 0x1FF : 0)), { cls: 'where', pad: 6, label: 'Saatte yeri: ' + placeOf(t) });
+const mini = (mid, i) => { const t = MODE[mid].items[i]; return digits(range(t), savedOf(mid, i), { cls: 'lcd mini', pad: 3 }); };
+
+/* ================================================================
+   5. Telefon ekranları
+   ================================================================ */
+const PH = [];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const back = (label, go) => `<button class="back" data-go="${go}"><span class="key" aria-hidden="true"></span><span class="lbl">${label}</span></button>`;
+const backOff = label => `<button class="back" disabled><span class="key" aria-hidden="true"></span><span class="lbl">${label}</span></button>`;
+const head = ls => `<div class="head"><h2>${ls.map(l => `<span>${l}</span>`).join('')}</h2></div>`;
+const shell = inner => `<div class="island"></div><div class="status">9:41</div>${inner}<div class="home"></div>`;
+
+function pageModlar() {
+  const rows = MODES.map(m => { const n = nChanged(m.id);
+    return `<button class="r" data-go="list:${m.id}"><span class="l"><span class="inv">${esc(m.chip)}</span>${m.n}</span><b>${n ? `${n} değişti` : `${m.items.length} yazı`}</b></button>`; }).join('');
+  return shell(`<div class="nav">${backOff('Yüzler')}</div>${head(['Modlar'])}<div class="low list"><div class="body">${rows}</div></div>`);
+}
+function pageFsaat(s) {
+  const n = nChanged('saat'), tot = MODE.saat.items.length;
+  return shell(`<div class="nav">${back('Modlar', 'modlar')}<span class="inv">${esc(READ_TXT('saat', s.lang ? 7 : 0))}</span></div>${head([s.h12 ? '12 saat' : '24 saat'])}
+    <div class="low"><div class="body">
+      <div class="r"><span>Biçim</span><span class="opts"><button class="seg" data-set="h12:0" aria-pressed="${!s.h12}">24 saat</button><button class="seg" data-set="h12:1" aria-pressed="${!!s.h12}">12 saat</button></span></div>
+      <div class="r"><span>Saatteki gün adı</span><span class="opts"><button class="seg" data-set="lang:0" aria-pressed="${!s.lang}">Türkçe</button><button class="seg" data-set="lang:1" aria-pressed="${!!s.lang}">İngilizce</button></span></div>
+      <button class="r" data-go="list:saat"><span class="l">Ekran yazıları</span><b>${n ? `${n} değişti` : `${tot} yazı`}</b></button>
+    </div></div>`);
+}
+// Bir yazının saatte okunduğu hali (çip için): her hanenin karşılığı, karşılığı yoksa çizgi
+function READ_TXT(mid, i) { const t = MODE[mid].items[i]; return savedOf(mid, i).map((m, k) => readOf(t.from + k, m, t.def[k]) ?? '–').join(''); }
+function pageList(s) {
+  const m = MODE[s.mode];
+  let g = null, rows = '';
+  m.items.forEach((t, i) => {
+    if (t.g !== g) { g = t.g; rows += `<h3>${g}</h3>`; }
+    rows += `<button class="r" data-go="edit:${m.id}:${i}"><span class="l">${t.l}${changed(m.id, i) ? '<small>değişti</small>' : ''}</span>${mini(m.id, i)}</button>`;
+  });
+  const up = m.id === 'saat' ? back('Saat', 'fsaat') : back('Modlar', 'modlar');
+  return shell(`<div class="nav">${up}<span class="inv">${esc(m.chip)}</span></div>${head(['Ekran', 'yazıları'])}<div class="low list"><div class="body">${rows}</div></div>`);
+}
+function pageEdit(s) {
+  const m = MODE[s.mode], t = m.items[s.i], ps = range(t), saved = savedOf(m.id, s.i), def = defOf(t);
+  const W = 338, want = j => (s.typed ? s.typed.padEnd(ps.length, ' ') : t.def)[j];
+  // Doğrudan düzenleme ancak çizgiler parmakla seçilecek kalınlıktaysa (en ince çizgi ekranda 14 px, çevresinde dokunma payı)
+  const b = box(ps, 6), sc = Math.min(W / b.w, 190 / b.h), direct = sc * Math.min(...ps.map(thin)) >= 14;
+  const label = (p, j) => { const r = readOf(p, s.draft[j], want(j)); return r == null ? ['özel', 'x'] : r === ' ' ? ['boş', 'x'] : [esc(r), '']; };
+  let canvas;
+  if (direct) {
+    const reads = ps.map((p, j) => { const [txt, c] = label(p, j); return `<span class="${c}" style="left:${r1((center(p) - b.x) * sc)}px">${txt}</span>`; }).join('');
+    canvas = `${digits(ps, s.draft, { edit: true, pad: 6, style: `width:${r1(b.w * sc)}px`, hit: 7 })}
+      <div class="reads" style="width:${r1(b.w * sc)}px" aria-hidden="true">${reads}</div>`;
+  } else {
+    const ks = W / b.w, j0 = Math.min(s.sel, ps.length - 1), sel = ps[j0], lb = box([sel], 6), lk = Math.min(W / lb.w, 172 / lb.h);
+    const picks = ps.map((p, j) => { const [txt, c] = label(p, j), near = j < ps.length - 1 ? (center(ps[j + 1]) - center(p)) * ks : 99;
+      return `<button class="seg${c ? ' x' : ''}" data-sel="${j}" aria-pressed="${j === j0}" aria-label="${j + 1}. hane" style="left:${r1((center(p) - b.x) * ks)}px;width:${Math.min(44, Math.floor(near - 4))}px">${txt}</button>`; }).join('');
+    canvas = `<div class="strip">${digits(ps, s.draft, { pad: 6, style: `width:${W}px`, label: 'Yazının saatteki hali' })}</div>
+      <div class="picks" style="width:${W}px">${picks}</div>
+      <div class="lens">${digits([sel], [s.draft[j0]], { edit: true, pad: 6, style: `width:${r1(lb.w * lk)}px`, hit: 6 })}</div>`;
+  }
+  const dirty = !same(s.draft, saved), isDef = same(s.draft, def), n = m.items.length;
+  const hint = 'Bir çizgiye dokun: yanar ya da söner. ' + tiesOf(direct ? ps : [ps[Math.min(s.sel, ps.length - 1)]]);
+  const cta = s.busy ? `<button class="cta busy" disabled>Yazılıyor<i class="blink"></i></button>` : `<button class="cta" data-act="write" ${dirty ? '' : 'disabled'}>Saate yaz</button>`;
+  return shell(`<div class="nav">${back('Ekran yazıları', 'list:' + m.id)}${whereSvg(t)}</div>
+    <div class="ehead"><h2>${t.l}</h2>
+      <div class="sub"><p>${t.g === 'Sol üst' || t.g === 'Ana satır' ? m.n : t.g}<br>${placeOf(t)}</p>
+      ${n > 1 ? `<div class="step"><button class="seg ar" data-step="-1" aria-label="Önceki yazı" ${s.busy ? 'disabled' : ''}></button><b>${s.i + 1}/${n}</b><button class="seg ar nx" data-step="1" aria-label="Sonraki yazı" ${s.busy ? 'disabled' : ''}></button></div>` : ''}</div></div>
+    <div class="canvas${direct ? '' : ' line'}">${canvas}</div>
+    <div class="low ed-low"><div class="body">
+      <p class="hint">${hint}</p>
+      <div class="r"><label for="f${s.k}">Harfle başla</label><input id="f${s.k}" class="field" data-type maxlength="${ps.length}" placeholder="${esc(t.def.trim())}" value="${esc(s.typed)}" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+      <div class="r"><span>Varsayılan</span><span class="end">${digits(ps, def, { cls: 'lcd mini', pad: 4 })}<button class="seg" data-act="def" ${isDef ? 'disabled' : ''}>Geri al</button></span></div>
+    </div></div>
+    <div class="foot">${cta}</div>`);
+}
+
+function render(s) {
+  const f = document.activeElement && s.root.contains(document.activeElement) ? focusKey(document.activeElement) : null;
+  const sc = s.root.querySelector('.screen');
+  sc.innerHTML = s.page === 'modlar' ? pageModlar(s) : s.page === 'fsaat' ? pageFsaat(s) : s.page === 'list' ? pageList(s) : pageEdit(s);
+  if (f) { const el = sc.querySelector(f); if (el) { el.focus({ preventScroll: true }); if (el.matches('input')) el.setSelectionRange(el.value.length, el.value.length); } }
+}
+function focusKey(el) {
+  if (el.dataset.w) return `.el[data-p="${el.dataset.p}"][data-w="${el.dataset.w}"]`;
+  for (const k of ['go', 'set', 'step', 'sel', 'act']) if (el.dataset[k] != null) return `[data-${k}="${el.dataset[k]}"]`;
+  if (el.matches('[data-type]')) return '[data-type]';
+  return null;
+}
+function open(s, to) {
+  const [pg, mid, i] = to.split(':');
+  s.page = pg;
+  if (mid) s.mode = mid;
+  if (pg === 'edit') { s.i = +i; s.draft = [...savedOf(mid, +i)]; s.typed = ''; s.sel = 0; s.busy = false; }
+  render(s);
+  const h = s.root.querySelector('.back:not(:disabled)'); if (h && to) h.focus({ preventScroll: true });
+}
+function toggle(s, p, w) {
+  const t = MODE[s.mode].items[s.i], j = p - t.from, e = WIRES[p].find(x => x.w === w);
+  s.draft[j] ^= e.bits; s.typed = '';
+  if (!(range(t).length > 0)) return;
+  render(s);
+}
+function step(s, d) { const n = MODE[s.mode].items.length; open(s, `edit:${s.mode}:${(s.i + d + n) % n}`); s.root.querySelector(`[data-step="${d}"]`)?.focus(); }
+function write(s) {
+  s.busy = true; render(s);
+  setTimeout(() => { SAVED[s.mode + ':' + s.i] = [...s.draft]; s.busy = false; PH.forEach(o => { if (o !== s && o.page !== 'edit') render(o); }); open(s, 'list:' + s.mode); }, 900);
+}
+
+function phone(cap, start, k) {
+  const fig = document.createElement('figure');
+  fig.innerHTML = `<figcaption>${cap}</figcaption><div class="phone"><div class="screen"></div></div>`;
+  document.getElementById('phones').append(fig);
+  const s = { root: fig, k, page: 'modlar', mode: 'saat', i: 0, sel: 0, draft: [], typed: '', lang: 0, h12: 0 };
+  PH.push(s);
+  fig.addEventListener('pointerdown', ev => {
+    const el = ev.target.closest('.ed .el'); if (!el || s.busy) return;
+    ev.preventDefault(); toggle(s, +el.dataset.p, +el.dataset.w);
+    s.root.querySelector(`.el[data-p="${el.dataset.p}"][data-w="${el.dataset.w}"]`)?.focus({ preventScroll: true });
+  });
+  fig.addEventListener('keydown', ev => {
+    const el = ev.target.closest('.ed .el');
+    if (el && (ev.key === ' ' || ev.key === 'Enter')) { ev.preventDefault(); if (!s.busy) toggle(s, +el.dataset.p, +el.dataset.w); }
+  });
+  fig.addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.go) open(s, b.dataset.go);
+    else if (b.dataset.set) { const [k, v] = b.dataset.set.split(':'); s[k] = +v; render(s); }
+    else if (b.dataset.step) step(s, +b.dataset.step);
+    else if (b.dataset.sel) { s.sel = +b.dataset.sel; render(s); }
+    else if (b.dataset.act === 'def') { s.draft = defOf(MODE[s.mode].items[s.i]); s.typed = ''; render(s); }
+    else if (b.dataset.act === 'write') write(s);
+  });
+  fig.addEventListener('input', ev => {
+    if (!ev.target.matches('[data-type]')) return;
+    const t = MODE[s.mode].items[s.i], n = t.to - t.from + 1;
+    s.typed = ev.target.value.slice(0, n);
+    s.draft = draw(t.from, s.typed.padEnd(n, ' '));
+    render(s);
+  });
+  open(s, start);
+  s.root.querySelector('.back')?.blur();
+}
+
+/* ================================================================
+   6. Camın haritası (pano)
+   ================================================================ */
+const ipath = (grp, cls = 'ind') => IND_GEO[grp].map(([d, tx, ty]) => `<path class="${cls}" d="${d}" transform="translate(${tx} ${ty})"/>`).join('');
+const INDS = [
+  { n: 'Ses (saat başı)', w: P(0, 21), svg: ipath('signal') },
+  { n: 'Zil (alarm açık)', w: P(0, 9), svg: ipath('alarm') },
+  { n: 'PM', w: P(2, 21), svg: ipath('timemode_PM') },
+  { n: '24H', w: P(2, 9), svg: ipath('timemode_24H') },
+  { n: 'LAP (telefon bağlı)', w: P(1, 17), svg: ipath('lap') },
+  { n: 'İki nokta', w: P(1, 9), svg: COLON.map(([x, y, w]) => `<rect class="ind" x="${x}" y="${y}" width="${w}" height="${w}" rx="${w / 2}"/>`).join('') },
+];
+const PLACE = ['Gün adı, 1. harf', 'Gün adı, 2. harf', 'Gün, onlar', 'Gün, birler', 'Ana satır 1', 'Ana satır 2', 'Ana satır 3', 'Ana satır 4', 'Ana satır 5 (küçük)', 'Ana satır 6 (küçük)'];
+const cs = w => `COM ${w >> 6}, SEG ${w & 63}`;
+function buildMap() {
+  const all = box(ALL, 0), V = { x: all.x - 150, y: all.y - 40, w: all.w + 180, h: all.h + 76 };
+  let s = `<svg class="map" viewBox="${V.x} ${V.y} ${V.w} ${V.h}" role="group" aria-label="Saatin ekran parçaları">`;
+  ALL.forEach(p => {
+    for (const e of WIRES[p]) s += `<g class="el" data-p="${p}" data-w="${e.w}" tabindex="0" aria-label="Hane ${p}, ${wireName(p, e)}, ${cs(e.w)}">${e.segs.map(pathEl).join('')}</g>`;
+    const b = box([p], 0); s += `<text class="num" x="${r1(b.x + b.w / 2)}" y="${r1(b.y + b.h + 16)}">${p}</text>`;
+  });
+  INDS.forEach((d, i) => { s += `<g class="ix" data-i="${i}" tabindex="0" aria-label="${d.n}, ${cs(d.w)}">${d.svg}</g>`; });
+  document.getElementById('map').innerHTML = s + '</svg>';
+  document.querySelector('#tbl tbody').innerHTML = ALL.map(p => {
+    const tied = WIRES[p].filter(e => e.segs.length > 1).map(e => wireName(p, e));
+    const none = p === 2 ? 'sol üst çizgi yok' : '';
+    return `<tr data-p="${p}"><td class="n">${p}</td><td>${PLACE[p]}</td><td>${lines(p)}</td><td>${WIRES[p].length}</td><td>${[...tied, none].filter(Boolean).join('; ') || '–'}</td></tr>`;
+  }).join('') + `<tr><td class="n"></td><td>Simgeler</td><td>${INDS.reduce((n, d) => n + (d.svg.match(/<(path|rect)/g) || []).length, 0)}</td><td>${INDS.length}</td><td>düzenlenmez</td></tr>`;
+  const info = document.getElementById('info'), map = document.querySelector('.map');
+  const clear = () => { map.querySelectorAll('.hl').forEach(e => e.classList.remove('hl')); document.querySelectorAll('#tbl tr.hl').forEach(e => e.classList.remove('hl')); };
+  const showWire = el => { clear(); el.classList.add('hl');
+    const p = +el.dataset.p, e = WIRES[p].find(x => x.w === +el.dataset.w);
+    info.innerHTML = `<b>Hane ${p}</b>, ${wireName(p, e)}. ${e.segs.length > 1 ? `${e.segs.length} çizgi tek tel, birlikte yanar.` : 'Tek çizgi.'} ${cs(e.w)}.${e.letters === 'p' ? ' Saatte tek tek yakılarak nokta olduğu görüldü; Sensor Watch haritası da bu haneye bağlıyor.' : ''}`; };
+  const showPos = p => { clear(); map.querySelectorAll(`.el[data-p="${p}"]`).forEach(e => e.classList.add('hl')); document.querySelector(`#tbl tr[data-p="${p}"]`)?.classList.add('hl');
+    info.innerHTML = `<b>Hane ${p}</b>, ${PLACE[p].toLowerCase()}: ${lines(p)} çizgi, ${WIRES[p].length} tel.`; };
+  const showInd = el => { clear(); el.querySelectorAll('.ind').forEach(x => x.classList.add('hl')); const d = INDS[+el.dataset.i]; info.innerHTML = `<b>${d.n}</b>: simge, düzenlenmez. ${cs(d.w)}.`; };
+  for (const ev of ['pointerover', 'focusin']) {
+    map.addEventListener(ev, e => { const el = e.target.closest('.el'), ix = e.target.closest('.ix'); if (el) showWire(el); else if (ix) showInd(ix); });
+    document.getElementById('tbl').addEventListener(ev, e => { const tr = e.target.closest('tr[data-p]'); if (tr) showPos(+tr.dataset.p); });
+  }
+  map.addEventListener('pointerleave', () => { clear(); info.textContent = ''; });
+  document.getElementById('tbl').addEventListener('pointerleave', () => { clear(); info.textContent = ''; });
+  document.querySelectorAll('#tbl tr[data-p]').forEach(tr => tr.tabIndex = 0);
+}
+
+/* pano denetimleri: tema ve boyut */
+document.querySelector('.ctl').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.theme) { document.body.classList.toggle('dark', b.dataset.theme === '1'); document.querySelectorAll('[data-theme]').forEach(x => x.setAttribute('aria-pressed', x === b)); }
+  if (b.dataset.zoom) { document.documentElement.style.setProperty('--zoom', b.dataset.zoom); document.querySelectorAll('[data-zoom]').forEach(x => x.setAttribute('aria-pressed', x === b)); }
+});
+
+const Z = new URLSearchParams(location.search).get('zoom');
+if (Z) { document.documentElement.style.setProperty('--zoom', Z); document.querySelectorAll('[data-zoom]').forEach(x => x.setAttribute('aria-pressed', x.dataset.zoom === Z)); }
+buildMap();
+phone('Saat yüzünün sayfası: yeni satır “Ekran yazıları”', 'fsaat', 1);
+phone('Saat yüzünün yazıları: on dört gün adı', 'list:saat', 2);
+phone('Gün adı, sol üstteki iki hane: Pazar bugün PO gibi görünür', 'edit:saat:0', 3);
+phone('Ana satır: Karar topu “Evet”. Satır seçer, büyüteç düzenler', 'edit:8:1', 4);
+phone('Ekran uykusu “Uyku kapalı”: 1. ve 3. hanede üst ve alt çizgi tek tel', 'edit:00:1', 5);
+phone('Bütün modlar: her birinin kendi yazıları', 'modlar', 6);
+document.activeElement?.blur();
+</script>
+</body>
+</html>

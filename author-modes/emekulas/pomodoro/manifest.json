@@ -1,0 +1,32 @@
+{
+  "manifest": 1,
+  "uid": "0x504F4D31",
+  "label": "Po",
+  "slot": 12,
+  "flags": 3,
+  "name": {"en": "Pomodoro", "tr": "Pomodoro", "de": "Pomodoro"},
+  "author": "emekulas",
+  "version": "1.1.0",
+  "about": {
+    "en": "Work and break timer: 25 min work, 5 min break, long break after four rounds. Beeps and light between phases. Set times in the app or on the watch (A long); last change wins.",
+    "tr": "Çalışma ve mola sayacı: 25 dk çalışma, 5 dk mola, dört turdan sonra uzun mola. Evre bitince öter, ışık yanar. Süreler uygulamada ya da saatte (A uzun) ayarlanır; son yapılan geçerli.",
+    "de": "Arbeits- und Pausentimer: 25 Min. Arbeit, 5 Min. Pause, nach vier Runden lange Pause. Piepton und Licht zwischen den Phasen. Zeiten in der App oder an der Uhr (A lang); die letzte Änderung gilt."
+  },
+  "keys": [
+    {"key": "A", "text": {"en": "Start or pause", "tr": "Başlat ya da duraklat", "de": "Start oder Pause"}},
+    {"key": "L", "text": {"en": "Reset when paused", "tr": "Duraklatınca sıfırla", "de": "In Pause zurücksetzen"}},
+    {"key": "L_LONG", "text": {"en": "Next phase", "tr": "Sıradaki evre", "de": "Nächste Phase"}},
+    {"key": "A_LONG", "text": {"en": "Settings, then save", "tr": "Ayar, sonra kaydet", "de": "Einstellen, speichern"}}
+  ],
+  "min_kernel": "0.9.0",
+  "settings": [
+    {"id": 1, "type": "int", "label": {"en": "Work", "tr": "Çalışma", "de": "Arbeit"},
+     "min": 1, "max": 90, "step": 1, "unit": {"en": "min", "tr": "dk", "de": "Min."}, "default": 25},
+    {"id": 2, "type": "int", "label": {"en": "Short break", "tr": "Kısa mola", "de": "Kurze Pause"},
+     "min": 1, "max": 30, "step": 1, "unit": {"en": "min", "tr": "dk", "de": "Min."}, "default": 5},
+    {"id": 3, "type": "int", "label": {"en": "Long break", "tr": "Uzun mola", "de": "Lange Pause"},
+     "min": 1, "max": 60, "step": 1, "unit": {"en": "min", "tr": "dk", "de": "Min."}, "default": 15},
+    {"id": 4, "type": "int", "label": {"en": "Rounds", "tr": "Tur", "de": "Runden"},
+     "min": 2, "max": 8, "step": 1, "default": 4}
+  ]
+}

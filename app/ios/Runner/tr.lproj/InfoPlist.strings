@@ -1,0 +1,4 @@
+/* iOS izin pencereleri (Türkçe) */
+"NSBluetoothAlwaysUsageDescription" = "BLE91, saatini bulmak ve ona bağlanmak için Bluetooth kullanır.";
+"NSBluetoothPeripheralUsageDescription" = "BLE91, saatini bulmak ve ona bağlanmak için Bluetooth kullanır.";
+"NSLocalNetworkUsageDescription" = "Saatin butonları yerel ağdaki cihazlara (ör. Home Assistant) istek gönderebilir.";

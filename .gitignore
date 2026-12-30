@@ -1,0 +1,28 @@
+.DS_Store
+
+
+# watch
+watch/toolchain/
+watch/ota/.venv/
+watch/firmware/build/
+watch/modules/build/
+.deps/
+__pycache__/
+
+# app (kendi .gitignore'unu da taşır)
+app/dist/
+app/keys/
+*.jks
+*.keystore
+key.properties
+app/assets/firmware/ollee-resmi-*.bin
+
+# Ollee'nin resmi yazılımı ve uygulaması hiçbir zaman depoya girmez
+OW-FW-*
+ollee-resmi-*.bin
+ollee-resmi-*.rofw
+*.apk
+*.aab
+signing.key
+*.key
+author-modes/build/

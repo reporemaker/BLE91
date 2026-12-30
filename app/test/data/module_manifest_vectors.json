@@ -1,0 +1,2901 @@
+{
+ "about": "Ortak manifest vekt\u00f6rleri (Faz 7, G\u00f6rev 7.3). ota/app_vectors.py --manifest-json \u00fcretir; elle de\u011fi\u015ftirme. Kurallar watch/ota/modmanifest.py: uygulaman\u0131n beklentisi okuyucu yolundan (read, read_json), ARA\u00c7 s\u00fctunlar\u0131 (ok, tool, check) kat\u0131 yoldan; ikisi ayr\u0131 s\u00fctunlardad\u0131r. Dizgiler \\uXXXX ka\u00e7\u0131\u015f\u0131yla yaz\u0131l\u0131r.",
+ "legend": {
+  "names": "s: mod ad\u0131 (name.en). ok: ARA\u00c7 kabul\u00fc (kat\u0131 yol, NFC sonras\u0131; build.py ve sign.py). read: OKUYUCU sonucu (read_json, en k\u00fc\u00e7\u00fck manifestte name = {\"en\": s}): valid ya da invalid. clean: uygulaman\u0131n g\u00f6sterece\u011fi ad (ba\u015ftaki * ve bo\u015fluk at\u0131lm\u0131\u015f); null: ad yok (valid ise etikete d\u00f6n\u00fcl\u00fcr) ya da manifest ge\u00e7ersiz.",
+  "authors": "s: yazar ad\u0131. ok: ARA\u00c7 kabul\u00fc (kat\u0131 yol; ayr\u0131lm\u0131\u015f ad da ret). reserved: OKUYUCU, ham de\u011fere reserved_author (uygulama kurmaz). read: OKUYUCU sonucu (en k\u00fc\u00e7\u00fck manifestte author = s): valid, reserved ya da invalid.",
+  "github": "s: GitHub ad\u0131. ok: kural (iki yolda ayn\u0131; okuyucu da bunu uygular).",
+  "skeleton": "a, b: iki ad; ska, skb: iskeletleri (k\u00fc\u00e7\u00fck harf yaln\u0131z A..Z); same: iskeletler e\u015fit mi.",
+  "manifests": "json: bloktaki JSON baytlar\u0131 (onalt\u0131l\u0131k). result: OKUYUCU (read_json) valid / reserved / invalid; settings_ok: valid ise ayar b\u00f6l\u00fcm\u00fc kald\u0131 m\u0131 (false: yaln\u0131z settings d\u00fc\u015ft\u00fc), de\u011filse null; manifest: valid ise uygulaman\u0131n kullanaca\u011f\u0131 bilinen alanlar (dil nesneleri en, tr, de s\u0131ras\u0131yla), de\u011filse null. tool: ARA\u00c7 (kat\u0131 yol: loads + validate) karar\u0131, ok ya da ManifestError kodu; yaln\u0131z bilgi, uygulama e\u015flemez. note: a\u00e7\u0131klama.",
+  "images": "file: 144 baytl\u0131k a\u00e7\u0131k bilet (sabit tohumlu A anahtar\u0131) + g\u00f6r\u00fcnt\u00fc (onalt\u0131l\u0131k). open: Faz 4 checkOpenModule beklenen sonucu (uygulama manifesti yaln\u0131z ok sonras\u0131 okur). locate: blok [ba\u015f\u0131, n] ya da null (modmanifest.locate'in ham sonucu, yerle\u015fim denetimi yok; Dart birebir). result: OKUYUCU read(img): none (blok yok: locate null ya da yerle\u015fim kural\u0131 tutmuyor, layout_problems; ikisi ayn\u0131 say\u0131l\u0131r: manifest yok say\u0131l\u0131r, kurulum serbest, ad etikete d\u00f6ner), valid, reserved, invalid (kimlik ba\u015fl\u0131kla da kar\u015f\u0131la\u015ft\u0131r\u0131l\u0131r). Yani check layout ise result none. settings_ok ve manifest: manifests'teki gibi. check: ARA\u00c7 yerle\u015fim karar\u0131 (build.py ve sign.py: locate + layout_problems): ok, none (ara\u00e7 manifeste hi\u00e7 bakmaz: g\u00f6r\u00fcnt\u00fc 48 bayttan k\u0131sa, sihirli say\u0131 ROM1 de\u011fil, API 2 de\u011fil ya da rsv biti yok), not_found (ROM1, API 2, bit var, blok bulunamad\u0131), layout (blok bulundu ama yerle\u015fim yanl\u0131\u015f: .data'n\u0131n hemen ard\u0131nda de\u011fil ya da d\u00fczeltme girdisi blo\u011fa d\u00fc\u015f\u00fcyor); uygulama check'i ayr\u0131ca e\u015flemez (karar\u0131 result'a yans\u0131r). reason: a\u00e7\u0131klama."
+ },
+ "names": [
+  {
+   "s": "Garaj",
+   "ok": true,
+   "clean": "Garaj",
+   "read": "valid"
+  },
+  {
+   "s": "\u00c7\u011f\u0131\u00f6\u015f\u00fc \u00c7\u011e\u0130\u00d6\u015e\u00dc",
+   "ok": true,
+   "clean": "\u00c7\u011f\u0131\u00f6\u015f\u00fc \u00c7\u011e\u0130\u00d6\u015e\u00dc",
+   "read": "valid"
+  },
+  {
+   "s": "Stra\u00dfe",
+   "ok": true,
+   "clean": "Stra\u00dfe",
+   "read": "valid"
+  },
+  {
+   "s": "\u0130stanbul",
+   "ok": true,
+   "clean": "\u0130stanbul",
+   "read": "valid"
+  },
+  {
+   "s": "O'Neil",
+   "ok": true,
+   "clean": "O'Neil",
+   "read": "valid"
+  },
+  {
+   "s": "A B",
+   "ok": true,
+   "clean": "A B",
+   "read": "valid"
+  },
+  {
+   "s": "AAAAAAAAAAAAAAAA",
+   "ok": true,
+   "clean": "AAAAAAAAAAAAAAAA",
+   "read": "valid"
+  },
+  {
+   "s": "AAAAAAAAAAAAAAAAA",
+   "ok": false,
+   "clean": null,
+   "read": "invalid"
+  },
+  {
+   "s": "*Garaj",
+   "ok": false,
+   "clean": "Garaj",
+   "read": "valid"
+  },
+  {
+   "s": " Garaj",
+   "ok": false,
+   "clean": "Garaj",
+   "read": "valid"
+  },
+  {
+   "s": "* *Garaj",
+   "ok": false,
+   "clean": "Garaj",
+   "read": "valid"
+  },
+  {
+   "s": "**Garaj",
+   "ok": false,
+   "clean": "Garaj",
+   "read": "valid"
+  },
+  {
+   "s": "*AAAAAAAAAAAAAAAA",
+   "ok": false,
+   "clean": "AAAAAAAAAAAAAAAA",
+   "read": "valid"
+  },
+  {
+   "s": "*",
+   "ok": false,
+   "clean": null,
+   "read": "valid"
+  },
+  {
+   "s": "",
+   "ok": false,
+   "clean": null,
+   "read": "valid"
+  },
+  {
+   "s": " * ",
+   "ok": false,
+   "clean": null,
+   "read": "valid"
+  },
+  {
+   "s": "Garaj ",
+   "ok": false,
+   "clean": null,
+   "read": "invalid"
+  },
+  {
+   "s": "Ga*raj",
+   "ok": false,
+   "clean": null,
+   "read": "invalid"
+  },
+  {
+   "s": "A  B",
+   "ok": false,
+   "clean": null,
+   "read": "invalid"
+  },
+  {
+   "s": ".",
+   "ok": false,
+   "clean": null,
+   "read": "invalid"
+  },
+  {
+   "s": "-",
+   "ok": false,
+   "clean": null,
+   "read": "invalid"
+  },
+  {
+   "s": "*.",
+   "ok": false,
+   "clean": null,
+   "read": "invalid"
+  },
+  {
+   "s": "Garaj!",
+   "ok": false,
+   "clean": null,
+   "read": "invalid"
+  },
+  {
+   "s": "20\u00b0C",
+   "ok": false,
+   "clean": null,
+   "read": "invalid"
+  },
+  {
+   "s": "\u00a0Garaj",
+   "ok": false,
+   "clean": null,
+   "read": "invalid"
+  },
+  {
+   "s": "Gar\u202eaj",
+   "ok": false,
+   "clean": null,
+   "read": "invalid"
+  },
+  {
+   "s": "Gar\u200baj",
+   "ok": false,
+   "clean": null,
+   "read": "invalid"
+  },
+  {
+   "s": "Gar\u00adaj",
+   "ok": false,
+   "clean": null,
+   "read": "invalid"
+  },
+  {
+   "s": "\ufeffGaraj",
+   "ok": false,
+   "clean": null,
+   "read": "invalid"
+  },
+  {
+   "s": "Do\u0308r",
+   "ok": true,
+   "clean": null,
+   "read": "invalid"
+  },
+  {
+   "s": "D\u00f6r",
+   "ok": true,
+   "clean": "D\u00f6r",
+   "read": "valid"
+  },
+  {
+   "s": "Ax\u0323",
+   "ok": false,
+   "clean": null,
+   "read": "invalid"
+  },
+  {
+   "s": "A\ud835\udc00",
+   "ok": false,
+   "clean": null,
+   "read": "invalid"
+  },
+  {
+   "s": "Bob\n",
+   "ok": false,
+   "clean": null,
+   "read": "invalid"
+  },
+  {
+   "s": "Bob\t",
+   "ok": false,
+   "clean": null,
+   "read": "invalid"
+  }
+ ],
+ "authors": [
+  {
+   "s": "Bob",
+   "ok": true,
+   "reserved": false,
+   "read": "valid"
+  },
+  {
+   "s": "Ayse K.",
+   "ok": true,
+   "reserved": false,
+   "read": "valid"
+  },
+  {
+   "s": "a_b-c.d",
+   "ok": true,
+   "reserved": false,
+   "read": "valid"
+  },
+  {
+   "s": "aaaaaaaaaaaaaaaaaa",
+   "ok": true,
+   "reserved": false,
+   "read": "valid"
+  },
+  {
+   "s": "aaaaaaaaaaaaaaaaaaa",
+   "ok": false,
+   "reserved": false,
+   "read": "invalid"
+  },
+  {
+   "s": "a  b",
+   "ok": false,
+   "reserved": false,
+   "read": "invalid"
+  },
+  {
+   "s": " Bob",
+   "ok": false,
+   "reserved": false,
+   "read": "invalid"
+  },
+  {
+   "s": "Bob ",
+   "ok": false,
+   "reserved": false,
+   "read": "invalid"
+  },
+  {
+   "s": "",
+   "ok": false,
+   "reserved": false,
+   "read": "invalid"
+  },
+  {
+   "s": "Bob\n",
+   "ok": false,
+   "reserved": false,
+   "read": "invalid"
+  },
+  {
+   "s": "Ay\u015fe",
+   "ok": false,
+   "reserved": false,
+   "read": "invalid"
+  },
+  {
+   "s": "\u212aim",
+   "ok": true,
+   "reserved": false,
+   "read": "invalid"
+  },
+  {
+   "s": "BLE91",
+   "ok": false,
+   "reserved": true,
+   "read": "reserved"
+  },
+  {
+   "s": "ble91",
+   "ok": false,
+   "reserved": true,
+   "read": "reserved"
+  },
+  {
+   "s": "ble 91",
+   "ok": false,
+   "reserved": true,
+   "read": "reserved"
+  },
+  {
+   "s": "b.l.e.9.1",
+   "ok": false,
+   "reserved": true,
+   "read": "reserved"
+  },
+  {
+   "s": "BLEg1",
+   "ok": false,
+   "reserved": true,
+   "read": "reserved"
+  },
+  {
+   "s": "BLEq1",
+   "ok": false,
+   "reserved": true,
+   "read": "reserved"
+  },
+  {
+   "s": "6LE91",
+   "ok": false,
+   "reserved": true,
+   "read": "reserved"
+  },
+  {
+   "s": "8LE91",
+   "ok": false,
+   "reserved": true,
+   "read": "reserved"
+  },
+  {
+   "s": "B1E9l",
+   "ok": false,
+   "reserved": true,
+   "read": "reserved"
+  },
+  {
+   "s": "BIE91",
+   "ok": false,
+   "reserved": true,
+   "read": "reserved"
+  },
+  {
+   "s": "8|e91",
+   "ok": false,
+   "reserved": true,
+   "read": "reserved"
+  },
+  {
+   "s": "B\u200bLE91",
+   "ok": false,
+   "reserved": true,
+   "read": "reserved"
+  },
+  {
+   "s": "BLE\u00b791",
+   "ok": false,
+   "reserved": true,
+   "read": "reserved"
+  },
+  {
+   "s": "B\u202eLE91",
+   "ok": false,
+   "reserved": true,
+   "read": "reserved"
+  },
+  {
+   "s": "ble\u00a091",
+   "ok": false,
+   "reserved": true,
+   "read": "reserved"
+  },
+  {
+   "s": "x\u200bBLE91",
+   "ok": false,
+   "reserved": true,
+   "read": "reserved"
+  },
+  {
+   "s": "ble91fan",
+   "ok": false,
+   "reserved": true,
+   "read": "reserved"
+  },
+  {
+   "s": "BLE91 Team",
+   "ok": false,
+   "reserved": true,
+   "read": "reserved"
+  },
+  {
+   "s": "TheBLE91",
+   "ok": false,
+   "reserved": true,
+   "read": "reserved"
+  },
+  {
+   "s": "My-Ble91",
+   "ok": false,
+   "reserved": true,
+   "read": "reserved"
+  },
+  {
+   "s": "Noble BLE91",
+   "ok": false,
+   "reserved": true,
+   "read": "reserved"
+  },
+  {
+   "s": "Noble Girl",
+   "ok": true,
+   "reserved": false,
+   "read": "valid"
+  },
+  {
+   "s": "Table Glass",
+   "ok": true,
+   "reserved": false,
+   "read": "valid"
+  },
+  {
+   "s": "Cable91",
+   "ok": true,
+   "reserved": false,
+   "read": "valid"
+  },
+  {
+   "s": "Marble91",
+   "ok": true,
+   "reserved": false,
+   "read": "valid"
+  },
+  {
+   "s": "Blue9",
+   "ok": true,
+   "reserved": false,
+   "read": "valid"
+  },
+  {
+   "s": "BLE9",
+   "ok": true,
+   "reserved": false,
+   "read": "valid"
+  },
+  {
+   "s": "ABLE91",
+   "ok": true,
+   "reserved": false,
+   "read": "valid"
+  },
+  {
+   "s": "theble91",
+   "ok": true,
+   "reserved": false,
+   "read": "valid"
+  },
+  {
+   "s": "BLE9\u0130",
+   "ok": false,
+   "reserved": false,
+   "read": "invalid"
+  }
+ ],
+ "github": [
+  {
+   "s": "ayse-k",
+   "ok": true
+  },
+  {
+   "s": "a",
+   "ok": true
+  },
+  {
+   "s": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "ok": true
+  },
+  {
+   "s": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "ok": false
+  },
+  {
+   "s": "A1-b2-C3",
+   "ok": true
+  },
+  {
+   "s": "-a",
+   "ok": false
+  },
+  {
+   "s": "a-",
+   "ok": false
+  },
+  {
+   "s": "a--b",
+   "ok": false
+  },
+  {
+   "s": "a_b",
+   "ok": false
+  },
+  {
+   "s": "a.b",
+   "ok": false
+  },
+  {
+   "s": "a b",
+   "ok": false
+  },
+  {
+   "s": "",
+   "ok": false
+  },
+  {
+   "s": "Bob\n",
+   "ok": false
+  },
+  {
+   "s": "ay\u015fe",
+   "ok": false
+  },
+  {
+   "s": "\uff21",
+   "ok": false
+  }
+ ],
+ "skeleton": [
+  {
+   "a": "BLE91",
+   "b": "blegl",
+   "same": true,
+   "ska": "blegl",
+   "skb": "blegl"
+  },
+  {
+   "a": "BLE91",
+   "b": "b.l_e-9 1",
+   "same": true,
+   "ska": "blegl",
+   "skb": "blegl"
+  },
+  {
+   "a": "rn",
+   "b": "m",
+   "same": true,
+   "ska": "m",
+   "skb": "m"
+  },
+  {
+   "a": "r n",
+   "b": "m",
+   "same": true,
+   "ska": "m",
+   "skb": "m"
+  },
+  {
+   "a": "vv",
+   "b": "w",
+   "same": true,
+   "ska": "w",
+   "skb": "w"
+  },
+  {
+   "a": "rnrn",
+   "b": "mm",
+   "same": true,
+   "ska": "mm",
+   "skb": "mm"
+  },
+  {
+   "a": "rrn",
+   "b": "rm",
+   "same": true,
+   "ska": "rm",
+   "skb": "rm"
+  },
+  {
+   "a": "vvv",
+   "b": "wv",
+   "same": true,
+   "ska": "wv",
+   "skb": "wv"
+  },
+  {
+   "a": "1il|",
+   "b": "llll",
+   "same": true,
+   "ska": "llll",
+   "skb": "llll"
+  },
+  {
+   "a": "0o3e5s8b",
+   "b": "ooeessbb",
+   "same": true,
+   "ska": "ooeessbb",
+   "skb": "ooeessbb"
+  },
+  {
+   "a": "9gqG6bB8",
+   "b": "ggggbbbb",
+   "same": true,
+   "ska": "ggggbbbb",
+   "skb": "ggggbbbb"
+  },
+  {
+   "a": "Ayse K.",
+   "b": "ayse-k",
+   "same": true,
+   "ska": "aysek",
+   "skb": "aysek"
+  },
+  {
+   "a": "Bob",
+   "b": "B0b",
+   "same": true,
+   "ska": "bob",
+   "skb": "bob"
+  },
+  {
+   "a": "Bob",
+   "b": "Rob",
+   "same": false,
+   "ska": "bob",
+   "skb": "rob"
+  },
+  {
+   "a": "Ab",
+   "b": "AB",
+   "same": true,
+   "ska": "ab",
+   "skb": "ab"
+  },
+  {
+   "a": "a\u200bb\u00b7c!d",
+   "b": "abcd",
+   "same": true,
+   "ska": "abcd",
+   "skb": "abcd"
+  },
+  {
+   "a": "\u0130",
+   "b": "i",
+   "same": false,
+   "ska": "",
+   "skb": "l"
+  },
+  {
+   "a": "\u0130",
+   "b": "",
+   "same": true,
+   "ska": "",
+   "skb": ""
+  },
+  {
+   "a": "\u00c4B",
+   "b": "b",
+   "same": true,
+   "ska": "b",
+   "skb": "b"
+  },
+  {
+   "a": "Noble Girl",
+   "b": "nobleglrl",
+   "same": true,
+   "ska": "nobleglrl",
+   "skb": "nobleglrl"
+  },
+  {
+   "a": "m",
+   "b": "nn",
+   "same": false,
+   "ska": "m",
+   "skb": "nn"
+  }
+ ],
+ "manifests": [
+  {
+   "name": "golden_good",
+   "json": "7b2261626f7574223a7b22656e223a224f70656e73207468652067617261676520646f6f722e222c227472223a22476172616a206b6170c4b173c4b16ec4b12061c3a761722e227d2c22617574686f72223a2241797365204b2e222c22666c616773223a302c22676974687562223a22617973652d6b222c226b657973223a5b7b226b6579223a2241222c2274657874223a7b22656e223a224f70656e222c227472223a2241c3a7227d7d2c7b226b6579223a224c5f4c4f4e47222c2274657874223a7b22656e223a22436c6f7365227d7d5d2c226c6162656c223a224741222c226d616e6966657374223a312c226d696e5f6b65726e656c223a22302e322e302d6465763230222c226e616d65223a7b226465223a22476172616765222c22656e223a22476172616765222c227472223a22476172616a227d2c2273657474696e6773223a5b7b2264656661756c74223a747275652c226964223a312c226c6162656c223a7b22656e223a2242656570227d2c2274797065223a22626f6f6c227d2c7b2264656661756c74223a31302c226964223a322c226c6162656c223a7b22656e223a2244656c6179227d2c226d6178223a36302c226d696e223a302c2273746570223a352c2274797065223a22696e74222c22756e6974223a7b22656e223a2273227d7d2c7b2264656661756c74223a302c226964223a332c226c6162656c223a7b22656e223a22446f6f72227d2c226f7074696f6e73223a5b7b22656e223a224c656674227d2c7b22656e223a225269676874222c227472223a225361c49f227d5d2c2274797065223a2263686f696365227d5d2c22736c6f74223a31352c22756964223a313139353436333233332c2276657273696f6e223a22312e302e32227d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 1195463233,
+    "label": "GA",
+    "slot": 15,
+    "flags": 0,
+    "name": {
+     "en": "Garage",
+     "tr": "Garaj",
+     "de": "Garage"
+    },
+    "author": "Ayse K.",
+    "github": "ayse-k",
+    "version": "1.0.2",
+    "about": {
+     "en": "Opens the garage door.",
+     "tr": "Garaj kap\u0131s\u0131n\u0131 a\u00e7ar."
+    },
+    "keys": [
+     {
+      "key": "A",
+      "text": {
+       "en": "Open",
+       "tr": "A\u00e7"
+      }
+     },
+     {
+      "key": "L_LONG",
+      "text": {
+       "en": "Close"
+      }
+     }
+    ],
+    "min_kernel": "0.2.0-dev20",
+    "settings": [
+     {
+      "id": 1,
+      "type": "bool",
+      "label": {
+       "en": "Beep"
+      },
+      "default": true
+     },
+     {
+      "id": 2,
+      "type": "int",
+      "label": {
+       "en": "Delay"
+      },
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": {
+       "en": "s"
+      },
+      "default": 10
+     },
+     {
+      "id": 3,
+      "type": "choice",
+      "label": {
+       "en": "Door"
+      },
+      "options": [
+       {
+        "en": "Left"
+       },
+       {
+        "en": "Right",
+        "tr": "Sa\u011f"
+       }
+      ],
+      "default": 0
+     }
+    ]
+   },
+   "tool": "ok",
+   "note": "alt\u0131n tek bi\u00e7im: b\u00fct\u00fcn alanlar dolu"
+  },
+  {
+   "name": "golden_minimal",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob"
+   },
+   "tool": "ok",
+   "note": "alt\u0131n tek bi\u00e7im: yaln\u0131z zorunlu alanlar"
+  },
+  {
+   "name": "uid_hex_text",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a2230783132333435363738227d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "ok",
+   "note": "onalt\u0131l\u0131 uid yaz\u0131s\u0131: ara\u00e7 kaynak dosyada kabul eder, okuyucu yaln\u0131z JSON tam say\u0131s\u0131"
+  },
+  {
+   "name": "uid_over_64bit",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a31383434363734343037333730393535313631367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "identity",
+   "note": "2^64: Dart'ta double olur; iki tarafta da aral\u0131k d\u0131\u015f\u0131"
+  },
+  {
+   "name": "uid_true",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a747275657d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "identity",
+   "note": "true tam say\u0131 de\u011fil (Dart: bool is int yanl\u0131\u015f)"
+  },
+  {
+   "name": "uid_ours",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a313131313033313830397d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "identity",
+   "note": "0x4239xxxx bizim mod\u00fcllere ayr\u0131lm\u0131\u015f"
+  },
+  {
+   "name": "flags_minus_zero",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a2d302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "ok",
+   "note": "-0: okuyucu tam say\u0131 saymaz (Dart'ta -0.0); kat\u0131 yol 0 okur"
+  },
+  {
+   "name": "flags_float",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302e302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "identity",
+   "note": "0.0 double: tam say\u0131 de\u011fil"
+  },
+  {
+   "name": "flags_exp",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a3065302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "identity",
+   "note": "0e0 double: tam say\u0131 de\u011fil"
+  },
+  {
+   "name": "exp_minus_zero",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c2278223a31652d307d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob"
+   },
+   "tool": "ok",
+   "note": "bilinmeyen alanda 1e-0: \u00fcss\u00fcn i\u015fareti, -0 say\u0131s\u0131 de\u011fil; ge\u00e7erli JSON"
+  },
+  {
+   "name": "exp_minus_zero_forms",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c2278223a5b31452d302c322e35652d302c32652d30352c2d30652d305d7d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob"
+   },
+   "tool": "ok",
+   "note": "\u00fcs bi\u00e7imleri: 1E-0, 2.5e-0, 2e-05, -0e-0 b\u00fct\u00fcn belirte\u00e7 olarak dokunulmaz"
+  },
+  {
+   "name": "exp_minus_zero_reserved",
+   "json": "7b22617574686f72223a22424c453931222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c2278223a31652d307d",
+   "result": "reserved",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "reserved",
+   "note": "ayr\u0131lm\u0131\u015f ad ve bilinmeyen alanda 1e-0: JSON hatas\u0131 de\u011fil, ayr\u0131lm\u0131\u015f"
+  },
+  {
+   "name": "exp_minus_zero_settings",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c2273657474696e6773223a5b7b2264656661756c74223a747275652c226964223a312c226c6162656c223a7b22656e223a2242656570227d2c2274797065223a22626f6f6c222c2278223a31652d307d5d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob",
+    "settings": [
+     {
+      "id": 1,
+      "type": "bool",
+      "label": {
+       "en": "Beep"
+      },
+      "default": true
+     }
+    ]
+   },
+   "tool": "settings",
+   "note": "ayar alan\u0131n\u0131n bilinmeyen alt alan\u0131nda 1e-0: yok say\u0131l\u0131r, ayarlar kal\u0131r"
+  },
+  {
+   "name": "flags_exp_minus_zero",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a31652d302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "identity",
+   "note": "bayrak 1e-0: double, tam say\u0131 de\u011fil (JSON hatas\u0131 de\u011fil)"
+  },
+  {
+   "name": "minus_zero_unknown_field",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c2278223a2d307d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob"
+   },
+   "tool": "ok",
+   "note": "bilinmeyen alanda -0 say\u0131s\u0131: yok say\u0131l\u0131r"
+  },
+  {
+   "name": "minus_zero_forms",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c2278223a5b2d302e352c2d3065332c2d30452d302c2d302c7b222d30223a2d307d5d7d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob"
+   },
+   "tool": "ok",
+   "note": "-0.5, -0e3, -0E-0 dokunulmaz; dizideki ve nesnedeki -0 say\u0131s\u0131 (anahtar \"-0\" dizgi)"
+  },
+  {
+   "name": "minus_zero_in_string",
+   "json": "7b2261626f7574223a7b22656e223a22536574202d30206f722031652d30227d2c22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob",
+    "about": {
+     "en": "Set -0 or 1e-0"
+    }
+   },
+   "tool": "ok",
+   "note": "dizgi i\u00e7indeki -0 ve 1e-0 metin: about aynen kal\u0131r"
+  },
+  {
+   "name": "minus_zero_escaped_quote",
+   "json": "7b2261626f7574223a7b22656e223a22536179205c222d305c22206e6f77227d2c22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob",
+    "about": {
+     "en": "Say \"-0\" now"
+    }
+   },
+   "tool": "ok",
+   "note": "ka\u00e7\u0131\u015fl\u0131 t\u0131rnaklar aras\u0131nda -0: h\u00e2l\u00e2 dizgi i\u00e7inde, about aynen kal\u0131r"
+  },
+  {
+   "name": "minus_zero_after_backslash_string",
+   "json": "7b2261223a22785c5c222c22617574686f72223a22426f62222c22666c616773223a2d302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "ok",
+   "note": "ters b\u00f6l\u00fcyle biten dizgiden sonra bayrak -0: dizgi d\u0131\u015f\u0131nda, okuyucu tam say\u0131 saymaz"
+  },
+  {
+   "name": "manifest_2",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a322c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "version",
+   "note": "manifest 1 de\u011fil: yok say\u0131l\u0131r"
+  },
+  {
+   "name": "manifest_float",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312e302c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "version",
+   "note": "1.0 double"
+  },
+  {
+   "name": "name_en_missing",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b227472223a22476172616a227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "name",
+   "note": "ad dil nesnesinde en zorunlu"
+  },
+  {
+   "name": "about_en_missing",
+   "json": "7b2261626f7574223a7b227472223a224d657268616261227d2c22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "about",
+   "note": "about dil nesnesinde en zorunlu"
+  },
+  {
+   "name": "name_bidi_escape",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a224761725c7532303265616a227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "name",
+   "note": "y\u00f6n karakteri JSON'da \\u202e ka\u00e7\u0131\u015f\u0131yla"
+  },
+  {
+   "name": "about_bidi_raw",
+   "json": "7b2261626f7574223a7b22656e223a224869e281a67468657265227d2c22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "about",
+   "note": "y\u00f6n karakteri (U+2066) ham UTF-8"
+  },
+  {
+   "name": "author_bidi_escape",
+   "json": "7b22617574686f72223a22426f5c753230326562222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "author",
+   "note": "yazar ad\u0131nda y\u00f6n karakteri"
+  },
+  {
+   "name": "name_zwsp",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a224761725c7532303062616a227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "name",
+   "note": "g\u00f6r\u00fcnmez karakter (U+200B)"
+  },
+  {
+   "name": "name_combining_not_nfc",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a22446fcc8872227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "ok",
+   "note": "birle\u015fen i\u015faret (o + U+0308): ara\u00e7 NFC ile D\u00f6r yapar ve kabul eder; okuyucu NFC yapmaz, reddeder"
+  },
+  {
+   "name": "name_combining_no_compose",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a224178cca3227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "name",
+   "note": "birle\u015fmeyen i\u015faret (x + U+0323): NFC'den sonra da kal\u0131r, iki yol da reddeder"
+  },
+  {
+   "name": "name_precomposed",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2244c3b672227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "D\u00f6r"
+    },
+    "author": "Bob"
+   },
+   "tool": "ok",
+   "note": "tek kod noktal\u0131 \u00f6"
+  },
+  {
+   "name": "name_nonbmp_escape",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a22415c75643833355c7564633030227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "name",
+   "note": "BMP d\u0131\u015f\u0131 harf (vekil \u00e7ifti ka\u00e7\u0131\u015f\u0131): k\u00fcmede yok; Dart'ta runes ile tek karakter"
+  },
+  {
+   "name": "name_lone_surrogate_escape",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a22415c7564383030227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "name",
+   "note": "tek vekil ka\u00e7\u0131\u015f\u0131 (\\ud800): JSON ge\u00e7erli, k\u00fcmede yok"
+  },
+  {
+   "name": "name_16_turkish",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a22c387c49fc4b1c3b6c59fc3bc20c387c49ec4b0c396c59ec39c206162227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "\u00c7\u011f\u0131\u00f6\u015f\u00fc \u00c7\u011e\u0130\u00d6\u015e\u00dc ab"
+    },
+    "author": "Bob"
+   },
+   "tool": "ok",
+   "note": "16 kod noktas\u0131, T\u00fcrk\u00e7e harfler"
+  },
+  {
+   "name": "name_17",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a22c387c49fc4b1c3b6c59fc3bc20c387c49ec4b0c396c59ec39c20616263227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "name",
+   "note": "17 kod noktas\u0131"
+  },
+  {
+   "name": "name_degree",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a223230c2b043227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "name",
+   "note": "\u00b0 yaln\u0131z metin k\u00fcmesinde, ad k\u00fcmesinde yok"
+  },
+  {
+   "name": "about_degree",
+   "json": "7b2261626f7574223a7b22656e223a223230c2b043227d2c22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob",
+    "about": {
+     "en": "20\u00b0C"
+    }
+   },
+   "tool": "ok",
+   "note": "\u00b0 metin k\u00fcmesinde"
+  },
+  {
+   "name": "about_200",
+   "json": "7b2261626f7574223a7b22656e223a226161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161227d2c22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob",
+    "about": {
+     "en": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   "tool": "ok",
+   "note": "about 200 karakter"
+  },
+  {
+   "name": "about_201",
+   "json": "7b2261626f7574223a7b22656e223a22616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161227d2c22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "about",
+   "note": "about 201 karakter"
+  },
+  {
+   "name": "author_18",
+   "json": "7b22617574686f72223a22616161616161616161616161616161616161222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "aaaaaaaaaaaaaaaaaa"
+   },
+   "tool": "ok",
+   "note": "yazar ad\u0131 18 karakter"
+  },
+  {
+   "name": "author_19",
+   "json": "7b22617574686f72223a2261616161616161616161616161616161616161222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "author",
+   "note": "yazar ad\u0131 19 karakter"
+  },
+  {
+   "name": "author_newline",
+   "json": "7b22617574686f72223a22426f625c6e222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "author",
+   "note": "sondaki \\n (Dart $ ve Python fullmatch ret)"
+  },
+  {
+   "name": "author_kelvin_sign",
+   "json": "7b22617574686f72223a22e284aa696d222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "ok",
+   "note": "Kelvin i\u015fareti (U+212A): ara\u00e7 NFC ile K yapar ve kabul eder; okuyucu ASCII d\u0131\u015f\u0131 diye reddeder"
+  },
+  {
+   "name": "author_turkish",
+   "json": "7b22617574686f72223a224179c59f65222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "author",
+   "note": "yazar ad\u0131 yaln\u0131z ASCII"
+  },
+  {
+   "name": "min_kernel_newline",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226d696e5f6b65726e656c223a22302e322e302d64657632305c6e222c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "min_kernel",
+   "note": "sondaki \\n"
+  },
+  {
+   "name": "min_kernel_plain",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226d696e5f6b65726e656c223a22312e322e33222c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob",
+    "min_kernel": "1.2.3"
+   },
+   "tool": "ok",
+   "note": "-dev eki iste\u011fe ba\u011fl\u0131"
+  },
+  {
+   "name": "min_kernel_short",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226d696e5f6b65726e656c223a22302e32222c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "min_kernel",
+   "note": "\u00fc\u00e7 say\u0131 gerekir"
+  },
+  {
+   "name": "github_newline",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c22676974687562223a22617973655c6e222c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "github",
+   "note": "sondaki \\n"
+  },
+  {
+   "name": "version_13",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c2276657273696f6e223a2231313131313131313131313131227d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "version_text",
+   "note": "s\u00fcr\u00fcm yaz\u0131s\u0131 13 karakter"
+  },
+  {
+   "name": "reserved_plain",
+   "json": "7b22617574686f72223a22424c453931222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "reserved",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "reserved",
+   "note": "ayr\u0131lm\u0131\u015f ad"
+  },
+  {
+   "name": "reserved_zwsp",
+   "json": "7b22617574686f72223a22425c75323030624c453931222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "reserved",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "reserved",
+   "note": "araya g\u00f6r\u00fcnmez karakter: iskelette at\u0131l\u0131r"
+  },
+  {
+   "name": "reserved_middot",
+   "json": "7b22617574686f72223a22424c45c2b73931222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "reserved",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "reserved",
+   "note": "araya orta nokta"
+  },
+  {
+   "name": "reserved_homoglyph",
+   "json": "7b22617574686f72223a22364c457131222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "reserved",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "reserved",
+   "note": "benzer g\u00f6r\u00fcnen harfler"
+  },
+  {
+   "name": "reserved_the",
+   "json": "7b22617574686f72223a22546865424c453931222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "reserved",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "reserved",
+   "note": "k\u00fc\u00e7\u00fckten b\u00fcy\u00fck harfe ge\u00e7i\u015f s\u00f6zc\u00fck ba\u015f\u0131"
+  },
+  {
+   "name": "reserved_rest_broken",
+   "json": "7b22617574686f72223a22424c453931222c226d616e6966657374223a377d",
+   "result": "reserved",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "reserved",
+   "note": "geri kalan\u0131 bozuk olsa da ayr\u0131lm\u0131\u015f ad \u00f6nce"
+  },
+  {
+   "name": "not_reserved_dotted_i",
+   "json": "7b22617574686f72223a22424c4539c4b0222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "author",
+   "note": "BLE9 + \u0130: ayr\u0131lm\u0131\u015f de\u011fil (iskelette k\u00fc\u00e7\u00fck harf yaln\u0131z A..Z), yazar kural\u0131na uymaz"
+  },
+  {
+   "name": "not_reserved_noble",
+   "json": "7b22617574686f72223a224e6f626c65204769726c222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Noble Girl"
+   },
+   "tool": "ok",
+   "note": "iskelette blegl var ama s\u00f6zc\u00fck ba\u015f\u0131nda de\u011fil"
+  },
+  {
+   "name": "dup_author_last_wins",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c22617574686f72223a22416e6e227d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Ann"
+   },
+   "tool": "json",
+   "note": "yinelenen anahtar: okuyucuda son de\u011fer (Ann), ara\u00e7ta hata"
+  },
+  {
+   "name": "dup_reserved_then_ok",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c22617574686f72223a22424c453931222c22617574686f72223a22426f6232227d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob2"
+   },
+   "tool": "json",
+   "note": "ayr\u0131lm\u0131\u015f ad \u00f6nce, sonra ba\u015fka ad: son de\u011fer ge\u00e7er, ayr\u0131lm\u0131\u015f de\u011fil"
+  },
+  {
+   "name": "dup_ok_then_reserved",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c22617574686f72223a22426f6232222c22617574686f72223a22424c453931227d",
+   "result": "reserved",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "json",
+   "note": "son de\u011fer ayr\u0131lm\u0131\u015f ad"
+  },
+  {
+   "name": "dup_name_lang",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c226e616d65223a7b22656e223a2241222c22656e223a22426565227d7d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Bee"
+    },
+    "author": "Bob"
+   },
+   "tool": "json",
+   "note": "i\u00e7 nesnede yinelenen anahtar: son de\u011fer"
+  },
+  {
+   "name": "settings_unknown_type",
+   "json": "7b2261626f7574223a7b22656e223a224f70656e73207468652067617261676520646f6f722e222c227472223a22476172616a206b6170c4b173c4b16ec4b12061c3a761722e227d2c22617574686f72223a2241797365204b2e222c22666c616773223a302c22676974687562223a22617973652d6b222c226b657973223a5b7b226b6579223a2241222c2274657874223a7b22656e223a224f70656e222c227472223a2241c3a7227d7d2c7b226b6579223a224c5f4c4f4e47222c2274657874223a7b22656e223a22436c6f7365227d7d5d2c226c6162656c223a224741222c226d616e6966657374223a312c226d696e5f6b65726e656c223a22302e322e302d6465763230222c226e616d65223a7b226465223a22476172616765222c22656e223a22476172616765222c227472223a22476172616a227d2c2273657474696e6773223a5b7b2264656661756c74223a302c226964223a312c226c6162656c223a7b22656e223a2253227d2c2274797065223a22736c69646572227d5d2c22736c6f74223a31352c22756964223a313139353436333233332c2276657273696f6e223a22312e302e32227d",
+   "result": "valid",
+   "settings_ok": false,
+   "manifest": {
+    "manifest": 1,
+    "uid": 1195463233,
+    "label": "GA",
+    "slot": 15,
+    "flags": 0,
+    "name": {
+     "en": "Garage",
+     "tr": "Garaj",
+     "de": "Garage"
+    },
+    "author": "Ayse K.",
+    "github": "ayse-k",
+    "version": "1.0.2",
+    "about": {
+     "en": "Opens the garage door.",
+     "tr": "Garaj kap\u0131s\u0131n\u0131 a\u00e7ar."
+    },
+    "keys": [
+     {
+      "key": "A",
+      "text": {
+       "en": "Open",
+       "tr": "A\u00e7"
+      }
+     },
+     {
+      "key": "L_LONG",
+      "text": {
+       "en": "Close"
+      }
+     }
+    ],
+    "min_kernel": "0.2.0-dev20"
+   },
+   "tool": "settings",
+   "note": "bilinmeyen ayar t\u00fcr\u00fc: yaln\u0131z settings d\u00fc\u015fer"
+  },
+  {
+   "name": "settings_text_type",
+   "json": "7b2261626f7574223a7b22656e223a224f70656e73207468652067617261676520646f6f722e222c227472223a22476172616a206b6170c4b173c4b16ec4b12061c3a761722e227d2c22617574686f72223a2241797365204b2e222c22666c616773223a302c22676974687562223a22617973652d6b222c226b657973223a5b7b226b6579223a2241222c2274657874223a7b22656e223a224f70656e222c227472223a2241c3a7227d7d2c7b226b6579223a224c5f4c4f4e47222c2274657874223a7b22656e223a22436c6f7365227d7d5d2c226c6162656c223a224741222c226d616e6966657374223a312c226d696e5f6b65726e656c223a22302e322e302d6465763230222c226e616d65223a7b226465223a22476172616765222c22656e223a22476172616765222c227472223a22476172616a227d2c2273657474696e6773223a5b7b2264656661756c74223a2278222c226964223a312c226c6162656c223a7b22656e223a2253227d2c2274797065223a2274657874227d5d2c22736c6f74223a31352c22756964223a313139353436333233332c2276657273696f6e223a22312e302e32227d",
+   "result": "valid",
+   "settings_ok": false,
+   "manifest": {
+    "manifest": 1,
+    "uid": 1195463233,
+    "label": "GA",
+    "slot": 15,
+    "flags": 0,
+    "name": {
+     "en": "Garage",
+     "tr": "Garaj",
+     "de": "Garage"
+    },
+    "author": "Ayse K.",
+    "github": "ayse-k",
+    "version": "1.0.2",
+    "about": {
+     "en": "Opens the garage door.",
+     "tr": "Garaj kap\u0131s\u0131n\u0131 a\u00e7ar."
+    },
+    "keys": [
+     {
+      "key": "A",
+      "text": {
+       "en": "Open",
+       "tr": "A\u00e7"
+      }
+     },
+     {
+      "key": "L_LONG",
+      "text": {
+       "en": "Close"
+      }
+     }
+    ],
+    "min_kernel": "0.2.0-dev20"
+   },
+   "tool": "settings",
+   "note": "yaz\u0131 alan\u0131 yok: settings d\u00fc\u015fer"
+  },
+  {
+   "name": "settings_nine",
+   "json": "7b2261626f7574223a7b22656e223a224f70656e73207468652067617261676520646f6f722e222c227472223a22476172616a206b6170c4b173c4b16ec4b12061c3a761722e227d2c22617574686f72223a2241797365204b2e222c22666c616773223a302c22676974687562223a22617973652d6b222c226b657973223a5b7b226b6579223a2241222c2274657874223a7b22656e223a224f70656e222c227472223a2241c3a7227d7d2c7b226b6579223a224c5f4c4f4e47222c2274657874223a7b22656e223a22436c6f7365227d7d5d2c226c6162656c223a224741222c226d616e6966657374223a312c226d696e5f6b65726e656c223a22302e322e302d6465763230222c226e616d65223a7b226465223a22476172616765222c22656e223a22476172616765222c227472223a22476172616a227d2c2273657474696e6773223a5b7b2264656661756c74223a66616c73652c226964223a312c226c6162656c223a7b22656e223a2253227d2c2274797065223a22626f6f6c227d2c7b2264656661756c74223a66616c73652c226964223a322c226c6162656c223a7b22656e223a2253227d2c2274797065223a22626f6f6c227d2c7b2264656661756c74223a66616c73652c226964223a332c226c6162656c223a7b22656e223a2253227d2c2274797065223a22626f6f6c227d2c7b2264656661756c74223a66616c73652c226964223a342c226c6162656c223a7b22656e223a2253227d2c2274797065223a22626f6f6c227d2c7b2264656661756c74223a66616c73652c226964223a352c226c6162656c223a7b22656e223a2253227d2c2274797065223a22626f6f6c227d2c7b2264656661756c74223a66616c73652c226964223a362c226c6162656c223a7b22656e223a2253227d2c2274797065223a22626f6f6c227d2c7b2264656661756c74223a66616c73652c226964223a372c226c6162656c223a7b22656e223a2253227d2c2274797065223a22626f6f6c227d2c7b2264656661756c74223a66616c73652c226964223a382c226c6162656c223a7b22656e223a2253227d2c2274797065223a22626f6f6c227d2c7b2264656661756c74223a66616c73652c226964223a392c226c6162656c223a7b22656e223a2253227d2c2274797065223a22626f6f6c227d5d2c22736c6f74223a31352c22756964223a313139353436333233332c2276657273696f6e223a22312e302e32227d",
+   "result": "valid",
+   "settings_ok": false,
+   "manifest": {
+    "manifest": 1,
+    "uid": 1195463233,
+    "label": "GA",
+    "slot": 15,
+    "flags": 0,
+    "name": {
+     "en": "Garage",
+     "tr": "Garaj",
+     "de": "Garage"
+    },
+    "author": "Ayse K.",
+    "github": "ayse-k",
+    "version": "1.0.2",
+    "about": {
+     "en": "Opens the garage door.",
+     "tr": "Garaj kap\u0131s\u0131n\u0131 a\u00e7ar."
+    },
+    "keys": [
+     {
+      "key": "A",
+      "text": {
+       "en": "Open",
+       "tr": "A\u00e7"
+      }
+     },
+     {
+      "key": "L_LONG",
+      "text": {
+       "en": "Close"
+      }
+     }
+    ],
+    "min_kernel": "0.2.0-dev20"
+   },
+   "tool": "settings",
+   "note": "8'den \u00e7ok alan"
+  },
+  {
+   "name": "settings_options_plain",
+   "json": "7b2261626f7574223a7b22656e223a224f70656e73207468652067617261676520646f6f722e222c227472223a22476172616a206b6170c4b173c4b16ec4b12061c3a761722e227d2c22617574686f72223a2241797365204b2e222c22666c616773223a302c22676974687562223a22617973652d6b222c226b657973223a5b7b226b6579223a2241222c2274657874223a7b22656e223a224f70656e222c227472223a2241c3a7227d7d2c7b226b6579223a224c5f4c4f4e47222c2274657874223a7b22656e223a22436c6f7365227d7d5d2c226c6162656c223a224741222c226d616e6966657374223a312c226d696e5f6b65726e656c223a22302e322e302d6465763230222c226e616d65223a7b226465223a22476172616765222c22656e223a22476172616765222c227472223a22476172616a227d2c2273657474696e6773223a5b7b2264656661756c74223a302c226964223a312c226c6162656c223a7b22656e223a2253227d2c226f7074696f6e73223a5b2261222c2262225d2c2274797065223a2263686f696365227d5d2c22736c6f74223a31352c22756964223a313139353436333233332c2276657273696f6e223a22312e302e32227d",
+   "result": "valid",
+   "settings_ok": false,
+   "manifest": {
+    "manifest": 1,
+    "uid": 1195463233,
+    "label": "GA",
+    "slot": 15,
+    "flags": 0,
+    "name": {
+     "en": "Garage",
+     "tr": "Garaj",
+     "de": "Garage"
+    },
+    "author": "Ayse K.",
+    "github": "ayse-k",
+    "version": "1.0.2",
+    "about": {
+     "en": "Opens the garage door.",
+     "tr": "Garaj kap\u0131s\u0131n\u0131 a\u00e7ar."
+    },
+    "keys": [
+     {
+      "key": "A",
+      "text": {
+       "en": "Open",
+       "tr": "A\u00e7"
+      }
+     },
+     {
+      "key": "L_LONG",
+      "text": {
+       "en": "Close"
+      }
+     }
+    ],
+    "min_kernel": "0.2.0-dev20"
+   },
+   "tool": "settings",
+   "note": "se\u00e7enekler d\u00fcz yaz\u0131 (dil nesnesi olmal\u0131)"
+  },
+  {
+   "name": "settings_not_list",
+   "json": "7b2261626f7574223a7b22656e223a224f70656e73207468652067617261676520646f6f722e222c227472223a22476172616a206b6170c4b173c4b16ec4b12061c3a761722e227d2c22617574686f72223a2241797365204b2e222c22666c616773223a302c22676974687562223a22617973652d6b222c226b657973223a5b7b226b6579223a2241222c2274657874223a7b22656e223a224f70656e222c227472223a2241c3a7227d7d2c7b226b6579223a224c5f4c4f4e47222c2274657874223a7b22656e223a22436c6f7365227d7d5d2c226c6162656c223a224741222c226d616e6966657374223a312c226d696e5f6b65726e656c223a22302e322e302d6465763230222c226e616d65223a7b226465223a22476172616765222c22656e223a22476172616765222c227472223a22476172616a227d2c2273657474696e6773223a2278222c22736c6f74223a31352c22756964223a313139353436333233332c2276657273696f6e223a22312e302e32227d",
+   "result": "valid",
+   "settings_ok": false,
+   "manifest": {
+    "manifest": 1,
+    "uid": 1195463233,
+    "label": "GA",
+    "slot": 15,
+    "flags": 0,
+    "name": {
+     "en": "Garage",
+     "tr": "Garaj",
+     "de": "Garage"
+    },
+    "author": "Ayse K.",
+    "github": "ayse-k",
+    "version": "1.0.2",
+    "about": {
+     "en": "Opens the garage door.",
+     "tr": "Garaj kap\u0131s\u0131n\u0131 a\u00e7ar."
+    },
+    "keys": [
+     {
+      "key": "A",
+      "text": {
+       "en": "Open",
+       "tr": "A\u00e7"
+      }
+     },
+     {
+      "key": "L_LONG",
+      "text": {
+       "en": "Close"
+      }
+     }
+    ],
+    "min_kernel": "0.2.0-dev20"
+   },
+   "tool": "settings",
+   "note": "settings liste de\u011fil"
+  },
+  {
+   "name": "settings_empty",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c2273657474696e6773223a5b5d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob",
+    "settings": []
+   },
+   "tool": "ok",
+   "note": "bo\u015f ayar listesi kabul"
+  },
+  {
+   "name": "settings_extra_subfield",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c2273657474696e6773223a5b7b2264656661756c74223a747275652c2268656c70223a2278222c226964223a312c226c6162656c223a7b22656e223a2242656570227d2c2274797065223a22626f6f6c227d5d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob",
+    "settings": [
+     {
+      "id": 1,
+      "type": "bool",
+      "label": {
+       "en": "Beep"
+      },
+      "default": true
+     }
+    ]
+   },
+   "tool": "settings",
+   "note": "ayar alan\u0131nda bilinmeyen alt alan: okuyucu yok sayar, ara\u00e7 reddeder"
+  },
+  {
+   "name": "settings_int_off_grid",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c2273657474696e6773223a5b7b2264656661756c74223a372c226964223a312c226c6162656c223a7b22656e223a2244656c6179227d2c226d6178223a36302c226d696e223a302c2273746570223a352c2274797065223a22696e74227d5d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob",
+    "settings": [
+     {
+      "id": 1,
+      "type": "int",
+      "label": {
+       "en": "Delay"
+      },
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "default": 7
+     }
+    ]
+   },
+   "tool": "ok",
+   "note": "varsay\u0131lan ad\u0131m \u0131zgaras\u0131nda de\u011fil: bilerek denetlenmez"
+  },
+  {
+   "name": "settings_bad_and_name_bad",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2242616421227d2c2273657474696e6773223a5b7b2264656661756c74223a302c226964223a312c226c6162656c223a7b22656e223a2253227d2c2274797065223a22736c69646572227d5d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "name",
+   "note": "ayar bozuk ve ad bozuk: ad y\u00fcz\u00fcnden b\u00fct\u00fcn manifest ge\u00e7ersiz"
+  },
+  {
+   "name": "name_star",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a222a476172616a227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Garaj"
+    },
+    "author": "Bob"
+   },
+   "tool": "name",
+   "note": "ba\u015ftaki *: okuyucu atar (Garaj), ara\u00e7 reddeder"
+  },
+  {
+   "name": "name_star_space",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a222a202a476172616a222c227472223a222020476172616a227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Garaj",
+     "tr": "Garaj"
+    },
+    "author": "Bob"
+   },
+   "tool": "name",
+   "note": "ba\u015ftaki * ve bo\u015fluklar her dilde at\u0131l\u0131r"
+  },
+  {
+   "name": "name_star_only",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a222a227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "author": "Bob"
+   },
+   "tool": "name",
+   "note": "en bo\u015f kal\u0131r: ad yok, etikete d\u00f6n\u00fcl\u00fcr"
+  },
+  {
+   "name": "name_star_tr_only",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a22476172616765222c227472223a222a2a227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Garage"
+    },
+    "author": "Bob"
+   },
+   "tool": "name",
+   "note": "bo\u015f kalan tr d\u00fc\u015fer"
+  },
+  {
+   "name": "name_star_inner",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2247612a72616a227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "name",
+   "note": "i\u00e7teki * at\u0131lmaz"
+  },
+  {
+   "name": "name_star_trailing_space",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a222a476172616a20227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "name",
+   "note": "sondaki bo\u015fluk at\u0131lmaz"
+  },
+  {
+   "name": "bom",
+   "json": "efbbbf7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "ok",
+   "note": "BOM: okuyucu atmaz (JSON hatas\u0131), ara\u00e7 atar"
+  },
+  {
+   "name": "utf8_surrogate",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c2278223a22eda080227d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "json",
+   "note": "UTF-8 ile yaz\u0131lm\u0131\u015f vekil (ED A0 80)"
+  },
+  {
+   "name": "utf8_overlong",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c2278223a22c080227d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "json",
+   "note": "a\u015f\u0131r\u0131 uzun kodlama (C0 80)"
+  },
+  {
+   "name": "utf8_bad_byte",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c2278223a22ff227d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "json",
+   "note": "ge\u00e7ersiz UTF-8 bayt\u0131"
+  },
+  {
+   "name": "nan",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c2278223a4e614e7d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "json",
+   "note": "NaN JSON de\u011fil"
+  },
+  {
+   "name": "infinity",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c2278223a2d496e66696e6974797d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "json",
+   "note": "Infinity JSON de\u011fil"
+  },
+  {
+   "name": "not_object",
+   "json": "5b315d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "json",
+   "note": "nesne de\u011fil"
+  },
+  {
+   "name": "trailing_garbage",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d78",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "json",
+   "note": "nesneden sonra fazla bayt"
+  },
+  {
+   "name": "empty",
+   "json": "",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "json",
+   "note": "bo\u015f"
+  },
+  {
+   "name": "size_2048",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c2278223a227979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979227d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob"
+   },
+   "tool": "ok",
+   "note": "tam 2048 bayt (bilinmeyen \u00fcst alanla)"
+  },
+  {
+   "name": "size_2049",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c2278223a22797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979227d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "size",
+   "note": "2049 bayt"
+  },
+  {
+   "name": "deep_500",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c2278223a5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d7d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob"
+   },
+   "tool": "ok",
+   "note": "bilinmeyen alanda 500 d\u00fczey i\u00e7 i\u00e7e dizi: yok say\u0131l\u0131r"
+  },
+  {
+   "name": "unknown_top_field",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226c6963656e7365223a224d4954222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c2278223a2261e280ae62227d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob"
+   },
+   "tool": "ok",
+   "note": "bilinmeyen \u00fcst alanlar: okuyucu yok sayar (sonuca girmez), ara\u00e7 denetlemeden g\u00f6mer"
+  },
+  {
+   "name": "unknown_lang",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374222c226672223a224573736169227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob"
+   },
+   "tool": "name",
+   "note": "bilinmeyen dil kodu: okuyucu yok sayar, ara\u00e7 reddeder"
+  },
+  {
+   "name": "keys_unknown_row",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226b657973223a5b7b226b6579223a224d5f4c4f4e47222c2274657874223a7b22656e223a22467574757265227d7d2c7b226b6579223a2241222c2274657874223a7b22656e223a224f70656e227d7d5d2c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob",
+    "keys": [
+     {
+      "key": "A",
+      "text": {
+       "en": "Open"
+      }
+     }
+    ]
+   },
+   "tool": "keys",
+   "note": "bilinmeyen tu\u015f adl\u0131 sat\u0131r d\u00fc\u015fer"
+  },
+  {
+   "name": "keys_all_unknown",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226b657973223a5b7b226b6579223a2242222c2274657874223a7b22656e223a2278227d7d5d2c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob",
+    "keys": []
+   },
+   "tool": "keys",
+   "note": "b\u00fct\u00fcn sat\u0131rlar d\u00fc\u015fer: keys bo\u015f liste"
+  },
+  {
+   "name": "keys_seven_rows",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226b657973223a5b7b226b6579223a224d5f4c4f4e47222c2274657874223a7b22656e223a2278227d7d2c7b226b6579223a224d5f4c4f4e47222c2274657874223a7b22656e223a2278227d7d2c7b226b6579223a224d5f4c4f4e47222c2274657874223a7b22656e223a2278227d7d2c7b226b6579223a224d5f4c4f4e47222c2274657874223a7b22656e223a2278227d7d2c7b226b6579223a224d5f4c4f4e47222c2274657874223a7b22656e223a2278227d7d2c7b226b6579223a224d5f4c4f4e47222c2274657874223a7b22656e223a2278227d7d2c7b226b6579223a224d5f4c4f4e47222c2274657874223a7b22656e223a2278227d7d5d2c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "keys",
+   "note": "sat\u0131r say\u0131s\u0131 d\u00fc\u015f\u00fcrmeden \u00f6nce say\u0131l\u0131r"
+  },
+  {
+   "name": "keys_same_key_twice",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226b657973223a5b7b226b6579223a2241222c2274657874223a7b22656e223a224f6e65227d7d2c7b226b6579223a2241222c2274657874223a7b22656e223a2254776f227d7d5d2c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob",
+    "keys": [
+     {
+      "key": "A",
+      "text": {
+       "en": "One"
+      }
+     },
+     {
+      "key": "A",
+      "text": {
+       "en": "Two"
+      }
+     }
+    ]
+   },
+   "tool": "ok",
+   "note": "ayn\u0131 tu\u015f iki sat\u0131rda"
+  },
+  {
+   "name": "keys_key_not_string",
+   "json": "7b22617574686f72223a22426f62222c22666c616773223a302c226b657973223a5b7b226b6579223a352c2274657874223a7b22656e223a2278227d7d5d2c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "tool": "keys",
+   "note": "tu\u015f ad\u0131 dizgi de\u011fil"
+  }
+ ],
+ "images": [
+  {
+   "name": "good",
+   "file": "524f4d320f020000d0070000d8020000a4d45dc404d65a9f662907dd93e238857c35db2c2dce276559f13075d8b42d2be8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b8eedb9547d99a61626fa30cac78e37363a9300b05b5df6bc9bbec7c63b104c0198a824a1bb99e1609548ab47eec4b8c7a1e7270f39b5a0c6e40ed97eae383001524f4d310f020001d8020000310000003c0000000000000004000000040000000800000047410000d002000041524147111111113000000022222222100000007b2261626f7574223a7b22656e223a224f70656e73207468652067617261676520646f6f722e222c227472223a22476172616a206b6170c4b173c4b16ec4b12061c3a761722e227d2c22617574686f72223a2241797365204b2e222c22666c616773223a302c22676974687562223a22617973652d6b222c226b657973223a5b7b226b6579223a2241222c2274657874223a7b22656e223a224f70656e222c227472223a2241c3a7227d7d2c7b226b6579223a224c5f4c4f4e47222c2274657874223a7b22656e223a22436c6f7365227d7d5d2c226c6162656c223a224741222c226d616e6966657374223a312c226d696e5f6b65726e656c223a22302e322e302d6465763230222c226e616d65223a7b226465223a22476172616765222c22656e223a22476172616765222c227472223a22476172616a227d2c2273657474696e6773223a5b7b2264656661756c74223a747275652c226964223a312c226c6162656c223a7b22656e223a2242656570227d2c2274797065223a22626f6f6c227d2c7b2264656661756c74223a31302c226964223a322c226c6162656c223a7b22656e223a2244656c6179227d2c226d6178223a36302c226d696e223a302c2273746570223a352c2274797065223a22696e74222c22756e6974223a7b22656e223a2273227d7d2c7b2264656661756c74223a302c226964223a332c226c6162656c223a7b22656e223a22446f6f72227d2c226f7074696f6e73223a5b7b22656e223a224c656674227d2c7b22656e223a225269676874222c227472223a225361c49f227d5d2c2274797065223a2263686f696365227d5d2c22736c6f74223a31352c22756964223a313139353436333233332c2276657273696f6e223a22312e302e32227d0087020100424d46310d000f80ffffffff",
+   "open": "ok",
+   "locate": [
+    64,
+    647
+   ],
+   "check": "ok",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 1195463233,
+    "label": "GA",
+    "slot": 15,
+    "flags": 0,
+    "name": {
+     "en": "Garage",
+     "tr": "Garaj",
+     "de": "Garage"
+    },
+    "author": "Ayse K.",
+    "github": "ayse-k",
+    "version": "1.0.2",
+    "about": {
+     "en": "Opens the garage door.",
+     "tr": "Garaj kap\u0131s\u0131n\u0131 a\u00e7ar."
+    },
+    "keys": [
+     {
+      "key": "A",
+      "text": {
+       "en": "Open",
+       "tr": "A\u00e7"
+      }
+     },
+     {
+      "key": "L_LONG",
+      "text": {
+       "en": "Close"
+      }
+     }
+    ],
+    "min_kernel": "0.2.0-dev20",
+    "settings": [
+     {
+      "id": 1,
+      "type": "bool",
+      "label": {
+       "en": "Beep"
+      },
+      "default": true
+     },
+     {
+      "id": 2,
+      "type": "int",
+      "label": {
+       "en": "Delay"
+      },
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": {
+       "en": "s"
+      },
+      "default": 10
+     },
+     {
+      "id": 3,
+      "type": "choice",
+      "label": {
+       "en": "Door"
+      },
+      "options": [
+       {
+        "en": "Left"
+       },
+       {
+        "en": "Right",
+        "tr": "Sa\u011f"
+       }
+      ],
+      "default": 0
+     }
+    ]
+   },
+   "reason": "b\u00fct\u00fcn alanl\u0131 ge\u00e7erli manifest"
+  },
+  {
+   "name": "minimal",
+   "file": "524f4d3205020000d0070000b80000003ee5b670a561878c797345155ae1128816cb121318f288783333e975900e79cbe8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905be70229c7bf686deb78c798e98f823096f822bd92614da5d7d6032addf6b55f99094bd191552ba3618ef00f367d1365a0c807a0cb2c479d74b18d532f009a7f01524f4d3105020001b8000000310000003c0000000000000004000000040000000800000054540000ac00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000062000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": [
+    64,
+    98
+   ],
+   "check": "ok",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob"
+   },
+   "reason": "yaln\u0131z zorunlu alanlar"
+  },
+  {
+   "name": "pad_0",
+   "file": "524f4d3205020000d0070000c00000009fa817d9cf1e7747e953217214271845a2b34b12ab6703723436abd0e2ca5e4ce8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905bbb6705010c9109cbc0bfaf6bff6c11afe0eb8e8c3d671b499dc9c1821655e475322e5af3a9abd5fe37b3bacde6fda41c643312af76b96c4b6562150e2a6d8201524f4d3105020001c0000000310000003c0000000000000004000000040000000800000054540000b800000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c2276657273696f6e223a2231227d70000100424d46310d000f80ffffffff",
+   "open": "ok",
+   "locate": [
+    64,
+    112
+   ],
+   "check": "ok",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob",
+    "version": "1"
+   },
+   "reason": "n % 4 = 0: dolgu 0 bayt"
+  },
+  {
+   "name": "pad_1",
+   "file": "524f4d3205020000d0070000c800000094e95579da7e7c4a61f600fba3622871fe00f2da89c32a56b2ecc91435dc83fae8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905bdf4772d87ba4af18d3326bc6eb44a29b28663c2c5f82e826c91379f05150f2f56d1fd4c0263fee33f87a6f3da70e5b2b76732c3cd75853baf504056a6650fc0f524f4d3105020001c8000000310000003c0000000000000004000000040000000800000054540000bc00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c2276657273696f6e223a223131227d00000071000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": [
+    64,
+    113
+   ],
+   "check": "ok",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob",
+    "version": "11"
+   },
+   "reason": "n % 4 = 1: dolgu 3 bayt"
+  },
+  {
+   "name": "pad_2",
+   "file": "524f4d3205020000d0070000c800000036630d0752e6465d5f34f6970dd1f28eb7b15dd43017c7cac065de503dbe87d0e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b480e4cf8e311c319dac1fab0853405ed2344282396b6eef0174e54f98f36831da8a76a8e23b15e07d9089c6e405b6a245ac79306a8b4b557a5a2593f78862502524f4d3105020001c8000000310000003c0000000000000004000000040000000800000054540000bc00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c2276657273696f6e223a22313131227d000072000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": [
+    64,
+    114
+   ],
+   "check": "ok",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob",
+    "version": "111"
+   },
+   "reason": "n % 4 = 2: dolgu 2 bayt"
+  },
+  {
+   "name": "pad_3",
+   "file": "524f4d3205020000d0070000c800000046c008b1e6a47bb2a95896be1a0b1a2335fca010aa644bd850aaae8adb6d3e4de8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b407f001bc531657c36164d0f260e669b0869be010f91abcb7348aef28f2a2d3be87c9d06ff89855457059a25cdbc51ec9c04058bb95ae2844e184bf66d0cdf0a524f4d3105020001c8000000310000003c0000000000000004000000040000000800000054540000bc00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c2276657273696f6e223a2231313131227d0073000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": [
+    64,
+    115
+   ],
+   "check": "ok",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob",
+    "version": "1111"
+   },
+   "reason": "n % 4 = 3: dolgu 1 bayt"
+  },
+  {
+   "name": "max_2048",
+   "file": "524f4d3205020000d007000050080000ac048bfaf25c52ef9abe3b69937d4b0739f4bdd10ff7c73125ffacce77b54b8ee8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b162dfb569a97eea277ba3443f7891b535a46c17e5d885a0509ef1adee408416075c69bc50e5b44ee0b7862c67e462755bfb3e70fea21f05e70ecb636cd245a05524f4d310502000150080000310000003c00000000000000040000000400000008000000545400004808000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c2278223a227979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979227d00080100424d46310d000f80ffffffff",
+   "open": "ok",
+   "locate": [
+    64,
+    2048
+   ],
+   "check": "ok",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob"
+   },
+   "reason": "n = 2048 (bilinmeyen \u00fcst alan sonuca girmez)"
+  },
+  {
+   "name": "settings_dropped",
+   "file": "524f4d320f020000d0070000000200003286420b01bb39b3bca8150002a25bec57e57ed9a6a128b4506d22c6f9718ea0e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905becb3eed649389f95006a0bcb16b7f226af12a446a2553539a3bb632c7721b32f0d943d1520a7426fd3d7f2e07df2d0bdedab2e2aa7d4b4684da9d7920dca3308524f4d310f02000100020000310000003c0000000000000004000000040000000800000047410000f801000041524147111111113000000022222222100000007b2261626f7574223a7b22656e223a224f70656e73207468652067617261676520646f6f722e222c227472223a22476172616a206b6170c4b173c4b16ec4b12061c3a761722e227d2c22617574686f72223a2241797365204b2e222c22666c616773223a302c22676974687562223a22617973652d6b222c226b657973223a5b7b226b6579223a2241222c2274657874223a7b22656e223a224f70656e222c227472223a2241c3a7227d7d2c7b226b6579223a224c5f4c4f4e47222c2274657874223a7b22656e223a22436c6f7365227d7d5d2c226c6162656c223a224741222c226d616e6966657374223a312c226d696e5f6b65726e656c223a22302e322e302d6465763230222c226e616d65223a7b226465223a22476172616765222c22656e223a22476172616765222c227472223a22476172616a227d2c2273657474696e6773223a5b7b2264656661756c74223a302c226964223a312c226c6162656c223a7b22656e223a2253227d2c2274797065223a22736c69646572227d5d2c22736c6f74223a31352c22756964223a313139353436333233332c2276657273696f6e223a22312e302e32227d000000ad010100424d46310d000f80ffffffff",
+   "open": "ok",
+   "locate": [
+    64,
+    429
+   ],
+   "check": "ok",
+   "result": "valid",
+   "settings_ok": false,
+   "manifest": {
+    "manifest": 1,
+    "uid": 1195463233,
+    "label": "GA",
+    "slot": 15,
+    "flags": 0,
+    "name": {
+     "en": "Garage",
+     "tr": "Garaj",
+     "de": "Garage"
+    },
+    "author": "Ayse K.",
+    "github": "ayse-k",
+    "version": "1.0.2",
+    "about": {
+     "en": "Opens the garage door.",
+     "tr": "Garaj kap\u0131s\u0131n\u0131 a\u00e7ar."
+    },
+    "keys": [
+     {
+      "key": "A",
+      "text": {
+       "en": "Open",
+       "tr": "A\u00e7"
+      }
+     },
+     {
+      "key": "L_LONG",
+      "text": {
+       "en": "Close"
+      }
+     }
+    ],
+    "min_kernel": "0.2.0-dev20"
+   },
+   "reason": "bilinmeyen ayar t\u00fcr\u00fc: manifest ge\u00e7erli, settings d\u00fc\u015fer"
+  },
+  {
+   "name": "reserved_author",
+   "file": "524f4d3205020000d0070000b800000009c9a4441d59d310052c0c066742cb32856400bfcdcecdbcb6e3b115ee786e8ee8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905bed4e66b3e943776ff08c01229dcc6f7b1a789b77e3b6189264cd4fde54d9f7c2da3558953cb4b0872a10a3cff40cfaaec4d0ec8d4dbf15c21c16c634cf740800524f4d3105020001b8000000310000003c0000000000000004000000040000000800000054540000ac00000078563412111111113000000022222222100000007b22617574686f72223a22424c453931222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d64000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": [
+    64,
+    100
+   ],
+   "check": "ok",
+   "result": "reserved",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "yazar ad\u0131 BLE91: uygulama kurmaz"
+  },
+  {
+   "name": "name_star",
+   "file": "524f4d3205020000d0070000b8000000f4433bbd26b7c3330c16296636a264ae7e1b86049c6b27eb7cb877f98a328179e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b1095380658bb1efa9d8228ed5a1eb381fade77b2c0c1649bd7fba31ddcdfb319e2dea0fa9b489506b5e7508213640aa331ef04104b797afd0311e815ea50b206524f4d3105020001b8000000310000003c0000000000000004000000040000000800000054540000ac00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a222a476172616a227d2c22736c6f74223a352c22756964223a3330353431393839367d64000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": [
+    64,
+    100
+   ],
+   "check": "ok",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Garaj"
+    },
+    "author": "Bob"
+   },
+   "reason": "ba\u015ftaki * okuyucuda at\u0131l\u0131r"
+  },
+  {
+   "name": "manifest_2",
+   "file": "524f4d3205020000d0070000b8000000c5a982203dc7947d44c17eed547b64069c9c3a8e6be0b4b5fcab6e97ded0bd87e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905bec7c0d361c90add7ec617de919a486862226e50f98870a4b0a7d2b07a78556ca12bf530fa58a7f47acb14785266907d9f2d4955cb7e443d0b74bccfa06090108524f4d3105020001b8000000310000003c0000000000000004000000040000000800000054540000ac00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a322c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000062000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": [
+    64,
+    98
+   ],
+   "check": "ok",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "manifest 2: yok say\u0131l\u0131r"
+  },
+  {
+   "name": "bom",
+   "file": "524f4d3205020000d0070000b8000000abac7cc81d75f7c4cce00e821d3658f44d1ca7dee92f60c335e1071c3ab926dae8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b28037b30f86c447b850dd59574b0b81cec325ddb49fba87ac55cdd799a26686ccfabdd77e9625d2b976b96e2f91b177f42dcaa32a15a775f1d611e65fa12840d524f4d3105020001b8000000310000003c0000000000000004000000040000000800000054540000b00000007856341211111111300000002222222210000000efbbbf7b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d00000065000100424d46310d000f80ffffffff",
+   "open": "ok",
+   "locate": [
+    64,
+    101
+   ],
+   "check": "ok",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "BOM'lu JSON: okuyucu reddeder"
+  },
+  {
+   "name": "no_rsv_bit",
+   "file": "524f4d3205020000d0070000b8000000f51a00e6df8f9e5c2942f03eb18913f17a034ae41dc0f31e3b81f159d7184e9ee8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b394e6962c84e95a3b49b67847e88987609ee142ffa5bf4d4a71c399f888991f7462721d3bc0ec3b25db6bac769fe040cb3139c90a6bafc9bb3dd584a69d27b02524f4d3105020000b8000000310000003c0000000000000004000000040000000800000054540000ac00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000062000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": null,
+   "check": "none",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "ge\u00e7erli blok var ama rsv biti yok: manifest yok say\u0131l\u0131r"
+  },
+  {
+   "name": "plain_faz4",
+   "file": "524f4d3203020000d007000048000000f698d9e56ff5cc91907d2ac92ec111839e00059d358affd450c58d48ca8e1b96e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b82b16e819f099959871cd96bee8c4c60e1128d10278980fa9f521ff28c20a43a5fdad81580e15a7b852a06bf5dc02685f9c5a407e9436d52e9fcfac6badbe705524f4d310302000048000000310000003c00000000000000040000000400000008000000545400004000000078563412111111113000000022222222100000000d000f80ffffffff",
+   "open": "ok",
+   "locate": null,
+   "check": "none",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "manifestsiz Faz 4 g\u00f6r\u00fcnt\u00fcs\u00fc"
+  },
+  {
+   "name": "bit_no_block",
+   "file": "524f4d3203020000d0070000480000004fe98ad6cf84afceb7b85f0765590c3a503d7967c19d9f30a92a264986cbe963e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b517042e75a29dd60b3a8dcbc83e4242d0da5e4b20b500f5a0efc72f61db66f6c2309888bde258ea58663c2b6a7e7be1d255efb0874a4255a9708e72abcf0ff06524f4d310302000148000000310000003c00000000000000040000000400000008000000545400004000000078563412111111113000000022222222100000000d000f80ffffffff",
+   "open": "ok",
+   "locate": null,
+   "check": "not_found",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "rsv biti var, blok yok"
+  },
+  {
+   "name": "end_bmf2",
+   "file": "524f4d3205020000d0070000b8000000d1de4ec8a4e76022de90d6f99d47a26b9c6e1ea54a78ce5d2235c38ac199ba08e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b947e6121ef5792b2d7a6e93e90f362295cd405b735423898df152ee9885222cf277e7a0a43adfaf71ae34e009f186618a48004e20809b703e7eba54b4d325e06524f4d3105020001b8000000310000003c0000000000000004000000040000000800000054540000ac00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000062000100424d46320d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": null,
+   "check": "not_found",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "son BMF1 de\u011fil"
+  },
+  {
+   "name": "format_2",
+   "file": "524f4d3205020000d0070000b8000000b24370d5c721352a86cd76c736923a63a920d39e0cdd1527b089202bc7f05064e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905bf8a13daaeb58e5c439bdf54979d005b70a2d6eda39fa5889ce9ed2bd40506c1c8596f6d2afeb8979abac8c435f20725483e276d28b998198d8a3563e3316580f524f4d3105020001b8000000310000003c0000000000000004000000040000000800000054540000ac00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000062000200424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": null,
+   "check": "not_found",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "bi\u00e7im 2"
+  },
+  {
+   "name": "reserved_byte_1",
+   "file": "524f4d3205020000d0070000b800000003df637bf50afd8b50204479f6a206994f692348d95d1a8d702a9291f58e17dee8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b37f2973d8e4e6f3984f1a97482aa0357cbd1e1b34b35a77caaa4d1432ae7a5ba4581951ed674a1e42859c25a0ca1ca7cdc0191089bdbc3647871a2acd0a59d05524f4d3105020001b8000000310000003c0000000000000004000000040000000800000054540000ac00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000062000101424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": null,
+   "check": "not_found",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "ayr\u0131lm\u0131\u015f bayt 0 de\u011fil"
+  },
+  {
+   "name": "n_0",
+   "file": "524f4d3205020000d0070000b80000007ae40ff45ce648cba243ac0ca8e4c5fcd670d024a908403230621f215f52d162e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b352d03447a2cfee5dc2ef213bd016787edcbd1d53d30ef228364781aedf3b0cf30b6688511f0f93af5b11ce79536a36b8a3477e7a87d22969a5c728aaf184006524f4d3105020001b8000000310000003c0000000000000004000000040000000800000054540000ac00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000000000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": null,
+   "check": "not_found",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "n = 0"
+  },
+  {
+   "name": "n_2049",
+   "file": "524f4d3205020000d0070000b80000008cc2933c1a7ec44ad1dd0ea1e6a2198b9e253be10b98b641ebc59557e4f6b33ee8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b67d0cc578479ec489d03b8420a28313efa79cde7d76875b8a7ce838c34c41e24d4d99c3791c4511c6d09487336a2345f08cf788a2a817e7135f1024284880b0c524f4d3105020001b8000000310000003c0000000000000004000000040000000800000054540000ac00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000001080100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": null,
+   "check": "not_found",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "n > 2048"
+  },
+  {
+   "name": "n_overlaps_data",
+   "file": "524f4d3205020000d0070000b800000010eed2c64b52ee329af56247e0d19b19c277652b573b11dcb4d5e0c132c0d36de8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905bdb75396b713435a1f2e49e7b4b0cf397fbcab5e53f63cdce9a8a600037e67574408cc075dc3d87fc67e928e0e13fb11f21d461501619efc589593c17b44cfe07524f4d3105020001b8000000310000003c0000000000000004000000040000000800000054540000ac00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d00006a000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": null,
+   "check": "not_found",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "n b\u00fcy\u00fck: blok ba\u015f\u0131 .data ve koda ta\u015far"
+  },
+  {
+   "name": "data_size_overlaps_block",
+   "file": "524f4d3205020000d0070000b8000000874b9d3453dfdc97b6482937cf4b8ddff59911ff8f1d53d64da8cf73ff20a343e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905bd0d2580322466b7153d87677e5bd6dd48e6516b58bd2b6953b241712d9dec27c9fc803af53dd132c33d0617cbcd00686c4d5adf471b4228f03bfacf422eeea07524f4d3105020001b8000000310000003c0000000000000008000000040000000800000054540000ac00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000062000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": null,
+   "check": "not_found",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": ".data boyu blokla \u00e7ak\u0131\u015f\u0131yor"
+  },
+  {
+   "name": "pad_nonzero",
+   "file": "524f4d3205020000d0070000c80000003cfc50ff6b6469c08b257a5e56ca73830134e402619dc1d2f43170bc68fd0b75e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b027533dfb9f7062528158dd0f01717bdbd636b98504f2f30de332fe821d8050a1e01c5dd832d0d3e2d9425100488508234b7eaffa9e0ea017650bd6ecdcf3606524f4d3105020001c8000000310000003c0000000000000004000000040000000800000054540000bc00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c2276657273696f6e223a223131227d00002071000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": null,
+   "check": "not_found",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "dolgu bayt\u0131 s\u0131f\u0131r de\u011fil"
+  },
+  {
+   "name": "reloc_off_past_end",
+   "file": "524f4d3205020000d0070000b8000000db4072e64629ba06650b2d24ce2cf87f1f7d54ffc0374b290e562d5e885af0fde8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b25355b4096b092fb80daf55af4584a3a5dd77bf9280f62720e03fa3b22ca61b3b56252e316dd7d25b155d30fa92908ee0eed62b0d63df7e530415ec290345a01524f4d3105020001b8000000310000003c0000000000000004000000040000000800000054540000c000000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000062000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": null,
+   "check": "not_found",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "reloc_off g\u00f6r\u00fcnt\u00fcn\u00fcn d\u0131\u015f\u0131nda"
+  },
+  {
+   "name": "reloc_off_55",
+   "file": "524f4d3205020000d0070000b80000007876423df50e817407c07192d1d6427abbec2dc3f5bef8d2834f51de3d007d65e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b93e76f1845902c07595fddc8ba7f7cfc0f6dceb963dc8d8baa4f7aecc088b963a7a966c184aa382e4a54b86e5f884e23e1c779f4c0d99e6ad7df6560bb036208524f4d3105020001b8000000310000003c00000000000000040000000400000008000000545400003700000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000062000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": null,
+   "check": "not_found",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "reloc_off < 56"
+  },
+  {
+   "name": "reloc_off_0",
+   "file": "524f4d3205020000d0070000b80000001dc5d57b1a18bae98c3fafb48993628568007bc948ea1d999e36e61224d6e6b9e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b67830a43fce4fdc4fa9ce32b3b0131c86ff9f154738f0ee27b87799d72751ac39874e3bb4d46bd59c7504ca85f6ac8f03beb68974fc6a0500f7b3a70ac21ad0e524f4d3105020001b8000000310000003c00000000000000040000000400000008000000545400000000000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000062000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": null,
+   "check": "not_found",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "reloc_off 0"
+  },
+  {
+   "name": "reloc_off_ffffffff",
+   "file": "524f4d3205020000d0070000b8000000e54a93fe6d4cab9b9e327c4147609c9bf94f5c2b8829106271d591606e91f6cee8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905bc94ab59c6abbfca406961973550a79e902a41d37bb0a4ee47cde0fa55a1dcf63054a6d661e0bceca94e7644e2485f3bf823c63e3adada4c491e5ef3a17d75103524f4d3105020001b8000000310000003c0000000000000004000000040000000800000054540000ffffffff78563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000062000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": null,
+   "check": "not_found",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "reloc_off 0xFFFFFFFF"
+  },
+  {
+   "name": "data_lma_ffffffff",
+   "file": "524f4d3205020000d0070000b80000006032e35e5c39ca3984d6b54673ae1d6d1e44353301fbe38dbc37590cc556df3be8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905bb21df12790039b959e45d4269edebac86b3024c83555aaf18c403f781b7520d787dafb68a41911b89c78eef00b04d6dc53ef2fd0e40d4df24b1735ce7534220e524f4d3105020001b800000031000000ffffffff0000000004000000040000000800000054540000ac00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000062000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": null,
+   "check": "not_found",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "data_lma 0xFFFFFFFF"
+  },
+  {
+   "name": "data_size_ffffffff",
+   "file": "524f4d3205020000d0070000b8000000f6879fb2f41aeac9f9e381ad2eb54e8d021751439a7829e7a6586757afbea2f9e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b5c5fdcaf261946d235cc7e7f56b036dfce39fe5704bfe8e3a13f95ead33b27b53d9aebe05ed7f4f2ae10e6ba0663eb76f991766a88d29e09004c9978914c2b0b524f4d3105020001b8000000310000003c00000000000000ffffffff040000000800000054540000ac00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000062000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": null,
+   "check": "not_found",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "data_size 0xFFFFFFFF"
+  },
+  {
+   "name": "data_lma_size_33bit",
+   "file": "524f4d3205020000d0070000b8000000637d99f7dd972de5cee8e12f55cf43c43a10d513a03fc7a00d62ee1f73dcde66e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905bfb629b74cfc2aae87d780c876ed0dce01d7547e7a4df1761fb1b8031e1b9b49f9e5e19983a412bed20358daa8a851e97bbf65bdc333c0ddf35a10aeb8fa37f05524f4d3105020001b800000031000000f0ffffff0000000020000000040000000800000054540000ac00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000062000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": null,
+   "check": "not_found",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "data_lma 0xFFFFFFF0 + data_size 0x20 = 0x100000010 (33 bit): 32 bitte 0x10'a saran ger\u00e7ekleme blok ba\u015f\u0131 64 >= 48 der ve kabul eder; do\u011frusu ta\u015fma yok, ret"
+  },
+  {
+   "name": "api_1",
+   "file": "524f4d3205020000d0070000b8000000a489c16c86cf11f72c096db75e321c22a6566802476be72b09cd5bf097b251c5e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b740eb51ee0ab1655976434b43b9e2f86a608d994493dc881674578b3a800fedc014cf0f3b35d214e0b15a6c2cff8233075d14a03806ac874511d9313e45e0406524f4d3105010001b8000000310000003c0000000000000004000000040000000800000054540000ac00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000062000100424d46310d000f80ffffffffffffffff",
+   "open": "header",
+   "locate": null,
+   "check": "none",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "g\u00f6r\u00fcnt\u00fc API 1 (bilet API 2): checkOpenModule header; ara\u00e7 manifeste bakmaz"
+  },
+  {
+   "name": "magic_romx",
+   "file": "524f4d3205020000d0070000b8000000077e9b7a32d9f4bb397a3bd8fbafa503b8c1211f7e5be17c99397f1ec2868547e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b2fd2cad86e0d8a39b8c4698fd5454daf490b86a2936e165706609a70f01097c064115866b711e0b78d72e01646c1201da792a78743d1b4c3f277bff11298f809524f4d5805020001b8000000310000003c0000000000000004000000040000000800000054540000ac00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000062000100424d46310d000f80ffffffffffffffff",
+   "open": "header",
+   "locate": null,
+   "check": "none",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "g\u00f6r\u00fcnt\u00fc sihirli say\u0131s\u0131 ROM1 de\u011fil: checkOpenModule header; ara\u00e7 manifeste bakmaz"
+  },
+  {
+   "name": "short_40",
+   "file": "524f4d3205020000d007000028000000b61e40c1f71a23e4fad535ae5eccef173e74274e7a91f2493744819b97fb8c14e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b895d46d5f82b85bc2b5fb6e259b18764dbcaec58f53f26c120d565209a72ae557c64afa066b4b34da77613a40c06915285eea91b108b5f996e9b6b8544bdae0a524f4d3105020001b8000000310000003c0000000000000004000000040000000800000054540000",
+   "open": "size",
+   "locate": null,
+   "check": "none",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "g\u00f6r\u00fcnt\u00fc 48 bayttan k\u0131sa"
+  },
+  {
+   "name": "start_below_48",
+   "file": "524f4d3205020000d0070000b800000018abc03dce461cf032238021821da0d14d0ea409e31cf9608eed483007409ab3e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b3bae5c329cd7a26cb30d6523bf64cedc3c8abc64de147ad1ef0795530a78d0d32708f5777d8296eb32e8efba2f0a1cc4aa33928dd3644e54147d77cae6a9720b524f4d3105020001b800000031000000000000000000000000000000040000000800000054540000ac00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000078000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": null,
+   "check": "not_found",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": ".data yok, blok ba\u015f\u0131 44 < 48"
+  },
+  {
+   "name": "start_48_layout",
+   "file": "524f4d3205020000d0070000b800000061d358a7050141ff84382f716290cae056679c841817db810ccbb4d8b3ce2de3e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b4d6003af21a4c6d3c42559fd91259481326d0966d0f8b4fa268a8962dccfaddd9b73dd263f2cb2f3738bbefd06a1ab148015dbc4c5652726f0e28bc3ffd75908524f4d3105020001b800000031000000000000000000000000000000040000000800000054540000ac00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000074000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": [
+    48,
+    116
+   ],
+   "check": "layout",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": ".data yok, blok ba\u015f\u0131 48: locate bulur ama .data'n\u0131n hemen ard\u0131nda de\u011fil; okuyucu da yok sayar"
+  },
+  {
+   "name": "gap_after_data",
+   "file": "524f4d3205020000d0070000c0000000012390e34b09a31f49173ded55ded1a59f890bbc874d40a2d1c61649c5982118e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b70d9d38fd0254cb6d97f7d98a3ab4c9cfa8f5abafa6212b80920b11c7da40512aed78ad3c9556715f08f0a4b4d46bb14706ab35976fcf613cb94341c8f13a10e524f4d3105020001c0000000310000003c0000000000000004000000040000000800000054540000b4000000785634121111111130000000222222221000000000000000000000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000062000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": [
+    72,
+    98
+   ],
+   "check": "layout",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "blok .data'dan 8 bayt sonra: locate bulur, yerle\u015fim kural\u0131 tutmaz; ara\u00e7 reddeder, okuyucu yok sayar"
+  },
+  {
+   "name": "reloc_into_block",
+   "file": "524f4d3205020000d0070000b800000016dd8b88f1fb7d2a230b7c0bfa9a5f9c926c1b3718f59c9742fb9b31a4bf2352e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905bd72492a6ff14b4f4af0b3915aeaa45442467809f865b499791b5d0726f515f396adfb07eb8b68153aac4bf70f94f0f9c4a53b2cd5048ccd0dce5429bc5d88d02524f4d3105020001b8000000310000003c0000000000000004000000040000000800000054540000ac00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000062000100424d463110000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": [
+    64,
+    98
+   ],
+   "check": "layout",
+   "result": "none",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "d\u00fczeltme girdisi blo\u011fa d\u00fc\u015f\u00fcyor: locate bulur, yerle\u015fim kural\u0131 tutmaz; ara\u00e7 reddeder, okuyucu yok sayar"
+  },
+  {
+   "name": "reloc_off_eq_len",
+   "file": "524f4d3205020000d0070000b80000001e5b4e5a402de79317f3c1f34391e94808243c5a7178437c0d374bf4a613d369e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b59938d13e715b8dcf71867db1f3c4baa6f4884834bdd8f082ed2f50b50a8b4ba4ee2e030ae1c4034ca65c1e428aa7b9bc80d7939f6f2b6c2e6e7103436cfab09524f4d3105020001b8000000310000003c0000000000000004000000040000000800000054540000b800000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839362c2276657273696f6e223a2231227d70000100424d4631",
+   "open": "ok",
+   "locate": [
+    64,
+    112
+   ],
+   "check": "ok",
+   "result": "valid",
+   "settings_ok": true,
+   "manifest": {
+    "manifest": 1,
+    "uid": 305419896,
+    "label": "TT",
+    "slot": 5,
+    "flags": 0,
+    "name": {
+     "en": "Test"
+    },
+    "author": "Bob",
+    "version": "1"
+   },
+   "reason": "d\u00fczeltme tablosu bo\u015f: reloc_off g\u00f6r\u00fcnt\u00fc sonuna e\u015fit (s\u0131n\u0131r 56 <= reloc_off <= len, e\u015fitlik kabul)"
+  },
+  {
+   "name": "n_1",
+   "file": "524f4d3205020000d0070000580000006a943650351673e1b7b7bbb6ababc41e07f922bd2d54b8528d822ff8debf80d5e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905bef658b8fa7ca860d23540319a144ce1559cc7db34e4541baaa601748b732184cfea05793eb371f0e277e25900b996b304a0d4950e7e418b662667ec7fe4e8c07524f4d310502000158000000310000003c00000000000000040000000400000008000000545400004c00000078563412111111113000000022222222100000007b00000001000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": [
+    64,
+    1
+   ],
+   "check": "ok",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "n = 1 (alt s\u0131n\u0131r): blok bulunur, tek bayt JSON nesnesi de\u011fil: okuyucu ge\u00e7ersiz der (none de\u011fil)"
+  },
+  {
+   "name": "uid_differs",
+   "file": "524f4d3205020000d0070000b8000000db474b85245180aeb1977b12a2c60b370b89e6c36be8baa0356e6d63bce4fef4e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905bca349c3c088711b31c639a2b0d76f2687c1362279dd3e5efc21a01324aa9f2a959b7d93e05faa576cac435683f86d9eb6d1d116ea6c37637a3faf3a22d086b06524f4d3105020001b8000000310000003c0000000000000004000000040000000800000054540000ac00000079563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000062000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": [
+    64,
+    98
+   ],
+   "check": "ok",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "ba\u015fl\u0131ktaki uid manifesttekinden farkl\u0131: manifest ge\u00e7ersiz"
+  },
+  {
+   "name": "label_differs",
+   "file": "524f4d3205020000d0070000b8000000c11e5ca20e1b3c60b5888d284e65e3d5b6ecbe9f34c966d96b96c2408ef3d3c1e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b4074857fa1b8ea072cb6469fda1eca929e710f26346b64daf893645bd06b9f68585e0ac3948c0007371a80cb0ca65984f01bb9bc136d84882fa6f6f99699c004524f4d3105020001b8000000310000003c0000000000000004000000040000000800000054550000ac00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000062000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": [
+    64,
+    98
+   ],
+   "check": "ok",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "ba\u015fl\u0131ktaki etiket manifesttekinden farkl\u0131: manifest ge\u00e7ersiz"
+  },
+  {
+   "name": "slot_differs",
+   "file": "524f4d3206020000d0070000b8000000bd60de8111c6645a4b2c2d6d211b2d03adf7df77b2ca0ab4c2129e251c9aafb1e8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905bd8bf5e6c229bc041c48a1e8af17dd0fbbe64cb7f4dde6fe41ea8300da1ee8865ef39e30f1375ff65db4c4200fda1a1cd1d14cb78541e42211a8aedf91d004f04524f4d3106020001b8000000310000003c0000000000000004000000040000000800000054540000ac00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000062000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": [
+    64,
+    98
+   ],
+   "check": "ok",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "ba\u015fl\u0131ktaki yuva manifesttekinden farkl\u0131: manifest ge\u00e7ersiz"
+  },
+  {
+   "name": "flags_differs",
+   "file": "524f4d3205020000d0070000b8000000de754142af78654cf835eadc947a7f73560bc6ed8c46ed5c86f2dfd2a3292e4ae8c6182a758497574b7e02d82e99a40ae8fc87621d6f40a573dc02f347fe905b3b3865579b17b65cc5bc419a6ecc9c44de7d9fc5bf7f74d826525109c2e260c676e874bf62863b6a5213865a7fbdd3888e69de7e6d760b063891582ca59ac30e524f4d3105020101b8000000310000003c0000000000000004000000040000000800000054540000ac00000078563412111111113000000022222222100000007b22617574686f72223a22426f62222c22666c616773223a302c226c6162656c223a225454222c226d616e6966657374223a312c226e616d65223a7b22656e223a2254657374227d2c22736c6f74223a352c22756964223a3330353431393839367d000062000100424d46310d000f80ffffffffffffffff",
+   "open": "ok",
+   "locate": [
+    64,
+    98
+   ],
+   "check": "ok",
+   "result": "invalid",
+   "settings_ok": null,
+   "manifest": null,
+   "reason": "ba\u015fl\u0131ktaki bayrak manifesttekinden farkl\u0131: manifest ge\u00e7ersiz"
+  }
+ ]
+}

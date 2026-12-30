@@ -1,0 +1,1080 @@
+{
+ "about": "Ortak ayar de\u011feri vekt\u00f6rleri (Faz 8, G\u00f6rev 8.3). ota/app_vectors.py --settings-json \u00fcretir; elle de\u011fi\u015ftirme. Kural watch/ota/modmanifest.py (encode_settings, decode_settings, setting_fields); C e\u015fi watch/modules/sdk/settings.h (test_modules.c bu vekt\u00f6rlerin C halini, --settings-c, kullan\u0131r).",
+ "legend": {
+  "types": "t\u00fcr kodlar\u0131: alan ba\u015f\u0131 bayt\u0131 id << 4 | kod. 0 ve 4..15 tan\u0131ms\u0131z (BOZUK).",
+  "schemas": "\u015femalar, manifestteki settings'in okuyucu yolundan ge\u00e7mi\u015f tek bi\u00e7imi (Dart ModSetting listesi).",
+  "decode": "schema: \u015feman\u0131n ad\u0131. data: 6. anahtardaki baytlar (onalt\u0131l\u0131k) ya da null (anahtar yok, 'Y' 'G' -). ok: yap\u0131 sa\u011flam m\u0131 (false: BOZUK, b\u00fct\u00fcn de\u011ferler varsay\u0131lan). fields: \u015femas\u0131z yap\u0131 \u00e7\u00f6z\u00fcm\u00fc {id: [t\u00fcr kodu, de\u011fer]} (bool 0/1, int i\u015faretli, choice s\u0131ra; C settings.h mod_setting bunu verir) ya da BOZUK ise null. values: uygulaman\u0131n ve C'nin t\u00fcrl\u00fc yard\u0131mc\u0131lar\u0131n\u0131n (mod_setting_bool/int/choice) sonucu {id: de\u011fer}: bool true/false, int min..max'a \u00e7ekilmi\u015f, choice son se\u00e7ene\u011fe \u00e7ekilmi\u015f; eksik alan ya da t\u00fcr tutmuyorsa varsay\u0131lan. note: a\u00e7\u0131klama.",
+  "encode": "values: kodlay\u0131c\u0131n\u0131n girdisi {id: de\u011fer} (yanl\u0131\u015f t\u00fcrler bilerek var). data: 'Y' 'S' y\u00fck\u00fc (onalt\u0131l\u0131k). decoded: data'n\u0131n \u00e7\u00f6z\u00fcm\u00fc (decode kural\u0131)."
+ },
+ "format": 1,
+ "max": 60,
+ "types": {
+  "bool": 1,
+  "int": 2,
+  "choice": 3
+ },
+ "schemas": {
+  "garaj": [
+   {
+    "id": 1,
+    "type": "bool",
+    "label": {
+     "en": "Beep on open",
+     "tr": "A\u00e7\u0131l\u0131nca bip",
+     "de": "Piepton"
+    },
+    "default": true
+   },
+   {
+    "id": 2,
+    "type": "int",
+    "label": {
+     "en": "Auto close",
+     "tr": "Otomatik kapanma",
+     "de": "Auto schlie\u00dfen"
+    },
+    "min": 0,
+    "max": 600,
+    "step": 30,
+    "unit": {
+     "en": "s",
+     "tr": "sn",
+     "de": "s"
+    },
+    "default": 120
+   },
+   {
+    "id": 3,
+    "type": "choice",
+    "label": {
+     "en": "Display",
+     "tr": "Ekran",
+     "de": "Anzeige"
+    },
+    "options": [
+     {
+      "en": "Door",
+      "tr": "Kap\u0131",
+      "de": "Tor"
+     },
+     {
+      "en": "Counter",
+      "tr": "Saya\u00e7",
+      "de": "Z\u00e4hler"
+     }
+    ],
+    "default": 0
+   }
+  ],
+  "wide": [
+   {
+    "id": 1,
+    "type": "int",
+    "label": {
+     "en": "N1"
+    },
+    "min": -32768,
+    "max": 32767,
+    "step": 1,
+    "default": -32768
+   },
+   {
+    "id": 2,
+    "type": "int",
+    "label": {
+     "en": "N2"
+    },
+    "min": -32768,
+    "max": 32767,
+    "step": 1,
+    "default": 32767
+   },
+   {
+    "id": 3,
+    "type": "int",
+    "label": {
+     "en": "N3"
+    },
+    "min": -100,
+    "max": 100,
+    "step": 7,
+    "default": 3
+   },
+   {
+    "id": 4,
+    "type": "int",
+    "label": {
+     "en": "N4"
+    },
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 1
+   },
+   {
+    "id": 5,
+    "type": "int",
+    "label": {
+     "en": "N5"
+    },
+    "min": -5,
+    "max": -1,
+    "step": 1,
+    "default": -3
+   },
+   {
+    "id": 7,
+    "type": "int",
+    "label": {
+     "en": "N7"
+    },
+    "min": 1000,
+    "max": 2000,
+    "step": 250,
+    "default": 1000
+   },
+   {
+    "id": 12,
+    "type": "int",
+    "label": {
+     "en": "N12"
+    },
+    "min": 0,
+    "max": 255,
+    "step": 1,
+    "default": 255
+   },
+   {
+    "id": 15,
+    "type": "int",
+    "label": {
+     "en": "N15"
+    },
+    "min": 256,
+    "max": 32767,
+    "step": 256,
+    "default": 256
+   }
+  ],
+  "six": [
+   {
+    "id": 9,
+    "type": "bool",
+    "label": {
+     "en": "B"
+    },
+    "default": false
+   },
+   {
+    "id": 10,
+    "type": "choice",
+    "label": {
+     "en": "C6"
+    },
+    "options": [
+     {
+      "en": "o0"
+     },
+     {
+      "en": "o1"
+     },
+     {
+      "en": "o2"
+     },
+     {
+      "en": "o3"
+     },
+     {
+      "en": "o4"
+     },
+     {
+      "en": "o5"
+     }
+    ],
+    "default": 5
+   },
+   {
+    "id": 11,
+    "type": "choice",
+    "label": {
+     "en": "C5"
+    },
+    "options": [
+     {
+      "en": "o0"
+     },
+     {
+      "en": "o1"
+     },
+     {
+      "en": "o2"
+     },
+     {
+      "en": "o3"
+     },
+     {
+      "en": "o4"
+     }
+    ],
+    "default": 2
+   }
+  ],
+  "empty": []
+ },
+ "decode": [
+  {
+   "name": "valid",
+   "schema": "garaj",
+   "data": "011100225a003301",
+   "ok": true,
+   "fields": {
+    "1": [
+     1,
+     0
+    ],
+    "2": [
+     2,
+     90
+    ],
+    "3": [
+     3,
+     1
+    ]
+   },
+   "values": {
+    "1": false,
+    "2": 90,
+    "3": 1
+   },
+   "note": "\u00fc\u00e7 alan, \u015feman\u0131n s\u0131ras\u0131yla"
+  },
+  {
+   "name": "absent",
+   "schema": "garaj",
+   "data": null,
+   "ok": true,
+   "fields": {},
+   "values": {
+    "1": true,
+    "2": 120,
+    "3": 0
+   },
+   "note": "6. anahtar yok ('Y' 'G' cevab\u0131 -): b\u00fct\u00fcn alanlar varsay\u0131lan"
+  },
+  {
+   "name": "empty",
+   "schema": "garaj",
+   "data": "",
+   "ok": true,
+   "fields": {},
+   "values": {
+    "1": true,
+    "2": 120,
+    "3": 0
+   },
+   "note": "0 bayt (silinmi\u015f anahtar gibi): b\u00fct\u00fcn alanlar varsay\u0131lan"
+  },
+  {
+   "name": "format_only",
+   "schema": "garaj",
+   "data": "01",
+   "ok": true,
+   "fields": {},
+   "values": {
+    "1": true,
+    "2": 120,
+    "3": 0
+   },
+   "note": "yaln\u0131z bi\u00e7im bayt\u0131, alan yok: b\u00fct\u00fcn alanlar varsay\u0131lan"
+  },
+  {
+   "name": "defaults_encoded",
+   "schema": "garaj",
+   "data": "0111012278003300",
+   "ok": true,
+   "fields": {
+    "1": [
+     1,
+     1
+    ],
+    "2": [
+     2,
+     120
+    ],
+    "3": [
+     3,
+     0
+    ]
+   },
+   "values": {
+    "1": true,
+    "2": 120,
+    "3": 0
+   },
+   "note": "varsay\u0131lanlar\u0131n kodlanm\u0131\u015f\u0131"
+  },
+  {
+   "name": "reordered",
+   "schema": "garaj",
+   "data": "013301225a001100",
+   "ok": true,
+   "fields": {
+    "3": [
+     3,
+     1
+    ],
+    "2": [
+     2,
+     90
+    ],
+    "1": [
+     1,
+     0
+    ]
+   },
+   "values": {
+    "1": false,
+    "2": 90,
+    "3": 1
+   },
+   "note": "alan s\u0131ras\u0131 serbest"
+  },
+  {
+   "name": "bad_format",
+   "schema": "garaj",
+   "data": "021100225a003301",
+   "ok": false,
+   "fields": null,
+   "values": {
+    "1": true,
+    "2": 120,
+    "3": 0
+   },
+   "note": "bi\u00e7im bayt\u0131 2: BOZUK, b\u00fct\u00fcn alanlar varsay\u0131lan"
+  },
+  {
+   "name": "bad_format_zero",
+   "schema": "garaj",
+   "data": "001100225a003301",
+   "ok": false,
+   "fields": null,
+   "values": {
+    "1": true,
+    "2": 120,
+    "3": 0
+   },
+   "note": "bi\u00e7im bayt\u0131 0: BOZUK"
+  },
+  {
+   "name": "missing_field",
+   "schema": "garaj",
+   "data": "011100",
+   "ok": true,
+   "fields": {
+    "1": [
+     1,
+     0
+    ]
+   },
+   "values": {
+    "1": false,
+    "2": 120,
+    "3": 0
+   },
+   "note": "yaln\u0131z 1. alan: eksikler varsay\u0131lan"
+  },
+  {
+   "name": "unknown_field",
+   "schema": "garaj",
+   "data": "011100225a003301f304",
+   "ok": true,
+   "fields": {
+    "1": [
+     1,
+     0
+    ],
+    "2": [
+     2,
+     90
+    ],
+    "3": [
+     3,
+     1
+    ],
+    "15": [
+     3,
+     4
+    ]
+   },
+   "values": {
+    "1": false,
+    "2": 90,
+    "3": 1
+   },
+   "note": "\u015femada olmayan id 15 (choice): yok say\u0131l\u0131r, \u00f6b\u00fcrleri ge\u00e7erli"
+  },
+  {
+   "name": "unknown_field_int",
+   "schema": "garaj",
+   "data": "015234121100225a003301",
+   "ok": true,
+   "fields": {
+    "5": [
+     2,
+     4660
+    ],
+    "1": [
+     1,
+     0
+    ],
+    "2": [
+     2,
+     90
+    ],
+    "3": [
+     3,
+     1
+    ]
+   },
+   "values": {
+    "1": false,
+    "2": 90,
+    "3": 1
+   },
+   "note": "\u015femada olmayan id 5 (int) ba\u015fta: yok say\u0131l\u0131r"
+  },
+  {
+   "name": "extra_byte",
+   "schema": "garaj",
+   "data": "011100225a00330100",
+   "ok": false,
+   "fields": null,
+   "values": {
+    "1": true,
+    "2": 120,
+    "3": 0
+   },
+   "note": "sonda fazla bayt (0x00: id 0): BOZUK"
+  },
+  {
+   "name": "extra_tag",
+   "schema": "garaj",
+   "data": "011100225a00330141",
+   "ok": false,
+   "fields": null,
+   "values": {
+    "1": true,
+    "2": 120,
+    "3": 0
+   },
+   "note": "sonda de\u011fersiz alan ba\u015f\u0131: BOZUK"
+  },
+  {
+   "name": "truncated_int",
+   "schema": "garaj",
+   "data": "011100225a",
+   "ok": false,
+   "fields": null,
+   "values": {
+    "1": true,
+    "2": 120,
+    "3": 0
+   },
+   "note": "int'in 2. bayt\u0131 yok: BOZUK"
+  },
+  {
+   "name": "duplicate_id",
+   "schema": "garaj",
+   "data": "0111001101225a00",
+   "ok": false,
+   "fields": null,
+   "values": {
+    "1": true,
+    "2": 120,
+    "3": 0
+   },
+   "note": "ayn\u0131 id iki kez: BOZUK"
+  },
+  {
+   "name": "unknown_type",
+   "schema": "garaj",
+   "data": "0111002400",
+   "ok": false,
+   "fields": null,
+   "values": {
+    "1": true,
+    "2": 120,
+    "3": 0
+   },
+   "note": "t\u00fcr kodu 4: BOZUK (boyu bilinmez)"
+  },
+  {
+   "name": "type_zero",
+   "schema": "garaj",
+   "data": "011000",
+   "ok": false,
+   "fields": null,
+   "values": {
+    "1": true,
+    "2": 120,
+    "3": 0
+   },
+   "note": "t\u00fcr kodu 0: BOZUK"
+  },
+  {
+   "name": "type_fifteen",
+   "schema": "garaj",
+   "data": "011f00",
+   "ok": false,
+   "fields": null,
+   "values": {
+    "1": true,
+    "2": 120,
+    "3": 0
+   },
+   "note": "t\u00fcr kodu 15: BOZUK"
+  },
+  {
+   "name": "id_zero",
+   "schema": "garaj",
+   "data": "010100",
+   "ok": false,
+   "fields": null,
+   "values": {
+    "1": true,
+    "2": 120,
+    "3": 0
+   },
+   "note": "id 0: BOZUK"
+  },
+  {
+   "name": "type_mismatch",
+   "schema": "garaj",
+   "data": "011301225a003101",
+   "ok": true,
+   "fields": {
+    "1": [
+     3,
+     1
+    ],
+    "2": [
+     2,
+     90
+    ],
+    "3": [
+     1,
+     1
+    ]
+   },
+   "values": {
+    "1": true,
+    "2": 90,
+    "3": 0
+   },
+   "note": "1. alan choice, 3. alan bool yaz\u0131lm\u0131\u015f: o iki alan varsay\u0131lan, 2. alan ge\u00e7erli"
+  },
+  {
+   "name": "int_max_edge",
+   "schema": "garaj",
+   "data": "01225802",
+   "ok": true,
+   "fields": {
+    "2": [
+     2,
+     600
+    ]
+   },
+   "values": {
+    "1": true,
+    "2": 600,
+    "3": 0
+   },
+   "note": "600 = max: aynen"
+  },
+  {
+   "name": "int_clamp_high",
+   "schema": "garaj",
+   "data": "01225902",
+   "ok": true,
+   "fields": {
+    "2": [
+     2,
+     601
+    ]
+   },
+   "values": {
+    "1": true,
+    "2": 600,
+    "3": 0
+   },
+   "note": "601: max'a (600) \u00e7ekilir"
+  },
+  {
+   "name": "int_clamp_low",
+   "schema": "garaj",
+   "data": "0122ffff",
+   "ok": true,
+   "fields": {
+    "2": [
+     2,
+     -1
+    ]
+   },
+   "values": {
+    "1": true,
+    "2": 0,
+    "3": 0
+   },
+   "note": "-1: min'e (0) \u00e7ekilir"
+  },
+  {
+   "name": "int_off_grid",
+   "schema": "garaj",
+   "data": "01225f00",
+   "ok": true,
+   "fields": {
+    "2": [
+     2,
+     95
+    ]
+   },
+   "values": {
+    "1": true,
+    "2": 95,
+    "3": 0
+   },
+   "note": "95 (ad\u0131m 30 \u0131zgaras\u0131nda de\u011fil): aynen, \u0131zgaraya oturtulmaz"
+  },
+  {
+   "name": "choice_clamp",
+   "schema": "garaj",
+   "data": "013302",
+   "ok": true,
+   "fields": {
+    "3": [
+     3,
+     2
+    ]
+   },
+   "values": {
+    "1": true,
+    "2": 120,
+    "3": 1
+   },
+   "note": "se\u00e7enek 2 (yaln\u0131z 0..1 var): son se\u00e7ene\u011fe \u00e7ekilir"
+  },
+  {
+   "name": "choice_clamp_ff",
+   "schema": "garaj",
+   "data": "0133ff",
+   "ok": true,
+   "fields": {
+    "3": [
+     3,
+     255
+    ]
+   },
+   "values": {
+    "1": true,
+    "2": 120,
+    "3": 1
+   },
+   "note": "se\u00e7enek 255: son se\u00e7enek"
+  },
+  {
+   "name": "bool_nonzero",
+   "schema": "garaj",
+   "data": "011102",
+   "ok": true,
+   "fields": {
+    "1": [
+     1,
+     1
+    ]
+   },
+   "values": {
+    "1": true,
+    "2": 120,
+    "3": 0
+   },
+   "note": "bool bayt\u0131 2: a\u00e7\u0131k"
+  },
+  {
+   "name": "too_long",
+   "schema": "garaj",
+   "data": "011100225a003301f100f100f100f100f100f100f100f100f100f100f100f100f100f100f100f100f100f100f100f100f100f100f100f100f100f100f100",
+   "ok": false,
+   "fields": null,
+   "values": {
+    "1": true,
+    "2": 120,
+    "3": 0
+   },
+   "note": "62 bayt (> 60): BOZUK"
+  },
+  {
+   "name": "bounds_wide",
+   "schema": "wide",
+   "data": "0112ff7f220080329cff42000052ffff72d007c20000f2ff7f",
+   "ok": true,
+   "fields": {
+    "1": [
+     2,
+     32767
+    ],
+    "2": [
+     2,
+     -32768
+    ],
+    "3": [
+     2,
+     -100
+    ],
+    "4": [
+     2,
+     0
+    ],
+    "5": [
+     2,
+     -1
+    ],
+    "7": [
+     2,
+     2000
+    ],
+    "12": [
+     2,
+     0
+    ],
+    "15": [
+     2,
+     32767
+    ]
+   },
+   "values": {
+    "1": 32767,
+    "2": -32768,
+    "3": -100,
+    "4": 0,
+    "5": -1,
+    "7": 2000,
+    "12": 0,
+    "15": 32767
+   },
+   "note": "8 int alan, 25 bayt: 16 bitin iki ucu ve her alan\u0131n \u00f6b\u00fcr s\u0131n\u0131r\u0131"
+  },
+  {
+   "name": "wide_defaults",
+   "schema": "wide",
+   "data": null,
+   "ok": true,
+   "fields": {},
+   "values": {
+    "1": -32768,
+    "2": 32767,
+    "3": 3,
+    "4": 1,
+    "5": -3,
+    "7": 1000,
+    "12": 255,
+    "15": 256
+   },
+   "note": "de\u011fer yok: \u0131zgara d\u0131\u015f\u0131 varsay\u0131lan (3) dahil aynen"
+  },
+  {
+   "name": "wide_clamp",
+   "schema": "wide",
+   "data": "0142020052000072e703c20001f2ff00",
+   "ok": true,
+   "fields": {
+    "4": [
+     2,
+     2
+    ],
+    "5": [
+     2,
+     0
+    ],
+    "7": [
+     2,
+     999
+    ],
+    "12": [
+     2,
+     256
+    ],
+    "15": [
+     2,
+     255
+    ]
+   },
+   "values": {
+    "1": -32768,
+    "2": 32767,
+    "3": 3,
+    "4": 1,
+    "5": -1,
+    "7": 1000,
+    "12": 255,
+    "15": 256
+   },
+   "note": "4: 2 -> 1, 5: 0 -> -1, 7: 999 -> 1000, 12: 256 -> 255, 15: 255 -> 256"
+  },
+  {
+   "name": "six_values",
+   "schema": "six",
+   "data": "019101a305b304",
+   "ok": true,
+   "fields": {
+    "9": [
+     1,
+     1
+    ],
+    "10": [
+     3,
+     5
+    ],
+    "11": [
+     3,
+     4
+    ]
+   },
+   "values": {
+    "9": true,
+    "10": 5,
+    "11": 4
+   },
+   "note": "6 se\u00e7enekte 5, 5 se\u00e7enekte 4 (s\u0131n\u0131rlar)"
+  },
+  {
+   "name": "six_clamp",
+   "schema": "six",
+   "data": "01a306b305",
+   "ok": true,
+   "fields": {
+    "10": [
+     3,
+     6
+    ],
+    "11": [
+     3,
+     5
+    ]
+   },
+   "values": {
+    "9": false,
+    "10": 5,
+    "11": 4
+   },
+   "note": "6 se\u00e7enekte 6 -> 5, 5 se\u00e7enekte 5 -> 4"
+  },
+  {
+   "name": "empty_schema",
+   "schema": "empty",
+   "data": "011100225a003301",
+   "ok": true,
+   "fields": {
+    "1": [
+     1,
+     0
+    ],
+    "2": [
+     2,
+     90
+    ],
+    "3": [
+     3,
+     1
+    ]
+   },
+   "values": {},
+   "note": "\u015femas\u0131z mod: de\u011ferler yok say\u0131l\u0131r, sonu\u00e7 bo\u015f"
+  }
+ ],
+ "encode": [
+  {
+   "name": "defaults",
+   "schema": "garaj",
+   "values": {},
+   "data": "0111012278003300",
+   "decoded": {
+    "1": true,
+    "2": 120,
+    "3": 0
+   },
+   "note": "de\u011fer verilmezse varsay\u0131lanlar; \u015feman\u0131n b\u00fct\u00fcn alanlar\u0131 yaz\u0131l\u0131r"
+  },
+  {
+   "name": "values",
+   "schema": "garaj",
+   "values": {
+    "1": false,
+    "2": 90,
+    "3": 1
+   },
+   "data": "011100225a003301",
+   "decoded": {
+    "1": false,
+    "2": 90,
+    "3": 1
+   },
+   "note": "\u00fc\u00e7 alan"
+  },
+  {
+   "name": "partial",
+   "schema": "garaj",
+   "values": {
+    "2": 300
+   },
+   "data": "011101222c013300",
+   "decoded": {
+    "1": true,
+    "2": 300,
+    "3": 0
+   },
+   "note": "verilmeyen alanlar varsay\u0131lan"
+  },
+  {
+   "name": "clamp",
+   "schema": "garaj",
+   "values": {
+    "2": 700,
+    "3": 5
+   },
+   "data": "0111012258023301",
+   "decoded": {
+    "1": true,
+    "2": 600,
+    "3": 1
+   },
+   "note": "int max'a, choice son se\u00e7ene\u011fe \u00e7ekilir"
+  },
+  {
+   "name": "clamp_low",
+   "schema": "garaj",
+   "values": {
+    "2": -30,
+    "3": -1
+   },
+   "data": "0111012200003300",
+   "decoded": {
+    "1": true,
+    "2": 0,
+    "3": 0
+   },
+   "note": "int min'e, choice ilk se\u00e7ene\u011fe \u00e7ekilir"
+  },
+  {
+   "name": "wrong_type",
+   "schema": "garaj",
+   "values": {
+    "1": 1,
+    "2": true,
+    "3": "1"
+   },
+   "data": "0111012278003300",
+   "decoded": {
+    "1": true,
+    "2": 120,
+    "3": 0
+   },
+   "note": "yanl\u0131\u015f t\u00fcr (bool alana say\u0131, int alana bool, choice alana yaz\u0131): varsay\u0131lan"
+  },
+  {
+   "name": "wrong_type_float",
+   "schema": "garaj",
+   "values": {
+    "2": 1.5,
+    "3": null
+   },
+   "data": "0111012278003300",
+   "decoded": {
+    "1": true,
+    "2": 120,
+    "3": 0
+   },
+   "note": "kesirli say\u0131 ve null: varsay\u0131lan"
+  },
+  {
+   "name": "unknown_id",
+   "schema": "garaj",
+   "values": {
+    "9": 1,
+    "15": true
+   },
+   "data": "0111012278003300",
+   "decoded": {
+    "1": true,
+    "2": 120,
+    "3": 0
+   },
+   "note": "\u015femada olmayan id yok say\u0131l\u0131r"
+  },
+  {
+   "name": "off_grid",
+   "schema": "garaj",
+   "values": {
+    "2": 95
+   },
+   "data": "011101225f003300",
+   "decoded": {
+    "1": true,
+    "2": 95,
+    "3": 0
+   },
+   "note": "ad\u0131m \u0131zgaras\u0131na oturtulmaz"
+  },
+  {
+   "name": "bounds_wide",
+   "schema": "wide",
+   "values": {
+    "1": -32768,
+    "2": 32767,
+    "3": 100,
+    "4": 1,
+    "5": -5,
+    "7": 1750,
+    "12": 128,
+    "15": 512
+   },
+   "data": "0112008022ff7f32640042010052fbff72d606c28000f20002",
+   "decoded": {
+    "1": -32768,
+    "2": 32767,
+    "3": 100,
+    "4": 1,
+    "5": -5,
+    "7": 1750,
+    "12": 128,
+    "15": 512
+   },
+   "note": "8 int alan, 25 bayt; eksi say\u0131lar ikiye t\u00fcmleyen LE"
+  },
+  {
+   "name": "six",
+   "schema": "six",
+   "values": {
+    "9": true,
+    "10": 3,
+    "11": 4
+   },
+   "data": "019101a303b304",
+   "decoded": {
+    "9": true,
+    "10": 3,
+    "11": 4
+   },
+   "note": "bool ve iki choice"
+  },
+  {
+   "name": "empty_schema",
+   "schema": "empty",
+   "values": {
+    "1": true
+   },
+   "data": "01",
+   "decoded": {},
+   "note": "\u015femas\u0131z: yaln\u0131z bi\u00e7im bayt\u0131"
+  }
+ ]
+}

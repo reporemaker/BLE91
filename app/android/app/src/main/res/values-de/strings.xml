@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bg_channel">Verbindung zur Uhr</string>
+    <string name="bg_title">BLE91</string>
+    <string name="bg_text">Bleibt mit deiner Uhr verbunden</string>
+</resources>
