@@ -1,5 +1,5 @@
 /// Uygulamanın lisans sayfasına (Ayarlar > Uygulama hakkında > Açık kaynak lisansları) giren BLE91 ve çekirdeğin temeli
-/// ollee-mip lisansları (Faz 10). Metinler depodaki dosyaların birebir kopyasıdır: ollee-watch/LICENSE ve
+/// ollee-mip lisansları (Faz 10). Metinler depodaki dosyaların birebir kopyasıdır: LICENSE ve
 /// watch/firmware/src/LICENSE.ollee-mip (test/licences_test.dart karşılaştırır). ollee-mip Ollee'nin değildir.
 library;
 
@@ -26,8 +26,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+''';
 
-The watch kernel builds on ollee-mip (MIT, Copyright (c) 2026 Gyle Bugaoan),
+/// LICENSE'ın dışındaki kaynaklar (README "License and thanks"); lisans sayfasında BLE91 metninin altında durur.
+const kBle91Notice = '''The watch kernel builds on ollee-mip (MIT, Copyright (c) 2026 Gyle Bugaoan),
 see watch/firmware/src/LICENSE.ollee-mip. ST's code (fetched by
 watch/firmware/src/deps.sh) and the files in watch/firmware/src/port/
 adapted from it remain under STMicroelectronics' licence terms.
@@ -61,6 +63,6 @@ from it remain under STMicroelectronics' licence terms.
 
 /// Lisans sayfasına BLE91 ve ollee-mip girer (paket adları çevrilmez).
 void registerAppLicences() {
-  LicenseRegistry.addLicense(() => Stream.value(const LicenseEntryWithLineBreaks(['BLE91'], kBle91Licence)));
+  LicenseRegistry.addLicense(() => Stream.value(const LicenseEntryWithLineBreaks(['BLE91'], '$kBle91Licence\n$kBle91Notice')));
   LicenseRegistry.addLicense(() => Stream.value(const LicenseEntryWithLineBreaks(['ollee-mip'], kOlleeMipLicence)));
 }

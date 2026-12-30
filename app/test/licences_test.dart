@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ble91/app/licences.dart';
 
 void main() {
-  test('kBle91Licence = ollee-watch/LICENSE', () {
+  test('kBle91Licence = LICENSE', () {
     expect(kBle91Licence, File('../LICENSE').readAsStringSync());
     expect(kBle91Licence, contains('Copyright (c) 2026 Emek Ulaş'));
   });
