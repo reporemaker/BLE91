@@ -12,11 +12,25 @@ JAVA_HOME="${JAVA_HOME:-/Applications/Android Studio.app/Contents/jbr/Contents/H
 KEYTOOL="$JAVA_HOME/bin/keytool"
 [ -x "$KEYTOOL" ] || KEYTOOL="$(command -v keytool)"
 
-mkdir -p "$SW/keys"
-read -r -s -p "Anahtar şifresi (en az 6 karakter): " PW; echo
-"$KEYTOOL" -genkeypair -v -keystore "$KS" -alias ble91 -keyalg RSA -keysize 4096 -validity 10000 \
-  -storepass "$PW" -keypass "$PW" -dname "CN=BLE91"
+# Şifre iki kez sorulur: yanlış yazılan bir şifreyle üretilen anahtar sonradan açılamaz.
+while :; do
+  read -r -s -p "Anahtar şifresi (en az 12 karakter): " PW; echo
+  # key.properties ters bölüyü ve ASCII dışını farklı okur; boşluk da başta ve sonda kaybolur.
+  if [ "${#PW}" -lt 12 ]; then echo "Çok kısa."; continue; fi
+  if printf '%s' "$PW" | LC_ALL=C grep -q '[^!-~]\|\\'; then
+    echo "Yalnız harf (Türkçe karakter olmadan), rakam ve işaret kullan; boşluk ve ters bölü olmasın."; continue
+  fi
+  read -r -s -p "Aynı şifre, bir daha: " PW2; echo
+  [ "$PW" = "$PW2" ] && break
+  echo "İki şifre aynı değil, baştan."
+done
+unset PW2
+export PW   # keytool şifreyi ortamdan okur: süreç listesinde görünmez
+
 umask 077
+mkdir -p "$SW/keys"
+"$KEYTOOL" -genkeypair -v -keystore "$KS" -alias ble91 -keyalg RSA -keysize 4096 -validity 10000 \
+  -storepass:env PW -keypass:env PW -dname "CN=BLE91"
 cat > "$PROPS" <<P
 storeFile=../keys/ble91-release.jks
 storePassword=$PW
@@ -25,3 +39,5 @@ keyPassword=$PW
 P
 echo "Hazır: $KS"
 echo "       $PROPS"
+echo "Parmak izi (gizli değil, yedeği denerken karşılaştırılır):"
+"$KEYTOOL" -list -v -keystore "$KS" -storepass:env PW | grep "SHA256:"

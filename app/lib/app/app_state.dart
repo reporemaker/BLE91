@@ -2665,8 +2665,8 @@ class AppState extends ChangeNotifier {
   static const _ollee = MethodChannel('ble91/ollee');
   static const kRestoreTicketAsset = 'assets/firmware/ollee-resmi-hw1.5.ticket';
 
-  /// Ollee'nin resmi görüntüsü (HW 01.05.00, FW 00.01.11, değiştirilmemiş). Yalnız yerel deneme yapısında bulunur:
-  /// Ollee izin verene kadar başkasına giden pakete girmez (restore_ollee_test bunu bekçi olarak denetler, .gitignore'da).
+  /// Ollee'nin resmi görüntüsü (HW 01.05.00, FW 00.01.11, değiştirilmemiş). Uygulamanın içinde
+  /// gelir ama depoya girmez (.gitignore; restore_ollee_test denetler). Depodan derlenen kopyada bu dosya yoktur.
   /// Varsa dönüş ekranı dosya seçmeden hazırdır; uygulamadaki imzalı bilet görüntünün parmak izini doğrular.
   static const kRestoreImageAsset = 'assets/firmware/ollee-resmi-hw1.5.bin';
   bool _bundledRestoreDone = false;

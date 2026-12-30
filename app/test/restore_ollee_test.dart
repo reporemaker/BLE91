@@ -3,7 +3,11 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart' as hash;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ble91/app/app_state.dart';
+import 'package:ble91/app/demo.dart';
 import 'package:ble91/kernel/firmware_image.dart';
+import 'package:ble91/kernel/firmware_store.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Dönüş görüntüsü telefondaki Ollee uygulamasından alınır; uygulamada yalnız imzalı bilet durur.
 void main() {
@@ -34,18 +38,15 @@ void main() {
     expect(matchRestoreImage([im], Uint8List(10)), isNull);
   });
 
-  // Ollee izin verene kadar başkasına giden pakette Ollee yazılımı olmaz. Yerel deneme yapısı için tek istisna:
-  // BLE91_OLLEE_GOMULU=1 ile çalıştırılınca ollee-resmi-hw1.5.bin kabul edilir, ama yalnız uygulamadaki biletin
-  // parmak izine birebir uyan (değiştirilmemiş resmi) görüntü olarak. Bu değişken olmadan test o dosyada düşer.
-  test('uygulamanın içinde Ollee yazılımı yok: yalnız bizim çekirdek ve dönüş bileti', () {
+  // Resmi Ollee yazılımı uygulamanın içinde gelebilir (geri dönüş), ama yalnız değiştirilmemiş hâliyle: biletin parmak
+  // izine birebir uymalı. Depoya hiçbir zaman girmez.
+  test('uygulamadaki yazılımlar: bizim çekirdek, dönüş bileti ve (varsa) değiştirilmemiş resmi görüntü', () {
     final files = Directory('assets/firmware').listSync().whereType<File>().toList();
     expect(files, isNotEmpty);
-    final local = Platform.environment['BLE91_OLLEE_GOMULU'] == '1';
     for (final f in files) {
       final b = f.readAsBytesSync();
       final name = f.uri.pathSegments.last;
       if (name == 'ollee-resmi-hw1.5.bin') {
-        expect(local, isTrue, reason: '$name: Ollee yazılımı pakette. Ollee izin vermeden başkasına gidecek yapıdan çıkar');
         final t = File('assets/firmware/ollee-resmi-hw1.5.ticket').readAsBytesSync();
         expect(matchRestoreImage([b], t), isNotNull, reason: '$name: resmi görüntü değil ya da değiştirilmiş');
       } else if (name.endsWith('.ticket')) {
@@ -58,6 +59,12 @@ void main() {
         expect(BuildInfo.find(bundle!.$1), isNotNull, reason: '$name bizim derlememiz değil');
       }
     }
+  });
+
+  test('resmi görüntü git deposunda izlenmiyor', () {
+    final r = Process.runSync('git', ['ls-files', 'assets/firmware']);
+    if (r.exitCode != 0) return; // git deposu değil (indirilmiş arşiv)
+    expect('${r.stdout}', isNot(contains('.bin')));
   });
 
   test('uygulamadaki dönüş bileti imzalı ve bu kart (01.05) için', () async {
@@ -80,4 +87,21 @@ void main() {
     expect(matchRestoreImage(others, ticket), isNull);
     expect(await checkUpdate(image: image, ticket: ticket, hwMajor: 1, hwMinor: 5), isEmpty);
   }, skip: official.existsSync() ? false : 'resmi görüntü bu bilgisayarda yok');
+
+  // İnternet ve Ollee uygulaması olmadan: temiz kurulumda dönüş dosyası uygulamanın içinden hazır olur.
+  final bundled = File('assets/firmware/ollee-resmi-hw1.5.bin');
+  testWidgets('gömülü görüntüyle dönüş kendiliğinden hazır', (t) async {
+    await t.runAsync(() async {
+      final tmp = Directory.systemTemp.createTempSync('ble91gomulu');
+      SharedPreferences.setMockInitialValues({});
+      final store = FirmwareStore(tmp);
+      final app = AppState(link: DemoLink(ready: false), prefs: await SharedPreferences.getInstance(), store: store)..olleeSource = false;
+      expect(app.hasRestore, isFalse);
+      await app.checkRestore();
+      expect(app.hasRestore, isTrue);
+      expect((await store.restore())!.$1, bundled.readAsBytesSync());
+      app.dispose();
+      tmp.deleteSync(recursive: true);
+    });
+  }, skip: !bundled.existsSync());
 }

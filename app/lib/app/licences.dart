@@ -33,6 +33,10 @@ const kBle91Notice = '''The watch kernel builds on ollee-mip (MIT, Copyright (c)
 see watch/firmware/src/LICENSE.ollee-mip. ST's code (fetched by
 watch/firmware/src/deps.sh) and the files in watch/firmware/src/port/
 adapted from it remain under STMicroelectronics' licence terms.
+
+The app includes the official watch software of Ollee (HW 01.05.00,
+FW 00.01.11), unmodified, to return the watch to it. It belongs to Ollee and
+is not covered by the MIT License.
 ''';
 
 const kOlleeMipLicence = '''MIT License

@@ -4,7 +4,7 @@ Independent watch software and companion app for the **Ollee Watch One** board i
 
 BLE91 replaces the software on the watch with its own small kernel and pairs it with an app for Android and Mac. There is no account, no server and no tracking.
 
-**Unofficial project.** BLE91 runs on Ollee Watch hardware, but Ollee does not make or support it. This repository contains none of Ollee's firmware, bootloader or app. Official product: [olleewatch.com](https://www.olleewatch.com).
+**Unofficial project.** BLE91 runs on Ollee Watch hardware, but Ollee does not make or support it. This repository contains none of Ollee's firmware, bootloader or app. The app you download includes Ollee's official watch software, unmodified, for one purpose: returning the watch to it. Official product: [olleewatch.com](https://www.olleewatch.com).
 
 ## What it does
 
@@ -19,7 +19,7 @@ BLE91 replaces the software on the watch with its own small kernel and pairs it 
 
 - BLE91 works only on board version **HW 01.05.00**. The app checks this first.
 - Installing it erases the official software and all settings on the watch.
-- You can return to the official software. For this, install the Ollee app on the same Android phone before you install BLE91.
+- You can return to the official software from the BLE91 app. You need neither the internet nor the Ollee app for this.
 - This is an early version. Use it at your own risk.
 
 ## Documents
@@ -47,6 +47,7 @@ BLE91 is [MIT licensed](LICENSE).
 
 - The watch software builds on [ollee-mip](https://github.com/lorah2262-ops/ollee-mip) by Gyle Bugaoan ([MIT](watch/firmware/src/LICENSE.ollee-mip)).
 - The STMicroelectronics files in `watch/firmware/src/port`, and the ST libraries that `watch/firmware/src/deps.sh` downloads, stay under [ST's terms](watch/firmware/src/port/LICENSE.ST.md). They may be used only with ST chips.
+- Ollee's official watch software in the app download belongs to Ollee. The MIT license of BLE91 does not cover it.
 - The Overpass font is under the [SIL Open Font License](app/assets/fonts/OFL.txt).
 
 Thank you to Gregor Simeonov at Ollee for the Watch One board.
