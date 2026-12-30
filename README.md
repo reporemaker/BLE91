@@ -46,7 +46,7 @@ Most code comments are in Turkish.
 BLE91 is [MIT licensed](LICENSE).
 
 - The watch software builds on [ollee-mip](https://github.com/lorah2262-ops/ollee-mip) by Gyle Bugaoan ([MIT](watch/firmware/src/LICENSE.ollee-mip)).
-- The STMicroelectronics files in `watch/firmware/src/port` stay under [ST's terms](watch/firmware/src/port/LICENSE.ST.md). They may be used only with ST chips.
+- The STMicroelectronics files in `watch/firmware/src/port`, and the ST libraries that `watch/firmware/src/deps.sh` downloads, stay under [ST's terms](watch/firmware/src/port/LICENSE.ST.md). They may be used only with ST chips.
 - The Overpass font is under the [SIL Open Font License](app/assets/fonts/OFL.txt).
 
 Thank you to Gregor Simeonov at Ollee for the Watch One board.

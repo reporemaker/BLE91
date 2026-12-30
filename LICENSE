@@ -19,8 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-The watch kernel builds on ollee-mip (MIT, Copyright (c) 2026 Gyle Bugaoan),
-see watch/firmware/src/LICENSE.ollee-mip. ST's code (fetched by
-watch/firmware/src/deps.sh) and the files in watch/firmware/src/port/
-adapted from it remain under STMicroelectronics' licence terms.
