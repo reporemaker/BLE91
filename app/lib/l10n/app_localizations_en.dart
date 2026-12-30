@@ -936,6 +936,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rowAppVersion => 'App version';
 
   @override
+  String get rowNewVersion => 'New version';
+
+  @override
   String get rowVersions => 'Versions';
 
   @override

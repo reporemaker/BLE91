@@ -161,6 +161,7 @@ extension SaatScreens on ShellState {
           head: H(app.hasUpdate || rel != null ? l.updateAvailableTitle : l.upToDateTitle),
           rows: [
             InfoRow(l.rowAppVersion, kAppVersion),
+            if (rel != null) InfoRow(l.rowNewVersion, rel.version), // GitHub'daki yayının bilgisinden
             NavRow(l.rowWatchSoftware, app.watchVersion ?? '', off ? null : () => go('asaat')),
             // iki güncelleme birden varsa düğme uygulamanındır; saatinki bu satırdan
             rel != null && app.hasUpdate && !off

@@ -1137,6 +1137,10 @@
   "rowWatchSoftware": "Saat yazılımı",
   "rowInApp": "Telefonda hazır",
   "rowAppVersion": "Uygulama sürümü",
+  "rowNewVersion": "Yeni sürüm",
+  "@rowNewVersion": {
+    "description": "Satır adı (Sürümler, güncelleme varken). Değeri: GitHub'daki yayının sürüm numarası."
+  },
   "rowVersions": "Sürümler",
   "rowUpdateAvailable": "Güncelleme var",
   "valueWatchUpdate": "saat {version}",

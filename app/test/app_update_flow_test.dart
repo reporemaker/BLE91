@@ -93,6 +93,17 @@ void main() {
     await t.pump(const Duration(seconds: 2));
   }
 
+  testWidgets('Sürümler: yeni sürümün numarası yayın bilgisinden gelir ve kurulu sürümün altında yazar', (t) async {
+    final app = await boot(t);
+    expect(find.text('Yeni sürüm'), findsNothing);
+    await app.checkApp();
+    await t.pump();
+    expect(find.text('Yeni sürüm'), findsOneWidget);
+    expect(find.text('9.0.0'), findsOneWidget);
+    expect(t.getTopLeft(find.text('9.0.0')).dy, greaterThan(t.getTopLeft(find.text(kAppVersion).first).dy));
+    await end(t);
+  });
+
   group('ne zaman denetlenir', () {
     final now = DateTime(2026, 12, 30, 12);
     int at(Duration ago) => now.subtract(ago).millisecondsSinceEpoch;

@@ -922,6 +922,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get rowAppVersion => 'Uygulama sürümü';
 
   @override
+  String get rowNewVersion => 'Yeni sürüm';
+
+  @override
   String get rowVersions => 'Sürümler';
 
   @override

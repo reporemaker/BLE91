@@ -302,7 +302,7 @@ const P = {
                rows: [{ l: t('rowAppVersion'), v: D.ver }, { l: t('rowWatchSoftware'), v: D.ver, go: 'asaat' }, { l: t('rowLastCheck'), v: D.lastSeen }], cta: [t('actionCheckAgain'), 'upnone'] },
   // Uygulamanın yeni sürümü (30 Aralık 2026): GitHub'dan iner; saat yazılımı onun içindedir. Kurulumu Android sorar.
   upnoneapp: { g: 'Saat', name: 'Sürümler: uygulamanın yenisi var', tab: 'saat', back: [t('tabWatch'), 'home'], h: H('updateAvailableTitle'),
-               rows: [{ l: t('rowAppVersion'), v: D.ver }, { l: t('rowWatchSoftware'), v: D.ver, go: 'asaat' }, { l: t('rowLastCheck'), v: D.lastSync }], cta: [t('actionUpdateApp'), 'uanew'] },
+               rows: [{ l: t('rowAppVersion'), v: D.ver }, { l: t('rowNewVersion'), v: D.next }, { l: t('rowWatchSoftware'), v: D.ver, go: 'asaat' }, { l: t('rowLastCheck'), v: D.lastSync }], cta: [t('actionUpdateApp'), 'uanew'] },
   uanew:     { g: 'Saat', name: 'Uygulama: yenisi var (Android)', tab: 'saat', back: [t('rowVersions'), 'upnoneapp'], h: H('updateReadyTitle', { version: D.next }), p: [t('appUpdateBody', { size: 59 })], cta: [t('actionDownload'), 'uadown'] },
   uanewmac:  { g: 'Saat', name: 'Uygulama: yenisi var (Mac)', tab: 'saat', back: [t('rowVersions'), 'upnoneapp'], h: H('updateReadyTitle', { version: D.next }), p: [t('appUpdateMacBody')], cta: [t('actionOpenDownloads'), 'uanewmac'] },
   uanewios:  { g: 'Saat', name: 'Uygulama: yenisi var (iPhone)', tab: 'saat', back: [t('rowVersions'), 'upnoneapp'], h: H('updateReadyTitle', { version: D.next }), p: [t('appUpdateIosBody')] },

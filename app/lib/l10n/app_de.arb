@@ -273,6 +273,7 @@
   "rowWatchSoftware": "Uhr-Software",
   "rowInApp": "Auf dem Telefon bereit",
   "rowAppVersion": "App-Version",
+  "rowNewVersion": "Neue Version",
   "rowVersions": "Versionen",
   "rowUpdateAvailable": "Update verfügbar",
   "valueWatchUpdate": "Uhr {version}",

@@ -1731,6 +1731,12 @@ abstract class AppLocalizations {
   /// **'Uygulama sürümü'**
   String get rowAppVersion;
 
+  /// Satır adı (Sürümler, güncelleme varken). Değeri: GitHub'daki yayının sürüm numarası.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni sürüm'**
+  String get rowNewVersion;
+
   /// No description provided for @rowVersions.
   ///
   /// In tr, this message translates to:

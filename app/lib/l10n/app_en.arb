@@ -273,6 +273,7 @@
   "rowWatchSoftware": "Watch software",
   "rowInApp": "Ready on the phone",
   "rowAppVersion": "App version",
+  "rowNewVersion": "New version",
   "rowVersions": "Versions",
   "rowUpdateAvailable": "Update available",
   "valueWatchUpdate": "watch {version}",
