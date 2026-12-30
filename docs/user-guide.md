@@ -1,6 +1,6 @@
 # BLE91 user guide
 
-This guide covers everything you do with a BLE91 watch: installing it, using the watch and the app, adding modes, and going back to Ollee's software. It describes version 0.9.0 of the app and the watch software.
+This guide covers everything you do with a BLE91 watch: installing it, using the watch and the app, adding modes, and going back to Ollee's software. It describes version 0.9.1 of the app and the watch software.
 
 BLE91 runs on the Ollee Watch One board inside a Casio F-91W. It is an unofficial project: Ollee does not make or support it.
 

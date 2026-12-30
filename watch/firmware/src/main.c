@@ -77,7 +77,7 @@
 #ifdef PROBE
 #define FW_VER "probe-4"
 #else
-#define FW_VER "0.9.0"
+#define FW_VER "0.9.1"
 #endif
 
 /* Derleme bilgisi: ota/sign.py görüntünün içinde bu işareti arar. Bilet bu zamanı ve kart sürümünü taşır. */
