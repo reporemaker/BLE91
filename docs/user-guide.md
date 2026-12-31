@@ -1,6 +1,6 @@
 # BLE91 user guide
 
-This guide covers everything you do with a BLE91 watch: installing it, using the watch and the app, adding modes, and going back to Ollee's software. It describes version 0.9.1 of the app and the watch software.
+This guide covers everything you do with a BLE91 watch: installing it, using the watch and the app, adding modes, and going back to Ollee's software. It describes version 0.9.2 of the app and the watch software.
 
 BLE91 runs on the Ollee Watch One board inside a Casio F-91W. It is an unofficial project: Ollee does not make or support it.
 
@@ -63,6 +63,15 @@ You need a Casio F-91W with an Ollee Watch One board, and an Android phone. Afte
 1. Copy the APK file to the phone and open it.
 2. If Android asks, allow the app you opened it from to install unknown apps. Then tap **Install**.
 3. Open BLE91, tap **Find watch** and allow Bluetooth access.
+
+### Install the app on a Mac
+
+1. Download the Mac file, unzip it and move BLE91 to **Applications**.
+2. Open BLE91. macOS says that it cannot verify the app, because Apple has not checked it. Click **Done**, not **Move to Trash**.
+3. Open **System Settings**, **Privacy & Security**, scroll down to **Security** and click **Open Anyway**. Enter your Mac password.
+4. Allow Bluetooth access.
+
+macOS asks once for every version you download. After that, BLE91 opens normally. If you do not see **Open Anyway**, open BLE91 again and go back to this page.
 
 ## Install BLE91 on the watch
 
@@ -489,6 +498,17 @@ Menu names can differ slightly between Home Assistant versions.
 | `nO KEY` | The watch has no key. Tap **Create a key** in the app |
 | `Err` | The watch could not send. Bluetooth may be off: tap the glass 3 times |
 
+### How safe it is
+
+- The watch encrypts each press with your key.
+- About 6 seconds after a press, the watch sends a second signal without a button. From then on, Home Assistant ignores a recording of that press if someone sends it again.
+- Home Assistant keeps the record of the last signal, not the watch. It loses that record when it restarts. Someone with the right tools can also get around the check.
+
+> [!WARNING]
+> Do not use the `HA` buttons for a door lock, an alarm or anything else that keeps people out.
+
+If you used `HA` with version 0.9.1 or earlier, update the app, connect the watch and tap **Create a new key** on the mode's page. Enter the new key in Home Assistant. Old recordings do not work with the new key.
+
 ### If it does not work
 
 | Problem | What to do |
@@ -625,7 +645,7 @@ The app verifies the download before it opens the installation. If the file does
 
 On other devices, you install the new version yourself:
 
-- **Mac**: the app opens the download page. Download the new version, quit the app and replace the old one.
+- **Mac**: the app opens the download page. Download the new version, quit the app and replace the old one. Then open it as described in [Install the app on a Mac](#install-the-app-on-a-mac).
 - **iPhone**: update the source code on your computer and install the app again.
 
 To look for a new version yourself, tap **Check again** in **Versions**. To stop the daily check, open **Settings**, **Connection** and turn off **Check for updates**.

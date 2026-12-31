@@ -58,14 +58,15 @@ extension AyarScreens on ShellState {
           tab: Tab.ayarlar,
           back: back(l.tabSettings, 'ayarlar'),
           head: H(l.aboutAppTitle),
+          list: true, // küçük ekranda sığmaz: kaydırılır
           paras: [l.aboutAppBody],
           rows: [
             InfoRow(l.rowAppVersion, kAppVersion),
             InfoRow(l.rowDeveloper, 'Emek Ulaş'), // kişi adı: veri, çevrilmez
-            // Web sitesi ve GitHub satırları hazır ama şimdilik gizli (kullanıcı kararı 24 Aralık 2026: uygulama önce
-            // APK olarak Ollee'ye gidecek). Açınca düz yazı; dokununca tarayıcıda açmak yeni paket ister, ayrıca karar.
+            // Kaynak kodunun yeri: düz yazı; dokununca tarayıcıda açmak yeni paket ister, ayrıca karar. Web sitesi satırı
+            // hazır ama gizli.
             // InfoRow(l.rowWebsite, 'remaker.ch/ble91'),
-            // InfoRow(l.rowGithub, 'github.com/reporemaker'),
+            InfoRow(l.rowGithub, 'github.com/reporemaker/BLE91'),
             InfoRow(l.rowFirmwareLicence, 'MIT'),
             // uygulamanın kullandığı açık kaynak yazılımlar: Flutter'ın standart lisans sayfası (ağa çıkmaz)
             NavRow(l.rowLicences, '', () => showLicensePage(context: context, applicationName: 'BLE91', applicationVersion: kAppVersion)),

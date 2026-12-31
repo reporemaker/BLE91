@@ -132,6 +132,16 @@ These modes have extra limits. They cannot broadcast over Bluetooth, can store a
 
 Code: [`core/approve.c`](../watch/firmware/src/core/approve.c), [`core/upgate.c`](../watch/firmware/src/core/upgate.c), [`core/modlimit.c`](../watch/firmware/src/core/modlimit.c).
 
+## Home Assistant signals
+
+The `HA` mode sends each press as an encrypted BTHome v2 broadcast (AES-CCM). It needs no connection, so the protections of a paired session do not apply.
+
+- Every broadcast has a higher counter than the one before. Home Assistant rejects a lower counter.
+- About 6 seconds after a press, the watch sends a closing broadcast without a button. The recording of the last press then has a lower counter too.
+- Home Assistant keeps the last counter. It forgets it when it restarts, and a prepared attacker can also make it drop the check. The watch cannot prevent either, so the buttons are not suitable for door locks or alarms.
+
+Code: [`modules/ha/ha.c`](../watch/modules/ha/ha.c), [`modules/ha/bthome.c`](../watch/modules/ha/bthome.c).
+
 ## App and privacy
 
 - There is no account, no server and no tracking.

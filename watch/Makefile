@@ -128,6 +128,8 @@ modules-test:
 	@cmp -s modules/build/module_settings_vectors.json ../app/test/data/module_settings_vectors.json || { echo "vektörler eski: ota/app_vectors.py --settings-json ../app/test/data/module_settings_vectors.json"; exit 1; }
 	cc $(if $(HOST_SDK),-isysroot $(HOST_SDK)) -std=c11 -Wall -Wextra -Werror -Ifirmware/src/core -Imodules/sdk -Imodules/build modules/totp/otp.c modules/ha/ccm.c modules/ha/bthome.c modules/test/test_modules.c -o modules/build/test_modules
 	modules/build/test_modules
+	cc $(if $(HOST_SDK),-isysroot $(HOST_SDK)) -std=c11 -Wall -Wextra -Werror -Ifirmware/src/core -Imodules/sdk modules/ha/ccm.c modules/ha/bthome.c modules/test/test_ha.c -o modules/build/test_ha
+	modules/build/test_ha
 	cc $(if $(HOST_SDK),-isysroot $(HOST_SDK)) -std=c11 -Wall -Wextra -Werror -Ifirmware/src/core modules/totp/otp.c modules/test/test_totp.c -o modules/build/test_totp
 	modules/build/test_totp
 	$(PY) ota/test_modmanifest.py

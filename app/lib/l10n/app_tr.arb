@@ -1016,7 +1016,7 @@
   },
   "rowGithub": "GitHub",
   "@rowGithub": {
-    "description": "Uygulama hakkında: GitHub satırı (github.com/reporemaker). Şimdilik gizli, rowWebsite gibi."
+    "description": "Uygulama hakkında: GitHub satırı; değer kaynak kodunun adresi (github.com/reporemaker/BLE91), düz yazı."
   },
   "@rowAboutApp": {
     "description": "Satır adı."

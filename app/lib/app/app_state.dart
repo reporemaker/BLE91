@@ -35,7 +35,7 @@ import 'model.dart';
 import 'screen_texts.dart';
 
 /// Telefon uygulamasının sürümü (pubspec.yaml ile aynı). Saat yazılımının sürümü ayrı: çekirdekte FW_VER.
-const String kAppVersion = '0.9.1';
+const String kAppVersion = '0.9.2';
 
 /// Saatin telefondan neleri alabildiği. Çekirdek 0.1: yalnız saat, kayıp numarası ve güncelleme.
 class Caps {

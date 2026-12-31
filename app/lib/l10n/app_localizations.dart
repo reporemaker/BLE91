@@ -1467,7 +1467,7 @@ abstract class AppLocalizations {
   /// **'Web sitesi'**
   String get rowWebsite;
 
-  /// Uygulama hakkında: GitHub satırı (github.com/reporemaker). Şimdilik gizli, rowWebsite gibi.
+  /// Uygulama hakkında: GitHub satırı; değer kaynak kodunun adresi (github.com/reporemaker/BLE91), düz yazı.
   ///
   /// In tr, this message translates to:
   /// **'GitHub'**

@@ -28,7 +28,7 @@ import 'package:ble91/l10n/app_localizations_tr.dart';
 import 'package:ble91/main.dart';
 import 'package:ble91/screens/shell.dart';
 import 'package:ble91/ui/lcd.dart' show nb;
-import 'package:ble91/ui/page.dart' show GapRow, NavRow, Spec, Tab;
+import 'package:ble91/ui/page.dart' show InfoRow, GapRow, NavRow, Spec, Tab;
 import 'package:ble91/ui/parts.dart' show BackKey, Seg;
 import 'package:ble91/ui/pick_file.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -2814,6 +2814,7 @@ void faz78() {
       expect(about.paras, [tr.aboutAppBody]);
       // 25 Aralık kararı: kart Ollee'nin, çekirdeğin temeli ollee-mip (Ollee'nin değil); ikisine de teşekkür
       expect(about.paras.join(), allOf(contains('Ollee Watch One'), contains('ollee-mip')), reason: 'hakkında: kart ve çekirdeğin temeli anılır');
+      expect([for (final r in about.rows.whereType<InfoRow>()) if (r.label == tr.rowGithub) r.value], ['github.com/reporemaker/BLE91'], reason: 'hakkında: kaynak kodunun yeri (31 Aralık 2026)');
       expect([for (final r in about.rows) if (r is NavRow) r.label], [tr.rowLicences, tr.rowLinkLog]);
       await end(t, tmp);
     });
